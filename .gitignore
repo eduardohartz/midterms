@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+
+# Prisma client, generated on install (`prisma generate`)
+/lib/generated/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# build output (compiled worker, Phase 8)
+/build
+/dist
+
+# testing
+/coverage
+
+# typescript
+*.tsbuildinfo
+
+# env files: only the example is committed
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*

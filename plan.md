@@ -22,6 +22,10 @@ One website for the 2026 U.S. midterms (Election Day: Tuesday, November 3, 2026)
 
 ---
 
+## Implementation status (September 12, 2026)
+
+Phase 1 foundation exists; completion work is underway. The supplied handoff is retained in `research/handoff.md`. Verification details and phase completion evidence are recorded in `research/verification.md`. TypeScript 6.0.3 and ESLint 9 match the supported lint tooling; Prisma 7.10 is the stable release used here. No production deployment or Cloudflare load test has been performed.
+
 ## Scope
 
 | In (v1) | Out (v1) |
@@ -465,7 +469,7 @@ At-large states (district `0`, id suffix `-00`): AK, DE, ND, SD, VT, WY.
 
 **Special structures:**
 
-- **Louisiana House:** party primaries are held **Nov 3** and the general is **Dec 12**. Create three rows per district: `H-LA-0N-DP` and `H-LA-0N-RP` (stage `primary-dem` / `primary-rep`, date Nov 3), plus `H-LA-0N` (general, Dec 12).
+- **Louisiana House:** Act 7 of 2026 places all candidates on one ballot **Nov 3**, with a **Dec 12** runoff if no candidate wins a majority. Seed only `H-LA-0N` on Nov 3; an editor adds `-RO` if required. [Louisiana Secretary of State](https://www.sos.la.gov/elections-voting/types-of-elections).
 - **Georgia:** a general-election runoff is required if nobody gets a majority. The admin can create a `-RO` race row if needed.
 - **Maine and Alaska:** ranked-choice voting. Show first-choice totals and a note that RCV tabulation happens later.
 - **Balance of power** (seats not up in 2026): Senate holdovers R 31, D+I 34. Control thresholds are **R 50** (VP tiebreak) and **D 51**. House control is **218**.
@@ -762,7 +766,7 @@ There is **no free aggregated live-results API**. Results come from each state's
 
 - **Long counts:** California and other slow-counting states keep updating for weeks.
 - **Georgia runoff (Dec 1)**, if triggered.
-- **Louisiana House general (Dec 12).**
+- **Louisiana House runoff (Dec 12)**, if triggered.
 - **Maine / Alaska:** add RCV final-round totals when published.
 - **Post-general FEC reports:** these reveal donors of PACs formed late in the cycle. The upstream crawl and attribution re-run automatically, and "Donors pending" badges resolve into real funding chains. Keep the site up through at least the post-general report deadline.
 

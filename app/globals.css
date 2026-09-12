@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* plan.md and AGENTS.md are prose, not markup. Tailwind scans every file, so words in them
+   (plan.md's "fill transition") would otherwise become unused utility classes. */
+@source not "../*.md";
+
+/*
+ * Design tokens (plan.md "Design").
+ *
+ * Saturated color means party and nothing else. Page chrome (links, buttons, focus rings,
+ * rules) uses only paper, ink, muted and rule, so the map stays the loudest thing on a page.
+ * lib/party.ts repeats the party hex values for code that needs them in JS (SVG fills,
+ * scales); lib/party.test.ts fails if the two drift apart.
+ */
+@theme {
+  --color-paper: #f6f7f9; /* page background */
+  --color-ink: #16202e; /* text */
+  --color-muted: #5b6575; /* secondary text; 5.5:1 on paper */
+  --color-rule: #d9dee5; /* borders and dividers */
+
+  --color-dem: #2459c7;
+  --color-dem-2: #6b8fdb;
+  --color-dem-3: #a9bfea;
+  --color-rep: #c2352b;
+  --color-rep-2: #db6f66;
+  --color-rep-3: #edb0ab;
+  --color-other: #8c6a1c; /* independents and third parties */
+  --color-other-2: #b29b67; /* derived: same white mix as the Dem and Rep tints */
+  --color-other-3: #d3c6a9;
+  --color-not-up: #e4e7ec; /* map: no race in this layer, or no data */
+
+  /* One family (Public Sans, loaded in app/layout.tsx). Tailwind's serif and mono stacks are removed. */
+  --font-*: initial;
+
+  /*
+   * Type scale 14 / 16 / 20 / 28 / 40. Tailwind's default sizes are removed, so only these exist:
+   * text-sm 14, text-base 16, text-lg 20, text-xl 28, text-2xl 40.
+   */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2.125rem;
+  --text-xl--letter-spacing: -0.01em;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 2.875rem;
+  --text-2xl--letter-spacing: -0.02em;
+}
+
+@theme inline {
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    /* Every number lines up in columns (plan: tabular-nums on every number). */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Links are ink with an underline: color can't mark them, because color is reserved for party. */
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-muted);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-rule);
+    color: var(--color-ink);
+  }
+}
+
+/* The site's only animation is the map's 300 ms fill change; this switches every transition off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

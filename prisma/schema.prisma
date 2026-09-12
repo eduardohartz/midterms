@@ -1,0 +1,244 @@
+// Data model from plan.md "Data model (Prisma)". Keep it this small; add columns only when a page needs them.
+// The connection URL lives in prisma.config.ts (Prisma 7).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// plan.md writes the enums on one line; Prisma needs one value per line.
+enum Office {
+  H
+  S
+  G
+}
+
+enum Party {
+  DEM
+  REP
+  IND
+  LIB
+  GRN
+  OTH
+}
+
+enum SupportKind {
+  CONTRIBUTION
+  IE_SUPPORT
+  IE_OPPOSE
+  COORDINATED
+  COMM_SUPPORT
+  COMM_OPPOSE
+  EARMARKED
+}
+
+enum DataOrigin {
+  BULK
+  EFILE
+  API
+}
+
+enum Platform {
+  KALSHI
+  POLYMARKET
+}
+
+enum SourceType {
+  COMMITTEE
+  ORG
+  INDIVIDUAL
+  INDIVIDUALS_AGG
+}
+
+model Race {
+  id           String   @id                 // "H-TX-28", "H-AK-00", "S-GA", "S-OH-SP", "G-AZ", "H-LA-06-DP"
+  office       Office
+  state        String                       // "TX"
+  district     Int?                         // House only; 0 = at-large
+  special      Boolean  @default(false)
+  stage        String   @default("general") // general | primary-dem | primary-rep | runoff
+  electionDate DateTime
+  title        String                       // "Texas's 28th District"
+  candidates   Candidate[]
+  status       RaceStatus?
+  markets      Market[]
+}
+
+model Candidate {
+  id          String   @id @default(cuid())
+  raceId      String
+  race        Race     @relation(fields: [raceId], references: [id])
+  fecId       String?                       // null for governors
+  name        String
+  party       Party
+  incumbent   Boolean  @default(false)
+  nominee     Boolean  @default(false)      // on the general-election ballot
+  photoUrl    String?
+  photoCredit String?
+  website     String?
+  summary     String?                       // 1–2 sentences from Wikipedia (CC BY-SA, link back)
+  wikidataId  String?
+  bioguideId  String?
+  results     ResultRow[]
+  @@unique([raceId, fecId])
+  @@index([raceId])
+  @@index([fecId])
+  // Trigram search index (plan.md "Search"); created in migration 2 together with the pg_trgm extension.
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "Candidate_name_trgm_idx")
+}
+
+model CandidateTotals {
+  fecId          String   @id
+  receipts       Decimal  @db.Decimal(14, 2)
+  disbursements  Decimal  @db.Decimal(14, 2)
+  cashOnHand     Decimal  @db.Decimal(14, 2)
+  fromCommittees Decimal  @db.Decimal(14, 2)
+  coverageEnd    DateTime?
+}
+
+model Committee {
+  id              String    @id              // FEC CMTE_ID
+  name            String
+  type            String?                    // CMTE_TP
+  designation     String?                    // CMTE_DSGN
+  orgType         String?                    // ORG_TP
+  party           String?
+  connectedOrg    String?
+  firstFileDate   DateTime?                  // watched set only
+  filingFrequency String?                    // watched set only
+  totalReceipts   Decimal?  @db.Decimal(14, 2)
+  receiptsThrough DateTime?
+  watched         Boolean   @default(false)
+  support         Support[]
+  receipts        Receipt[] @relation("recipient")
+  @@index([name])
+  // Trigram search index (plan.md "Search"); created in migration 2 together with the pg_trgm extension.
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "Committee_name_trgm_idx")
+}
+
+model Support {                              // money to or against a candidate
+  id          String      @id               // "<SUB_ID>" for bulk; "efile:<file_num>:<tran_id>"
+  committeeId String
+  committee   Committee   @relation(fields: [committeeId], references: [id])
+  candFecId   String
+  kind        SupportKind
+  amount      Decimal     @db.Decimal(14, 2)
+  date        DateTime?
+  origin      DataOrigin
+  memo        Boolean     @default(false)
+  payee       String?                        // IE vendor, from Schedule E — shown as a fact, never used for attribution
+  @@index([candFecId, kind])
+  @@index([committeeId])
+}
+
+model Receipt {                              // money into a watched committee
+  id             String     @id             // FEC sub_id; INDIVIDUALS_AGG rows: "agg:<committeeId>"
+  recipientId    String
+  recipient      Committee  @relation("recipient", fields: [recipientId], references: [id])
+  sourceType     SourceType
+  sourceCmteId   String?                    // when sourceType = COMMITTEE
+  sourceName     String                     // FEC name as filed; "Individual donors" for the aggregate
+  sourceKey      String                     // "cmte:C00…", "org:<NORMALIZED NAME>", "ind:<NORMALIZED NAME>", "agg"
+  amount         Decimal    @db.Decimal(14, 2)
+  date           DateTime?
+  @@index([recipientId])
+  @@index([sourceKey])
+}
+
+model CommitteeRoot {                        // output of lib/attribution.ts, rebuilt nightly
+  committeeId String
+  rootKey     String                         // a sourceKey, or "other" / "agg"
+  share       Float                          // 0..1, sums to 1 per committee
+  path        Json                           // [{ committeeId, share }] from C up to the root, for the "via" display
+  @@id([committeeId, rootKey])
+}
+
+model CommitteeFlags {
+  committeeId        String   @id
+  passThrough        Boolean  @default(false)
+  passThroughText    String?
+  donorsPending      Boolean  @default(false)
+  nextReportDue      DateTime?
+  undisclosedSources Boolean  @default(false)
+}
+
+model Group {                                // loaded from data/groups.csv
+  slug            String      @id           // "fairshake", "aipac", "public-first", ...
+  name            String
+  category        String                    // see groups.csv categories
+  description     String?                   // one neutral sentence
+  donorsDisclosed Boolean     @default(true)
+  sourceUrl       String                    // public source for the grouping
+  roots           GroupRoot[]
+  // Trigram search index (plan.md "Search"); created in migration 2 together with the pg_trgm extension.
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "Group_name_trgm_idx")
+}
+
+model GroupRoot {
+  rootKey   String  @id                     // "cmte:C00…" or "org:<NORMALIZED NAME>"
+  groupSlug String
+  group     Group   @relation(fields: [groupSlug], references: [slug])
+}
+
+model Market {
+  id          String   @id @default(cuid())
+  raceId      String?                       // null for chamber-control markets
+  race        Race?    @relation(fields: [raceId], references: [id])
+  platform    Platform
+  externalId  String
+  label       String
+  party       Party?
+  probability Float                         // 0..1
+  volume      Float?
+  updatedAt   DateTime @updatedAt
+  points      MarketPoint[]
+  @@unique([platform, externalId])
+}
+
+model MarketPoint {                          // one point per market per 15 min, for sparklines
+  marketId String
+  market   Market   @relation(fields: [marketId], references: [id])
+  t        DateTime
+  p        Float
+  @@id([marketId, t])
+}
+
+model ResultRow {
+  raceId      String
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  votes       Int
+  updatedAt   DateTime  @updatedAt
+  @@id([raceId, candidateId])
+}
+
+model RaceStatus {
+  raceId            String    @id
+  race              Race      @relation(fields: [raceId], references: [id])
+  reportingPct      Float?                   // as published by the source; null if the source doesn't publish it
+  calledCandidateId String?
+  calledBy          String?
+  calledAt          DateTime?
+  calledUrl         String?
+  sourceUpdatedAt   DateTime?
+  flagged           String?                  // e.g. "votes decreased" — admin only
+}
+
+model Setting {                              // key/value: mode = "pre" | "live"
+  key   String @id
+  value String
+}
+
+model JobRun {
+  id         Int      @id @default(autoincrement())
+  job        String
+  startedAt  DateTime
+  finishedAt DateTime?
+  ok         Boolean  @default(false)
+  message    String?
+  @@index([job, startedAt])
+}

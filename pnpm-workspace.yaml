@@ -1,0 +1,12 @@
+# pnpm 10 blocks dependency install scripts unless listed here, so `pnpm install` runs non-interactively.
+onlyBuiltDependencies:
+  - "@prisma/engines" # downloads the schema engine used by prisma migrate
+  - esbuild # verifies its platform binary (used by tsx and vite)
+  - prisma # preinstall version check
+  - sharp # Next.js image optimization; prebuilt today, may build from source on other platforms
+
+# Optional native builds nothing here needs; listed so installs don't warn.
+ignoredBuiltDependencies:
+  - better-sqlite3 # mapshaper GeoPackage support and Prisma's optional SQLite peer
+  - msgpackr-extract # optional speedup for msgpackr (via mapshaper)
+  - unrs-resolver # native binding ships prebuilt; postinstall is only a fallback

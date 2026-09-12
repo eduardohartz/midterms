@@ -1,0 +1,23 @@
+# Development database only. Start: docker compose -f docker/compose.dev.yml up -d
+name: midterms-dev
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: midterms
+      POSTGRES_USER: midterms
+      POSTGRES_PASSWORD: midterms
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U midterms -d midterms"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  pgdata:

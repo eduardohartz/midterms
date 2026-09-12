@@ -1,0 +1,5062 @@
+[
+  {
+    "id": "S-AL",
+    "office": "S",
+    "state": "AL",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama Senate"
+  },
+  {
+    "id": "G-AL",
+    "office": "G",
+    "state": "AL",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama governor"
+  },
+  {
+    "id": "H-AL-01",
+    "office": "H",
+    "state": "AL",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 1st District"
+  },
+  {
+    "id": "H-AL-02",
+    "office": "H",
+    "state": "AL",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 2nd District"
+  },
+  {
+    "id": "H-AL-03",
+    "office": "H",
+    "state": "AL",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 3rd District"
+  },
+  {
+    "id": "H-AL-04",
+    "office": "H",
+    "state": "AL",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 4th District"
+  },
+  {
+    "id": "H-AL-05",
+    "office": "H",
+    "state": "AL",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 5th District"
+  },
+  {
+    "id": "H-AL-06",
+    "office": "H",
+    "state": "AL",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 6th District"
+  },
+  {
+    "id": "H-AL-07",
+    "office": "H",
+    "state": "AL",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alabama's 7th District"
+  },
+  {
+    "id": "S-AK",
+    "office": "S",
+    "state": "AK",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alaska Senate"
+  },
+  {
+    "id": "G-AK",
+    "office": "G",
+    "state": "AK",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alaska governor"
+  },
+  {
+    "id": "H-AK-00",
+    "office": "H",
+    "state": "AK",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Alaska's at-large district"
+  },
+  {
+    "id": "G-AZ",
+    "office": "G",
+    "state": "AZ",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona governor"
+  },
+  {
+    "id": "H-AZ-01",
+    "office": "H",
+    "state": "AZ",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 1st District"
+  },
+  {
+    "id": "H-AZ-02",
+    "office": "H",
+    "state": "AZ",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 2nd District"
+  },
+  {
+    "id": "H-AZ-03",
+    "office": "H",
+    "state": "AZ",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 3rd District"
+  },
+  {
+    "id": "H-AZ-04",
+    "office": "H",
+    "state": "AZ",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 4th District"
+  },
+  {
+    "id": "H-AZ-05",
+    "office": "H",
+    "state": "AZ",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 5th District"
+  },
+  {
+    "id": "H-AZ-06",
+    "office": "H",
+    "state": "AZ",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 6th District"
+  },
+  {
+    "id": "H-AZ-07",
+    "office": "H",
+    "state": "AZ",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 7th District"
+  },
+  {
+    "id": "H-AZ-08",
+    "office": "H",
+    "state": "AZ",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 8th District"
+  },
+  {
+    "id": "H-AZ-09",
+    "office": "H",
+    "state": "AZ",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arizona's 9th District"
+  },
+  {
+    "id": "S-AR",
+    "office": "S",
+    "state": "AR",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas Senate"
+  },
+  {
+    "id": "G-AR",
+    "office": "G",
+    "state": "AR",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas governor"
+  },
+  {
+    "id": "H-AR-01",
+    "office": "H",
+    "state": "AR",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas's 1st District"
+  },
+  {
+    "id": "H-AR-02",
+    "office": "H",
+    "state": "AR",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas's 2nd District"
+  },
+  {
+    "id": "H-AR-03",
+    "office": "H",
+    "state": "AR",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas's 3rd District"
+  },
+  {
+    "id": "H-AR-04",
+    "office": "H",
+    "state": "AR",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Arkansas's 4th District"
+  },
+  {
+    "id": "G-CA",
+    "office": "G",
+    "state": "CA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California governor"
+  },
+  {
+    "id": "H-CA-01",
+    "office": "H",
+    "state": "CA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 1st District"
+  },
+  {
+    "id": "H-CA-02",
+    "office": "H",
+    "state": "CA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 2nd District"
+  },
+  {
+    "id": "H-CA-03",
+    "office": "H",
+    "state": "CA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 3rd District"
+  },
+  {
+    "id": "H-CA-04",
+    "office": "H",
+    "state": "CA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 4th District"
+  },
+  {
+    "id": "H-CA-05",
+    "office": "H",
+    "state": "CA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 5th District"
+  },
+  {
+    "id": "H-CA-06",
+    "office": "H",
+    "state": "CA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 6th District"
+  },
+  {
+    "id": "H-CA-07",
+    "office": "H",
+    "state": "CA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 7th District"
+  },
+  {
+    "id": "H-CA-08",
+    "office": "H",
+    "state": "CA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 8th District"
+  },
+  {
+    "id": "H-CA-09",
+    "office": "H",
+    "state": "CA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 9th District"
+  },
+  {
+    "id": "H-CA-10",
+    "office": "H",
+    "state": "CA",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 10th District"
+  },
+  {
+    "id": "H-CA-11",
+    "office": "H",
+    "state": "CA",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 11th District"
+  },
+  {
+    "id": "H-CA-12",
+    "office": "H",
+    "state": "CA",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 12th District"
+  },
+  {
+    "id": "H-CA-13",
+    "office": "H",
+    "state": "CA",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 13th District"
+  },
+  {
+    "id": "H-CA-14",
+    "office": "H",
+    "state": "CA",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 14th District"
+  },
+  {
+    "id": "H-CA-15",
+    "office": "H",
+    "state": "CA",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 15th District"
+  },
+  {
+    "id": "H-CA-16",
+    "office": "H",
+    "state": "CA",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 16th District"
+  },
+  {
+    "id": "H-CA-17",
+    "office": "H",
+    "state": "CA",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 17th District"
+  },
+  {
+    "id": "H-CA-18",
+    "office": "H",
+    "state": "CA",
+    "district": 18,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 18th District"
+  },
+  {
+    "id": "H-CA-19",
+    "office": "H",
+    "state": "CA",
+    "district": 19,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 19th District"
+  },
+  {
+    "id": "H-CA-20",
+    "office": "H",
+    "state": "CA",
+    "district": 20,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 20th District"
+  },
+  {
+    "id": "H-CA-21",
+    "office": "H",
+    "state": "CA",
+    "district": 21,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 21st District"
+  },
+  {
+    "id": "H-CA-22",
+    "office": "H",
+    "state": "CA",
+    "district": 22,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 22nd District"
+  },
+  {
+    "id": "H-CA-23",
+    "office": "H",
+    "state": "CA",
+    "district": 23,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 23rd District"
+  },
+  {
+    "id": "H-CA-24",
+    "office": "H",
+    "state": "CA",
+    "district": 24,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 24th District"
+  },
+  {
+    "id": "H-CA-25",
+    "office": "H",
+    "state": "CA",
+    "district": 25,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 25th District"
+  },
+  {
+    "id": "H-CA-26",
+    "office": "H",
+    "state": "CA",
+    "district": 26,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 26th District"
+  },
+  {
+    "id": "H-CA-27",
+    "office": "H",
+    "state": "CA",
+    "district": 27,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 27th District"
+  },
+  {
+    "id": "H-CA-28",
+    "office": "H",
+    "state": "CA",
+    "district": 28,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 28th District"
+  },
+  {
+    "id": "H-CA-29",
+    "office": "H",
+    "state": "CA",
+    "district": 29,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 29th District"
+  },
+  {
+    "id": "H-CA-30",
+    "office": "H",
+    "state": "CA",
+    "district": 30,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 30th District"
+  },
+  {
+    "id": "H-CA-31",
+    "office": "H",
+    "state": "CA",
+    "district": 31,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 31st District"
+  },
+  {
+    "id": "H-CA-32",
+    "office": "H",
+    "state": "CA",
+    "district": 32,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 32nd District"
+  },
+  {
+    "id": "H-CA-33",
+    "office": "H",
+    "state": "CA",
+    "district": 33,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 33rd District"
+  },
+  {
+    "id": "H-CA-34",
+    "office": "H",
+    "state": "CA",
+    "district": 34,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 34th District"
+  },
+  {
+    "id": "H-CA-35",
+    "office": "H",
+    "state": "CA",
+    "district": 35,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 35th District"
+  },
+  {
+    "id": "H-CA-36",
+    "office": "H",
+    "state": "CA",
+    "district": 36,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 36th District"
+  },
+  {
+    "id": "H-CA-37",
+    "office": "H",
+    "state": "CA",
+    "district": 37,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 37th District"
+  },
+  {
+    "id": "H-CA-38",
+    "office": "H",
+    "state": "CA",
+    "district": 38,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 38th District"
+  },
+  {
+    "id": "H-CA-39",
+    "office": "H",
+    "state": "CA",
+    "district": 39,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 39th District"
+  },
+  {
+    "id": "H-CA-40",
+    "office": "H",
+    "state": "CA",
+    "district": 40,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 40th District"
+  },
+  {
+    "id": "H-CA-41",
+    "office": "H",
+    "state": "CA",
+    "district": 41,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 41st District"
+  },
+  {
+    "id": "H-CA-42",
+    "office": "H",
+    "state": "CA",
+    "district": 42,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 42nd District"
+  },
+  {
+    "id": "H-CA-43",
+    "office": "H",
+    "state": "CA",
+    "district": 43,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 43rd District"
+  },
+  {
+    "id": "H-CA-44",
+    "office": "H",
+    "state": "CA",
+    "district": 44,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 44th District"
+  },
+  {
+    "id": "H-CA-45",
+    "office": "H",
+    "state": "CA",
+    "district": 45,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 45th District"
+  },
+  {
+    "id": "H-CA-46",
+    "office": "H",
+    "state": "CA",
+    "district": 46,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 46th District"
+  },
+  {
+    "id": "H-CA-47",
+    "office": "H",
+    "state": "CA",
+    "district": 47,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 47th District"
+  },
+  {
+    "id": "H-CA-48",
+    "office": "H",
+    "state": "CA",
+    "district": 48,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 48th District"
+  },
+  {
+    "id": "H-CA-49",
+    "office": "H",
+    "state": "CA",
+    "district": 49,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 49th District"
+  },
+  {
+    "id": "H-CA-50",
+    "office": "H",
+    "state": "CA",
+    "district": 50,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 50th District"
+  },
+  {
+    "id": "H-CA-51",
+    "office": "H",
+    "state": "CA",
+    "district": 51,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 51st District"
+  },
+  {
+    "id": "H-CA-52",
+    "office": "H",
+    "state": "CA",
+    "district": 52,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "California's 52nd District"
+  },
+  {
+    "id": "S-CO",
+    "office": "S",
+    "state": "CO",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado Senate"
+  },
+  {
+    "id": "G-CO",
+    "office": "G",
+    "state": "CO",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado governor"
+  },
+  {
+    "id": "H-CO-01",
+    "office": "H",
+    "state": "CO",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 1st District"
+  },
+  {
+    "id": "H-CO-02",
+    "office": "H",
+    "state": "CO",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 2nd District"
+  },
+  {
+    "id": "H-CO-03",
+    "office": "H",
+    "state": "CO",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 3rd District"
+  },
+  {
+    "id": "H-CO-04",
+    "office": "H",
+    "state": "CO",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 4th District"
+  },
+  {
+    "id": "H-CO-05",
+    "office": "H",
+    "state": "CO",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 5th District"
+  },
+  {
+    "id": "H-CO-06",
+    "office": "H",
+    "state": "CO",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 6th District"
+  },
+  {
+    "id": "H-CO-07",
+    "office": "H",
+    "state": "CO",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 7th District"
+  },
+  {
+    "id": "H-CO-08",
+    "office": "H",
+    "state": "CO",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Colorado's 8th District"
+  },
+  {
+    "id": "G-CT",
+    "office": "G",
+    "state": "CT",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut governor"
+  },
+  {
+    "id": "H-CT-01",
+    "office": "H",
+    "state": "CT",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut's 1st District"
+  },
+  {
+    "id": "H-CT-02",
+    "office": "H",
+    "state": "CT",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut's 2nd District"
+  },
+  {
+    "id": "H-CT-03",
+    "office": "H",
+    "state": "CT",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut's 3rd District"
+  },
+  {
+    "id": "H-CT-04",
+    "office": "H",
+    "state": "CT",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut's 4th District"
+  },
+  {
+    "id": "H-CT-05",
+    "office": "H",
+    "state": "CT",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Connecticut's 5th District"
+  },
+  {
+    "id": "S-DE",
+    "office": "S",
+    "state": "DE",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Delaware Senate"
+  },
+  {
+    "id": "H-DE-00",
+    "office": "H",
+    "state": "DE",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Delaware's at-large district"
+  },
+  {
+    "id": "S-FL-SP",
+    "office": "S",
+    "state": "FL",
+    "district": null,
+    "special": true,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida Senate (special)"
+  },
+  {
+    "id": "G-FL",
+    "office": "G",
+    "state": "FL",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida governor"
+  },
+  {
+    "id": "H-FL-01",
+    "office": "H",
+    "state": "FL",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 1st District"
+  },
+  {
+    "id": "H-FL-02",
+    "office": "H",
+    "state": "FL",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 2nd District"
+  },
+  {
+    "id": "H-FL-03",
+    "office": "H",
+    "state": "FL",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 3rd District"
+  },
+  {
+    "id": "H-FL-04",
+    "office": "H",
+    "state": "FL",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 4th District"
+  },
+  {
+    "id": "H-FL-05",
+    "office": "H",
+    "state": "FL",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 5th District"
+  },
+  {
+    "id": "H-FL-06",
+    "office": "H",
+    "state": "FL",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 6th District"
+  },
+  {
+    "id": "H-FL-07",
+    "office": "H",
+    "state": "FL",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 7th District"
+  },
+  {
+    "id": "H-FL-08",
+    "office": "H",
+    "state": "FL",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 8th District"
+  },
+  {
+    "id": "H-FL-09",
+    "office": "H",
+    "state": "FL",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 9th District"
+  },
+  {
+    "id": "H-FL-10",
+    "office": "H",
+    "state": "FL",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 10th District"
+  },
+  {
+    "id": "H-FL-11",
+    "office": "H",
+    "state": "FL",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 11th District"
+  },
+  {
+    "id": "H-FL-12",
+    "office": "H",
+    "state": "FL",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 12th District"
+  },
+  {
+    "id": "H-FL-13",
+    "office": "H",
+    "state": "FL",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 13th District"
+  },
+  {
+    "id": "H-FL-14",
+    "office": "H",
+    "state": "FL",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 14th District"
+  },
+  {
+    "id": "H-FL-15",
+    "office": "H",
+    "state": "FL",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 15th District"
+  },
+  {
+    "id": "H-FL-16",
+    "office": "H",
+    "state": "FL",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 16th District"
+  },
+  {
+    "id": "H-FL-17",
+    "office": "H",
+    "state": "FL",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 17th District"
+  },
+  {
+    "id": "H-FL-18",
+    "office": "H",
+    "state": "FL",
+    "district": 18,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 18th District"
+  },
+  {
+    "id": "H-FL-19",
+    "office": "H",
+    "state": "FL",
+    "district": 19,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 19th District"
+  },
+  {
+    "id": "H-FL-20",
+    "office": "H",
+    "state": "FL",
+    "district": 20,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 20th District"
+  },
+  {
+    "id": "H-FL-21",
+    "office": "H",
+    "state": "FL",
+    "district": 21,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 21st District"
+  },
+  {
+    "id": "H-FL-22",
+    "office": "H",
+    "state": "FL",
+    "district": 22,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 22nd District"
+  },
+  {
+    "id": "H-FL-23",
+    "office": "H",
+    "state": "FL",
+    "district": 23,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 23rd District"
+  },
+  {
+    "id": "H-FL-24",
+    "office": "H",
+    "state": "FL",
+    "district": 24,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 24th District"
+  },
+  {
+    "id": "H-FL-25",
+    "office": "H",
+    "state": "FL",
+    "district": 25,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 25th District"
+  },
+  {
+    "id": "H-FL-26",
+    "office": "H",
+    "state": "FL",
+    "district": 26,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 26th District"
+  },
+  {
+    "id": "H-FL-27",
+    "office": "H",
+    "state": "FL",
+    "district": 27,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 27th District"
+  },
+  {
+    "id": "H-FL-28",
+    "office": "H",
+    "state": "FL",
+    "district": 28,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Florida's 28th District"
+  },
+  {
+    "id": "S-GA",
+    "office": "S",
+    "state": "GA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia Senate"
+  },
+  {
+    "id": "G-GA",
+    "office": "G",
+    "state": "GA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia governor"
+  },
+  {
+    "id": "H-GA-01",
+    "office": "H",
+    "state": "GA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 1st District"
+  },
+  {
+    "id": "H-GA-02",
+    "office": "H",
+    "state": "GA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 2nd District"
+  },
+  {
+    "id": "H-GA-03",
+    "office": "H",
+    "state": "GA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 3rd District"
+  },
+  {
+    "id": "H-GA-04",
+    "office": "H",
+    "state": "GA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 4th District"
+  },
+  {
+    "id": "H-GA-05",
+    "office": "H",
+    "state": "GA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 5th District"
+  },
+  {
+    "id": "H-GA-06",
+    "office": "H",
+    "state": "GA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 6th District"
+  },
+  {
+    "id": "H-GA-07",
+    "office": "H",
+    "state": "GA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 7th District"
+  },
+  {
+    "id": "H-GA-08",
+    "office": "H",
+    "state": "GA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 8th District"
+  },
+  {
+    "id": "H-GA-09",
+    "office": "H",
+    "state": "GA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 9th District"
+  },
+  {
+    "id": "H-GA-10",
+    "office": "H",
+    "state": "GA",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 10th District"
+  },
+  {
+    "id": "H-GA-11",
+    "office": "H",
+    "state": "GA",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 11th District"
+  },
+  {
+    "id": "H-GA-12",
+    "office": "H",
+    "state": "GA",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 12th District"
+  },
+  {
+    "id": "H-GA-13",
+    "office": "H",
+    "state": "GA",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 13th District"
+  },
+  {
+    "id": "H-GA-14",
+    "office": "H",
+    "state": "GA",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Georgia's 14th District"
+  },
+  {
+    "id": "G-HI",
+    "office": "G",
+    "state": "HI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Hawaii governor"
+  },
+  {
+    "id": "H-HI-01",
+    "office": "H",
+    "state": "HI",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Hawaii's 1st District"
+  },
+  {
+    "id": "H-HI-02",
+    "office": "H",
+    "state": "HI",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Hawaii's 2nd District"
+  },
+  {
+    "id": "S-ID",
+    "office": "S",
+    "state": "ID",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Idaho Senate"
+  },
+  {
+    "id": "G-ID",
+    "office": "G",
+    "state": "ID",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Idaho governor"
+  },
+  {
+    "id": "H-ID-01",
+    "office": "H",
+    "state": "ID",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Idaho's 1st District"
+  },
+  {
+    "id": "H-ID-02",
+    "office": "H",
+    "state": "ID",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Idaho's 2nd District"
+  },
+  {
+    "id": "S-IL",
+    "office": "S",
+    "state": "IL",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois Senate"
+  },
+  {
+    "id": "G-IL",
+    "office": "G",
+    "state": "IL",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois governor"
+  },
+  {
+    "id": "H-IL-01",
+    "office": "H",
+    "state": "IL",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 1st District"
+  },
+  {
+    "id": "H-IL-02",
+    "office": "H",
+    "state": "IL",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 2nd District"
+  },
+  {
+    "id": "H-IL-03",
+    "office": "H",
+    "state": "IL",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 3rd District"
+  },
+  {
+    "id": "H-IL-04",
+    "office": "H",
+    "state": "IL",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 4th District"
+  },
+  {
+    "id": "H-IL-05",
+    "office": "H",
+    "state": "IL",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 5th District"
+  },
+  {
+    "id": "H-IL-06",
+    "office": "H",
+    "state": "IL",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 6th District"
+  },
+  {
+    "id": "H-IL-07",
+    "office": "H",
+    "state": "IL",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 7th District"
+  },
+  {
+    "id": "H-IL-08",
+    "office": "H",
+    "state": "IL",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 8th District"
+  },
+  {
+    "id": "H-IL-09",
+    "office": "H",
+    "state": "IL",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 9th District"
+  },
+  {
+    "id": "H-IL-10",
+    "office": "H",
+    "state": "IL",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 10th District"
+  },
+  {
+    "id": "H-IL-11",
+    "office": "H",
+    "state": "IL",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 11th District"
+  },
+  {
+    "id": "H-IL-12",
+    "office": "H",
+    "state": "IL",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 12th District"
+  },
+  {
+    "id": "H-IL-13",
+    "office": "H",
+    "state": "IL",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 13th District"
+  },
+  {
+    "id": "H-IL-14",
+    "office": "H",
+    "state": "IL",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 14th District"
+  },
+  {
+    "id": "H-IL-15",
+    "office": "H",
+    "state": "IL",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 15th District"
+  },
+  {
+    "id": "H-IL-16",
+    "office": "H",
+    "state": "IL",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 16th District"
+  },
+  {
+    "id": "H-IL-17",
+    "office": "H",
+    "state": "IL",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Illinois's 17th District"
+  },
+  {
+    "id": "H-IN-01",
+    "office": "H",
+    "state": "IN",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 1st District"
+  },
+  {
+    "id": "H-IN-02",
+    "office": "H",
+    "state": "IN",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 2nd District"
+  },
+  {
+    "id": "H-IN-03",
+    "office": "H",
+    "state": "IN",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 3rd District"
+  },
+  {
+    "id": "H-IN-04",
+    "office": "H",
+    "state": "IN",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 4th District"
+  },
+  {
+    "id": "H-IN-05",
+    "office": "H",
+    "state": "IN",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 5th District"
+  },
+  {
+    "id": "H-IN-06",
+    "office": "H",
+    "state": "IN",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 6th District"
+  },
+  {
+    "id": "H-IN-07",
+    "office": "H",
+    "state": "IN",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 7th District"
+  },
+  {
+    "id": "H-IN-08",
+    "office": "H",
+    "state": "IN",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 8th District"
+  },
+  {
+    "id": "H-IN-09",
+    "office": "H",
+    "state": "IN",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Indiana's 9th District"
+  },
+  {
+    "id": "S-IA",
+    "office": "S",
+    "state": "IA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa Senate"
+  },
+  {
+    "id": "G-IA",
+    "office": "G",
+    "state": "IA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa governor"
+  },
+  {
+    "id": "H-IA-01",
+    "office": "H",
+    "state": "IA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa's 1st District"
+  },
+  {
+    "id": "H-IA-02",
+    "office": "H",
+    "state": "IA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa's 2nd District"
+  },
+  {
+    "id": "H-IA-03",
+    "office": "H",
+    "state": "IA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa's 3rd District"
+  },
+  {
+    "id": "H-IA-04",
+    "office": "H",
+    "state": "IA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Iowa's 4th District"
+  },
+  {
+    "id": "S-KS",
+    "office": "S",
+    "state": "KS",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas Senate"
+  },
+  {
+    "id": "G-KS",
+    "office": "G",
+    "state": "KS",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas governor"
+  },
+  {
+    "id": "H-KS-01",
+    "office": "H",
+    "state": "KS",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas's 1st District"
+  },
+  {
+    "id": "H-KS-02",
+    "office": "H",
+    "state": "KS",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas's 2nd District"
+  },
+  {
+    "id": "H-KS-03",
+    "office": "H",
+    "state": "KS",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas's 3rd District"
+  },
+  {
+    "id": "H-KS-04",
+    "office": "H",
+    "state": "KS",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kansas's 4th District"
+  },
+  {
+    "id": "S-KY",
+    "office": "S",
+    "state": "KY",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky Senate"
+  },
+  {
+    "id": "H-KY-01",
+    "office": "H",
+    "state": "KY",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 1st District"
+  },
+  {
+    "id": "H-KY-02",
+    "office": "H",
+    "state": "KY",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 2nd District"
+  },
+  {
+    "id": "H-KY-03",
+    "office": "H",
+    "state": "KY",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 3rd District"
+  },
+  {
+    "id": "H-KY-04",
+    "office": "H",
+    "state": "KY",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 4th District"
+  },
+  {
+    "id": "H-KY-05",
+    "office": "H",
+    "state": "KY",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 5th District"
+  },
+  {
+    "id": "H-KY-06",
+    "office": "H",
+    "state": "KY",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Kentucky's 6th District"
+  },
+  {
+    "id": "S-LA",
+    "office": "S",
+    "state": "LA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana Senate"
+  },
+  {
+    "id": "H-LA-01",
+    "office": "H",
+    "state": "LA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 1st District"
+  },
+  {
+    "id": "H-LA-02",
+    "office": "H",
+    "state": "LA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 2nd District"
+  },
+  {
+    "id": "H-LA-03",
+    "office": "H",
+    "state": "LA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 3rd District"
+  },
+  {
+    "id": "H-LA-04",
+    "office": "H",
+    "state": "LA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 4th District"
+  },
+  {
+    "id": "H-LA-05",
+    "office": "H",
+    "state": "LA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 5th District"
+  },
+  {
+    "id": "H-LA-06",
+    "office": "H",
+    "state": "LA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Louisiana's 6th District"
+  },
+  {
+    "id": "S-ME",
+    "office": "S",
+    "state": "ME",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maine Senate"
+  },
+  {
+    "id": "G-ME",
+    "office": "G",
+    "state": "ME",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maine governor"
+  },
+  {
+    "id": "H-ME-01",
+    "office": "H",
+    "state": "ME",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maine's 1st District"
+  },
+  {
+    "id": "H-ME-02",
+    "office": "H",
+    "state": "ME",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maine's 2nd District"
+  },
+  {
+    "id": "G-MD",
+    "office": "G",
+    "state": "MD",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland governor"
+  },
+  {
+    "id": "H-MD-01",
+    "office": "H",
+    "state": "MD",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 1st District"
+  },
+  {
+    "id": "H-MD-02",
+    "office": "H",
+    "state": "MD",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 2nd District"
+  },
+  {
+    "id": "H-MD-03",
+    "office": "H",
+    "state": "MD",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 3rd District"
+  },
+  {
+    "id": "H-MD-04",
+    "office": "H",
+    "state": "MD",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 4th District"
+  },
+  {
+    "id": "H-MD-05",
+    "office": "H",
+    "state": "MD",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 5th District"
+  },
+  {
+    "id": "H-MD-06",
+    "office": "H",
+    "state": "MD",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 6th District"
+  },
+  {
+    "id": "H-MD-07",
+    "office": "H",
+    "state": "MD",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 7th District"
+  },
+  {
+    "id": "H-MD-08",
+    "office": "H",
+    "state": "MD",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Maryland's 8th District"
+  },
+  {
+    "id": "S-MA",
+    "office": "S",
+    "state": "MA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts Senate"
+  },
+  {
+    "id": "G-MA",
+    "office": "G",
+    "state": "MA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts governor"
+  },
+  {
+    "id": "H-MA-01",
+    "office": "H",
+    "state": "MA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 1st District"
+  },
+  {
+    "id": "H-MA-02",
+    "office": "H",
+    "state": "MA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 2nd District"
+  },
+  {
+    "id": "H-MA-03",
+    "office": "H",
+    "state": "MA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 3rd District"
+  },
+  {
+    "id": "H-MA-04",
+    "office": "H",
+    "state": "MA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 4th District"
+  },
+  {
+    "id": "H-MA-05",
+    "office": "H",
+    "state": "MA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 5th District"
+  },
+  {
+    "id": "H-MA-06",
+    "office": "H",
+    "state": "MA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 6th District"
+  },
+  {
+    "id": "H-MA-07",
+    "office": "H",
+    "state": "MA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 7th District"
+  },
+  {
+    "id": "H-MA-08",
+    "office": "H",
+    "state": "MA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 8th District"
+  },
+  {
+    "id": "H-MA-09",
+    "office": "H",
+    "state": "MA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Massachusetts's 9th District"
+  },
+  {
+    "id": "S-MI",
+    "office": "S",
+    "state": "MI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan Senate"
+  },
+  {
+    "id": "G-MI",
+    "office": "G",
+    "state": "MI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan governor"
+  },
+  {
+    "id": "H-MI-01",
+    "office": "H",
+    "state": "MI",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 1st District"
+  },
+  {
+    "id": "H-MI-02",
+    "office": "H",
+    "state": "MI",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 2nd District"
+  },
+  {
+    "id": "H-MI-03",
+    "office": "H",
+    "state": "MI",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 3rd District"
+  },
+  {
+    "id": "H-MI-04",
+    "office": "H",
+    "state": "MI",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 4th District"
+  },
+  {
+    "id": "H-MI-05",
+    "office": "H",
+    "state": "MI",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 5th District"
+  },
+  {
+    "id": "H-MI-06",
+    "office": "H",
+    "state": "MI",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 6th District"
+  },
+  {
+    "id": "H-MI-07",
+    "office": "H",
+    "state": "MI",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 7th District"
+  },
+  {
+    "id": "H-MI-08",
+    "office": "H",
+    "state": "MI",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 8th District"
+  },
+  {
+    "id": "H-MI-09",
+    "office": "H",
+    "state": "MI",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 9th District"
+  },
+  {
+    "id": "H-MI-10",
+    "office": "H",
+    "state": "MI",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 10th District"
+  },
+  {
+    "id": "H-MI-11",
+    "office": "H",
+    "state": "MI",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 11th District"
+  },
+  {
+    "id": "H-MI-12",
+    "office": "H",
+    "state": "MI",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 12th District"
+  },
+  {
+    "id": "H-MI-13",
+    "office": "H",
+    "state": "MI",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Michigan's 13th District"
+  },
+  {
+    "id": "S-MN",
+    "office": "S",
+    "state": "MN",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota Senate"
+  },
+  {
+    "id": "G-MN",
+    "office": "G",
+    "state": "MN",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota governor"
+  },
+  {
+    "id": "H-MN-01",
+    "office": "H",
+    "state": "MN",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 1st District"
+  },
+  {
+    "id": "H-MN-02",
+    "office": "H",
+    "state": "MN",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 2nd District"
+  },
+  {
+    "id": "H-MN-03",
+    "office": "H",
+    "state": "MN",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 3rd District"
+  },
+  {
+    "id": "H-MN-04",
+    "office": "H",
+    "state": "MN",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 4th District"
+  },
+  {
+    "id": "H-MN-05",
+    "office": "H",
+    "state": "MN",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 5th District"
+  },
+  {
+    "id": "H-MN-06",
+    "office": "H",
+    "state": "MN",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 6th District"
+  },
+  {
+    "id": "H-MN-07",
+    "office": "H",
+    "state": "MN",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 7th District"
+  },
+  {
+    "id": "H-MN-08",
+    "office": "H",
+    "state": "MN",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Minnesota's 8th District"
+  },
+  {
+    "id": "S-MS",
+    "office": "S",
+    "state": "MS",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Mississippi Senate"
+  },
+  {
+    "id": "H-MS-01",
+    "office": "H",
+    "state": "MS",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Mississippi's 1st District"
+  },
+  {
+    "id": "H-MS-02",
+    "office": "H",
+    "state": "MS",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Mississippi's 2nd District"
+  },
+  {
+    "id": "H-MS-03",
+    "office": "H",
+    "state": "MS",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Mississippi's 3rd District"
+  },
+  {
+    "id": "H-MS-04",
+    "office": "H",
+    "state": "MS",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Mississippi's 4th District"
+  },
+  {
+    "id": "H-MO-01",
+    "office": "H",
+    "state": "MO",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 1st District"
+  },
+  {
+    "id": "H-MO-02",
+    "office": "H",
+    "state": "MO",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 2nd District"
+  },
+  {
+    "id": "H-MO-03",
+    "office": "H",
+    "state": "MO",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 3rd District"
+  },
+  {
+    "id": "H-MO-04",
+    "office": "H",
+    "state": "MO",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 4th District"
+  },
+  {
+    "id": "H-MO-05",
+    "office": "H",
+    "state": "MO",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 5th District"
+  },
+  {
+    "id": "H-MO-06",
+    "office": "H",
+    "state": "MO",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 6th District"
+  },
+  {
+    "id": "H-MO-07",
+    "office": "H",
+    "state": "MO",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 7th District"
+  },
+  {
+    "id": "H-MO-08",
+    "office": "H",
+    "state": "MO",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Missouri's 8th District"
+  },
+  {
+    "id": "S-MT",
+    "office": "S",
+    "state": "MT",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Montana Senate"
+  },
+  {
+    "id": "H-MT-01",
+    "office": "H",
+    "state": "MT",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Montana's 1st District"
+  },
+  {
+    "id": "H-MT-02",
+    "office": "H",
+    "state": "MT",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Montana's 2nd District"
+  },
+  {
+    "id": "S-NE",
+    "office": "S",
+    "state": "NE",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nebraska Senate"
+  },
+  {
+    "id": "G-NE",
+    "office": "G",
+    "state": "NE",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nebraska governor"
+  },
+  {
+    "id": "H-NE-01",
+    "office": "H",
+    "state": "NE",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nebraska's 1st District"
+  },
+  {
+    "id": "H-NE-02",
+    "office": "H",
+    "state": "NE",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nebraska's 2nd District"
+  },
+  {
+    "id": "H-NE-03",
+    "office": "H",
+    "state": "NE",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nebraska's 3rd District"
+  },
+  {
+    "id": "G-NV",
+    "office": "G",
+    "state": "NV",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nevada governor"
+  },
+  {
+    "id": "H-NV-01",
+    "office": "H",
+    "state": "NV",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nevada's 1st District"
+  },
+  {
+    "id": "H-NV-02",
+    "office": "H",
+    "state": "NV",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nevada's 2nd District"
+  },
+  {
+    "id": "H-NV-03",
+    "office": "H",
+    "state": "NV",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nevada's 3rd District"
+  },
+  {
+    "id": "H-NV-04",
+    "office": "H",
+    "state": "NV",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Nevada's 4th District"
+  },
+  {
+    "id": "S-NH",
+    "office": "S",
+    "state": "NH",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Hampshire Senate"
+  },
+  {
+    "id": "G-NH",
+    "office": "G",
+    "state": "NH",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Hampshire governor"
+  },
+  {
+    "id": "H-NH-01",
+    "office": "H",
+    "state": "NH",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Hampshire's 1st District"
+  },
+  {
+    "id": "H-NH-02",
+    "office": "H",
+    "state": "NH",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Hampshire's 2nd District"
+  },
+  {
+    "id": "S-NJ",
+    "office": "S",
+    "state": "NJ",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey Senate"
+  },
+  {
+    "id": "H-NJ-01",
+    "office": "H",
+    "state": "NJ",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 1st District"
+  },
+  {
+    "id": "H-NJ-02",
+    "office": "H",
+    "state": "NJ",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 2nd District"
+  },
+  {
+    "id": "H-NJ-03",
+    "office": "H",
+    "state": "NJ",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 3rd District"
+  },
+  {
+    "id": "H-NJ-04",
+    "office": "H",
+    "state": "NJ",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 4th District"
+  },
+  {
+    "id": "H-NJ-05",
+    "office": "H",
+    "state": "NJ",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 5th District"
+  },
+  {
+    "id": "H-NJ-06",
+    "office": "H",
+    "state": "NJ",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 6th District"
+  },
+  {
+    "id": "H-NJ-07",
+    "office": "H",
+    "state": "NJ",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 7th District"
+  },
+  {
+    "id": "H-NJ-08",
+    "office": "H",
+    "state": "NJ",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 8th District"
+  },
+  {
+    "id": "H-NJ-09",
+    "office": "H",
+    "state": "NJ",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 9th District"
+  },
+  {
+    "id": "H-NJ-10",
+    "office": "H",
+    "state": "NJ",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 10th District"
+  },
+  {
+    "id": "H-NJ-11",
+    "office": "H",
+    "state": "NJ",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 11th District"
+  },
+  {
+    "id": "H-NJ-12",
+    "office": "H",
+    "state": "NJ",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Jersey's 12th District"
+  },
+  {
+    "id": "S-NM",
+    "office": "S",
+    "state": "NM",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Mexico Senate"
+  },
+  {
+    "id": "G-NM",
+    "office": "G",
+    "state": "NM",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Mexico governor"
+  },
+  {
+    "id": "H-NM-01",
+    "office": "H",
+    "state": "NM",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Mexico's 1st District"
+  },
+  {
+    "id": "H-NM-02",
+    "office": "H",
+    "state": "NM",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Mexico's 2nd District"
+  },
+  {
+    "id": "H-NM-03",
+    "office": "H",
+    "state": "NM",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New Mexico's 3rd District"
+  },
+  {
+    "id": "G-NY",
+    "office": "G",
+    "state": "NY",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York governor"
+  },
+  {
+    "id": "H-NY-01",
+    "office": "H",
+    "state": "NY",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 1st District"
+  },
+  {
+    "id": "H-NY-02",
+    "office": "H",
+    "state": "NY",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 2nd District"
+  },
+  {
+    "id": "H-NY-03",
+    "office": "H",
+    "state": "NY",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 3rd District"
+  },
+  {
+    "id": "H-NY-04",
+    "office": "H",
+    "state": "NY",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 4th District"
+  },
+  {
+    "id": "H-NY-05",
+    "office": "H",
+    "state": "NY",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 5th District"
+  },
+  {
+    "id": "H-NY-06",
+    "office": "H",
+    "state": "NY",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 6th District"
+  },
+  {
+    "id": "H-NY-07",
+    "office": "H",
+    "state": "NY",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 7th District"
+  },
+  {
+    "id": "H-NY-08",
+    "office": "H",
+    "state": "NY",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 8th District"
+  },
+  {
+    "id": "H-NY-09",
+    "office": "H",
+    "state": "NY",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 9th District"
+  },
+  {
+    "id": "H-NY-10",
+    "office": "H",
+    "state": "NY",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 10th District"
+  },
+  {
+    "id": "H-NY-11",
+    "office": "H",
+    "state": "NY",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 11th District"
+  },
+  {
+    "id": "H-NY-12",
+    "office": "H",
+    "state": "NY",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 12th District"
+  },
+  {
+    "id": "H-NY-13",
+    "office": "H",
+    "state": "NY",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 13th District"
+  },
+  {
+    "id": "H-NY-14",
+    "office": "H",
+    "state": "NY",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 14th District"
+  },
+  {
+    "id": "H-NY-15",
+    "office": "H",
+    "state": "NY",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 15th District"
+  },
+  {
+    "id": "H-NY-16",
+    "office": "H",
+    "state": "NY",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 16th District"
+  },
+  {
+    "id": "H-NY-17",
+    "office": "H",
+    "state": "NY",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 17th District"
+  },
+  {
+    "id": "H-NY-18",
+    "office": "H",
+    "state": "NY",
+    "district": 18,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 18th District"
+  },
+  {
+    "id": "H-NY-19",
+    "office": "H",
+    "state": "NY",
+    "district": 19,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 19th District"
+  },
+  {
+    "id": "H-NY-20",
+    "office": "H",
+    "state": "NY",
+    "district": 20,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 20th District"
+  },
+  {
+    "id": "H-NY-21",
+    "office": "H",
+    "state": "NY",
+    "district": 21,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 21st District"
+  },
+  {
+    "id": "H-NY-22",
+    "office": "H",
+    "state": "NY",
+    "district": 22,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 22nd District"
+  },
+  {
+    "id": "H-NY-23",
+    "office": "H",
+    "state": "NY",
+    "district": 23,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 23rd District"
+  },
+  {
+    "id": "H-NY-24",
+    "office": "H",
+    "state": "NY",
+    "district": 24,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 24th District"
+  },
+  {
+    "id": "H-NY-25",
+    "office": "H",
+    "state": "NY",
+    "district": 25,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 25th District"
+  },
+  {
+    "id": "H-NY-26",
+    "office": "H",
+    "state": "NY",
+    "district": 26,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "New York's 26th District"
+  },
+  {
+    "id": "S-NC",
+    "office": "S",
+    "state": "NC",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina Senate"
+  },
+  {
+    "id": "H-NC-01",
+    "office": "H",
+    "state": "NC",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 1st District"
+  },
+  {
+    "id": "H-NC-02",
+    "office": "H",
+    "state": "NC",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 2nd District"
+  },
+  {
+    "id": "H-NC-03",
+    "office": "H",
+    "state": "NC",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 3rd District"
+  },
+  {
+    "id": "H-NC-04",
+    "office": "H",
+    "state": "NC",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 4th District"
+  },
+  {
+    "id": "H-NC-05",
+    "office": "H",
+    "state": "NC",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 5th District"
+  },
+  {
+    "id": "H-NC-06",
+    "office": "H",
+    "state": "NC",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 6th District"
+  },
+  {
+    "id": "H-NC-07",
+    "office": "H",
+    "state": "NC",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 7th District"
+  },
+  {
+    "id": "H-NC-08",
+    "office": "H",
+    "state": "NC",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 8th District"
+  },
+  {
+    "id": "H-NC-09",
+    "office": "H",
+    "state": "NC",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 9th District"
+  },
+  {
+    "id": "H-NC-10",
+    "office": "H",
+    "state": "NC",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 10th District"
+  },
+  {
+    "id": "H-NC-11",
+    "office": "H",
+    "state": "NC",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 11th District"
+  },
+  {
+    "id": "H-NC-12",
+    "office": "H",
+    "state": "NC",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 12th District"
+  },
+  {
+    "id": "H-NC-13",
+    "office": "H",
+    "state": "NC",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 13th District"
+  },
+  {
+    "id": "H-NC-14",
+    "office": "H",
+    "state": "NC",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Carolina's 14th District"
+  },
+  {
+    "id": "H-ND-00",
+    "office": "H",
+    "state": "ND",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "North Dakota's at-large district"
+  },
+  {
+    "id": "S-OH-SP",
+    "office": "S",
+    "state": "OH",
+    "district": null,
+    "special": true,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio Senate (special)"
+  },
+  {
+    "id": "G-OH",
+    "office": "G",
+    "state": "OH",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio governor"
+  },
+  {
+    "id": "H-OH-01",
+    "office": "H",
+    "state": "OH",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 1st District"
+  },
+  {
+    "id": "H-OH-02",
+    "office": "H",
+    "state": "OH",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 2nd District"
+  },
+  {
+    "id": "H-OH-03",
+    "office": "H",
+    "state": "OH",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 3rd District"
+  },
+  {
+    "id": "H-OH-04",
+    "office": "H",
+    "state": "OH",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 4th District"
+  },
+  {
+    "id": "H-OH-05",
+    "office": "H",
+    "state": "OH",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 5th District"
+  },
+  {
+    "id": "H-OH-06",
+    "office": "H",
+    "state": "OH",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 6th District"
+  },
+  {
+    "id": "H-OH-07",
+    "office": "H",
+    "state": "OH",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 7th District"
+  },
+  {
+    "id": "H-OH-08",
+    "office": "H",
+    "state": "OH",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 8th District"
+  },
+  {
+    "id": "H-OH-09",
+    "office": "H",
+    "state": "OH",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 9th District"
+  },
+  {
+    "id": "H-OH-10",
+    "office": "H",
+    "state": "OH",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 10th District"
+  },
+  {
+    "id": "H-OH-11",
+    "office": "H",
+    "state": "OH",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 11th District"
+  },
+  {
+    "id": "H-OH-12",
+    "office": "H",
+    "state": "OH",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 12th District"
+  },
+  {
+    "id": "H-OH-13",
+    "office": "H",
+    "state": "OH",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 13th District"
+  },
+  {
+    "id": "H-OH-14",
+    "office": "H",
+    "state": "OH",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 14th District"
+  },
+  {
+    "id": "H-OH-15",
+    "office": "H",
+    "state": "OH",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Ohio's 15th District"
+  },
+  {
+    "id": "S-OK",
+    "office": "S",
+    "state": "OK",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma Senate"
+  },
+  {
+    "id": "G-OK",
+    "office": "G",
+    "state": "OK",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma governor"
+  },
+  {
+    "id": "H-OK-01",
+    "office": "H",
+    "state": "OK",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma's 1st District"
+  },
+  {
+    "id": "H-OK-02",
+    "office": "H",
+    "state": "OK",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma's 2nd District"
+  },
+  {
+    "id": "H-OK-03",
+    "office": "H",
+    "state": "OK",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma's 3rd District"
+  },
+  {
+    "id": "H-OK-04",
+    "office": "H",
+    "state": "OK",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma's 4th District"
+  },
+  {
+    "id": "H-OK-05",
+    "office": "H",
+    "state": "OK",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oklahoma's 5th District"
+  },
+  {
+    "id": "S-OR",
+    "office": "S",
+    "state": "OR",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon Senate"
+  },
+  {
+    "id": "G-OR",
+    "office": "G",
+    "state": "OR",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon governor"
+  },
+  {
+    "id": "H-OR-01",
+    "office": "H",
+    "state": "OR",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 1st District"
+  },
+  {
+    "id": "H-OR-02",
+    "office": "H",
+    "state": "OR",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 2nd District"
+  },
+  {
+    "id": "H-OR-03",
+    "office": "H",
+    "state": "OR",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 3rd District"
+  },
+  {
+    "id": "H-OR-04",
+    "office": "H",
+    "state": "OR",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 4th District"
+  },
+  {
+    "id": "H-OR-05",
+    "office": "H",
+    "state": "OR",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 5th District"
+  },
+  {
+    "id": "H-OR-06",
+    "office": "H",
+    "state": "OR",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Oregon's 6th District"
+  },
+  {
+    "id": "G-PA",
+    "office": "G",
+    "state": "PA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania governor"
+  },
+  {
+    "id": "H-PA-01",
+    "office": "H",
+    "state": "PA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 1st District"
+  },
+  {
+    "id": "H-PA-02",
+    "office": "H",
+    "state": "PA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 2nd District"
+  },
+  {
+    "id": "H-PA-03",
+    "office": "H",
+    "state": "PA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 3rd District"
+  },
+  {
+    "id": "H-PA-04",
+    "office": "H",
+    "state": "PA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 4th District"
+  },
+  {
+    "id": "H-PA-05",
+    "office": "H",
+    "state": "PA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 5th District"
+  },
+  {
+    "id": "H-PA-06",
+    "office": "H",
+    "state": "PA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 6th District"
+  },
+  {
+    "id": "H-PA-07",
+    "office": "H",
+    "state": "PA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 7th District"
+  },
+  {
+    "id": "H-PA-08",
+    "office": "H",
+    "state": "PA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 8th District"
+  },
+  {
+    "id": "H-PA-09",
+    "office": "H",
+    "state": "PA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 9th District"
+  },
+  {
+    "id": "H-PA-10",
+    "office": "H",
+    "state": "PA",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 10th District"
+  },
+  {
+    "id": "H-PA-11",
+    "office": "H",
+    "state": "PA",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 11th District"
+  },
+  {
+    "id": "H-PA-12",
+    "office": "H",
+    "state": "PA",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 12th District"
+  },
+  {
+    "id": "H-PA-13",
+    "office": "H",
+    "state": "PA",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 13th District"
+  },
+  {
+    "id": "H-PA-14",
+    "office": "H",
+    "state": "PA",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 14th District"
+  },
+  {
+    "id": "H-PA-15",
+    "office": "H",
+    "state": "PA",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 15th District"
+  },
+  {
+    "id": "H-PA-16",
+    "office": "H",
+    "state": "PA",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 16th District"
+  },
+  {
+    "id": "H-PA-17",
+    "office": "H",
+    "state": "PA",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Pennsylvania's 17th District"
+  },
+  {
+    "id": "S-RI",
+    "office": "S",
+    "state": "RI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Rhode Island Senate"
+  },
+  {
+    "id": "G-RI",
+    "office": "G",
+    "state": "RI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Rhode Island governor"
+  },
+  {
+    "id": "H-RI-01",
+    "office": "H",
+    "state": "RI",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Rhode Island's 1st District"
+  },
+  {
+    "id": "H-RI-02",
+    "office": "H",
+    "state": "RI",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Rhode Island's 2nd District"
+  },
+  {
+    "id": "S-SC",
+    "office": "S",
+    "state": "SC",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina Senate"
+  },
+  {
+    "id": "G-SC",
+    "office": "G",
+    "state": "SC",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina governor"
+  },
+  {
+    "id": "H-SC-01",
+    "office": "H",
+    "state": "SC",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 1st District"
+  },
+  {
+    "id": "H-SC-02",
+    "office": "H",
+    "state": "SC",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 2nd District"
+  },
+  {
+    "id": "H-SC-03",
+    "office": "H",
+    "state": "SC",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 3rd District"
+  },
+  {
+    "id": "H-SC-04",
+    "office": "H",
+    "state": "SC",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 4th District"
+  },
+  {
+    "id": "H-SC-05",
+    "office": "H",
+    "state": "SC",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 5th District"
+  },
+  {
+    "id": "H-SC-06",
+    "office": "H",
+    "state": "SC",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 6th District"
+  },
+  {
+    "id": "H-SC-07",
+    "office": "H",
+    "state": "SC",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Carolina's 7th District"
+  },
+  {
+    "id": "S-SD",
+    "office": "S",
+    "state": "SD",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Dakota Senate"
+  },
+  {
+    "id": "G-SD",
+    "office": "G",
+    "state": "SD",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Dakota governor"
+  },
+  {
+    "id": "H-SD-00",
+    "office": "H",
+    "state": "SD",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "South Dakota's at-large district"
+  },
+  {
+    "id": "S-TN",
+    "office": "S",
+    "state": "TN",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee Senate"
+  },
+  {
+    "id": "G-TN",
+    "office": "G",
+    "state": "TN",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee governor"
+  },
+  {
+    "id": "H-TN-01",
+    "office": "H",
+    "state": "TN",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 1st District"
+  },
+  {
+    "id": "H-TN-02",
+    "office": "H",
+    "state": "TN",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 2nd District"
+  },
+  {
+    "id": "H-TN-03",
+    "office": "H",
+    "state": "TN",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 3rd District"
+  },
+  {
+    "id": "H-TN-04",
+    "office": "H",
+    "state": "TN",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 4th District"
+  },
+  {
+    "id": "H-TN-05",
+    "office": "H",
+    "state": "TN",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 5th District"
+  },
+  {
+    "id": "H-TN-06",
+    "office": "H",
+    "state": "TN",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 6th District"
+  },
+  {
+    "id": "H-TN-07",
+    "office": "H",
+    "state": "TN",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 7th District"
+  },
+  {
+    "id": "H-TN-08",
+    "office": "H",
+    "state": "TN",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 8th District"
+  },
+  {
+    "id": "H-TN-09",
+    "office": "H",
+    "state": "TN",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Tennessee's 9th District"
+  },
+  {
+    "id": "S-TX",
+    "office": "S",
+    "state": "TX",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas Senate"
+  },
+  {
+    "id": "G-TX",
+    "office": "G",
+    "state": "TX",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas governor"
+  },
+  {
+    "id": "H-TX-01",
+    "office": "H",
+    "state": "TX",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 1st District"
+  },
+  {
+    "id": "H-TX-02",
+    "office": "H",
+    "state": "TX",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 2nd District"
+  },
+  {
+    "id": "H-TX-03",
+    "office": "H",
+    "state": "TX",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 3rd District"
+  },
+  {
+    "id": "H-TX-04",
+    "office": "H",
+    "state": "TX",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 4th District"
+  },
+  {
+    "id": "H-TX-05",
+    "office": "H",
+    "state": "TX",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 5th District"
+  },
+  {
+    "id": "H-TX-06",
+    "office": "H",
+    "state": "TX",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 6th District"
+  },
+  {
+    "id": "H-TX-07",
+    "office": "H",
+    "state": "TX",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 7th District"
+  },
+  {
+    "id": "H-TX-08",
+    "office": "H",
+    "state": "TX",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 8th District"
+  },
+  {
+    "id": "H-TX-09",
+    "office": "H",
+    "state": "TX",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 9th District"
+  },
+  {
+    "id": "H-TX-10",
+    "office": "H",
+    "state": "TX",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 10th District"
+  },
+  {
+    "id": "H-TX-11",
+    "office": "H",
+    "state": "TX",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 11th District"
+  },
+  {
+    "id": "H-TX-12",
+    "office": "H",
+    "state": "TX",
+    "district": 12,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 12th District"
+  },
+  {
+    "id": "H-TX-13",
+    "office": "H",
+    "state": "TX",
+    "district": 13,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 13th District"
+  },
+  {
+    "id": "H-TX-14",
+    "office": "H",
+    "state": "TX",
+    "district": 14,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 14th District"
+  },
+  {
+    "id": "H-TX-15",
+    "office": "H",
+    "state": "TX",
+    "district": 15,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 15th District"
+  },
+  {
+    "id": "H-TX-16",
+    "office": "H",
+    "state": "TX",
+    "district": 16,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 16th District"
+  },
+  {
+    "id": "H-TX-17",
+    "office": "H",
+    "state": "TX",
+    "district": 17,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 17th District"
+  },
+  {
+    "id": "H-TX-18",
+    "office": "H",
+    "state": "TX",
+    "district": 18,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 18th District"
+  },
+  {
+    "id": "H-TX-19",
+    "office": "H",
+    "state": "TX",
+    "district": 19,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 19th District"
+  },
+  {
+    "id": "H-TX-20",
+    "office": "H",
+    "state": "TX",
+    "district": 20,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 20th District"
+  },
+  {
+    "id": "H-TX-21",
+    "office": "H",
+    "state": "TX",
+    "district": 21,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 21st District"
+  },
+  {
+    "id": "H-TX-22",
+    "office": "H",
+    "state": "TX",
+    "district": 22,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 22nd District"
+  },
+  {
+    "id": "H-TX-23",
+    "office": "H",
+    "state": "TX",
+    "district": 23,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 23rd District"
+  },
+  {
+    "id": "H-TX-24",
+    "office": "H",
+    "state": "TX",
+    "district": 24,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 24th District"
+  },
+  {
+    "id": "H-TX-25",
+    "office": "H",
+    "state": "TX",
+    "district": 25,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 25th District"
+  },
+  {
+    "id": "H-TX-26",
+    "office": "H",
+    "state": "TX",
+    "district": 26,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 26th District"
+  },
+  {
+    "id": "H-TX-27",
+    "office": "H",
+    "state": "TX",
+    "district": 27,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 27th District"
+  },
+  {
+    "id": "H-TX-28",
+    "office": "H",
+    "state": "TX",
+    "district": 28,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 28th District"
+  },
+  {
+    "id": "H-TX-29",
+    "office": "H",
+    "state": "TX",
+    "district": 29,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 29th District"
+  },
+  {
+    "id": "H-TX-30",
+    "office": "H",
+    "state": "TX",
+    "district": 30,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 30th District"
+  },
+  {
+    "id": "H-TX-31",
+    "office": "H",
+    "state": "TX",
+    "district": 31,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 31st District"
+  },
+  {
+    "id": "H-TX-32",
+    "office": "H",
+    "state": "TX",
+    "district": 32,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 32nd District"
+  },
+  {
+    "id": "H-TX-33",
+    "office": "H",
+    "state": "TX",
+    "district": 33,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 33rd District"
+  },
+  {
+    "id": "H-TX-34",
+    "office": "H",
+    "state": "TX",
+    "district": 34,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 34th District"
+  },
+  {
+    "id": "H-TX-35",
+    "office": "H",
+    "state": "TX",
+    "district": 35,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 35th District"
+  },
+  {
+    "id": "H-TX-36",
+    "office": "H",
+    "state": "TX",
+    "district": 36,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 36th District"
+  },
+  {
+    "id": "H-TX-37",
+    "office": "H",
+    "state": "TX",
+    "district": 37,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 37th District"
+  },
+  {
+    "id": "H-TX-38",
+    "office": "H",
+    "state": "TX",
+    "district": 38,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Texas's 38th District"
+  },
+  {
+    "id": "H-UT-01",
+    "office": "H",
+    "state": "UT",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Utah's 1st District"
+  },
+  {
+    "id": "H-UT-02",
+    "office": "H",
+    "state": "UT",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Utah's 2nd District"
+  },
+  {
+    "id": "H-UT-03",
+    "office": "H",
+    "state": "UT",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Utah's 3rd District"
+  },
+  {
+    "id": "H-UT-04",
+    "office": "H",
+    "state": "UT",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Utah's 4th District"
+  },
+  {
+    "id": "G-VT",
+    "office": "G",
+    "state": "VT",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Vermont governor"
+  },
+  {
+    "id": "H-VT-00",
+    "office": "H",
+    "state": "VT",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Vermont's at-large district"
+  },
+  {
+    "id": "S-VA",
+    "office": "S",
+    "state": "VA",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia Senate"
+  },
+  {
+    "id": "H-VA-01",
+    "office": "H",
+    "state": "VA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 1st District"
+  },
+  {
+    "id": "H-VA-02",
+    "office": "H",
+    "state": "VA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 2nd District"
+  },
+  {
+    "id": "H-VA-03",
+    "office": "H",
+    "state": "VA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 3rd District"
+  },
+  {
+    "id": "H-VA-04",
+    "office": "H",
+    "state": "VA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 4th District"
+  },
+  {
+    "id": "H-VA-05",
+    "office": "H",
+    "state": "VA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 5th District"
+  },
+  {
+    "id": "H-VA-06",
+    "office": "H",
+    "state": "VA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 6th District"
+  },
+  {
+    "id": "H-VA-07",
+    "office": "H",
+    "state": "VA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 7th District"
+  },
+  {
+    "id": "H-VA-08",
+    "office": "H",
+    "state": "VA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 8th District"
+  },
+  {
+    "id": "H-VA-09",
+    "office": "H",
+    "state": "VA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 9th District"
+  },
+  {
+    "id": "H-VA-10",
+    "office": "H",
+    "state": "VA",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 10th District"
+  },
+  {
+    "id": "H-VA-11",
+    "office": "H",
+    "state": "VA",
+    "district": 11,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Virginia's 11th District"
+  },
+  {
+    "id": "H-WA-01",
+    "office": "H",
+    "state": "WA",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 1st District"
+  },
+  {
+    "id": "H-WA-02",
+    "office": "H",
+    "state": "WA",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 2nd District"
+  },
+  {
+    "id": "H-WA-03",
+    "office": "H",
+    "state": "WA",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 3rd District"
+  },
+  {
+    "id": "H-WA-04",
+    "office": "H",
+    "state": "WA",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 4th District"
+  },
+  {
+    "id": "H-WA-05",
+    "office": "H",
+    "state": "WA",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 5th District"
+  },
+  {
+    "id": "H-WA-06",
+    "office": "H",
+    "state": "WA",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 6th District"
+  },
+  {
+    "id": "H-WA-07",
+    "office": "H",
+    "state": "WA",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 7th District"
+  },
+  {
+    "id": "H-WA-08",
+    "office": "H",
+    "state": "WA",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 8th District"
+  },
+  {
+    "id": "H-WA-09",
+    "office": "H",
+    "state": "WA",
+    "district": 9,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 9th District"
+  },
+  {
+    "id": "H-WA-10",
+    "office": "H",
+    "state": "WA",
+    "district": 10,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Washington's 10th District"
+  },
+  {
+    "id": "S-WV",
+    "office": "S",
+    "state": "WV",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "West Virginia Senate"
+  },
+  {
+    "id": "H-WV-01",
+    "office": "H",
+    "state": "WV",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "West Virginia's 1st District"
+  },
+  {
+    "id": "H-WV-02",
+    "office": "H",
+    "state": "WV",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "West Virginia's 2nd District"
+  },
+  {
+    "id": "G-WI",
+    "office": "G",
+    "state": "WI",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin governor"
+  },
+  {
+    "id": "H-WI-01",
+    "office": "H",
+    "state": "WI",
+    "district": 1,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 1st District"
+  },
+  {
+    "id": "H-WI-02",
+    "office": "H",
+    "state": "WI",
+    "district": 2,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 2nd District"
+  },
+  {
+    "id": "H-WI-03",
+    "office": "H",
+    "state": "WI",
+    "district": 3,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 3rd District"
+  },
+  {
+    "id": "H-WI-04",
+    "office": "H",
+    "state": "WI",
+    "district": 4,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 4th District"
+  },
+  {
+    "id": "H-WI-05",
+    "office": "H",
+    "state": "WI",
+    "district": 5,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 5th District"
+  },
+  {
+    "id": "H-WI-06",
+    "office": "H",
+    "state": "WI",
+    "district": 6,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 6th District"
+  },
+  {
+    "id": "H-WI-07",
+    "office": "H",
+    "state": "WI",
+    "district": 7,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 7th District"
+  },
+  {
+    "id": "H-WI-08",
+    "office": "H",
+    "state": "WI",
+    "district": 8,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wisconsin's 8th District"
+  },
+  {
+    "id": "S-WY",
+    "office": "S",
+    "state": "WY",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wyoming Senate"
+  },
+  {
+    "id": "G-WY",
+    "office": "G",
+    "state": "WY",
+    "district": null,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wyoming governor"
+  },
+  {
+    "id": "H-WY-00",
+    "office": "H",
+    "state": "WY",
+    "district": 0,
+    "special": false,
+    "stage": "general",
+    "electionDate": "2026-11-03",
+    "title": "Wyoming's at-large district"
+  }
+]
