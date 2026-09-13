@@ -90,6 +90,36 @@
     text-decoration-thickness: 2px;
   }
 
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(select, input[type="checkbox"], input[type="radio"]),
+  input:is(
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"]
+  ),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  :is(button, select, input):disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
@@ -113,6 +143,16 @@
   }
 }
 
-.map-fill { transition: fill 300ms ease; }
-svg a:focus-visible path { stroke: #16202e; stroke-width: 2; outline: none; }
-@media (prefers-reduced-motion: reduce) { .map-fill { transition: none; } }
+.map-fill {
+  transition: fill 300ms ease;
+}
+svg a:focus-visible path {
+  stroke: #16202e;
+  stroke-width: 2;
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-fill {
+    transition: none;
+  }
+}
