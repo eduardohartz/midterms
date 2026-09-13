@@ -1,0 +1,27 @@
+slug,name,category,description,root_committee_ids,root_org_names,donors_disclosed,source_url
+aipac,AIPAC,Pro-Israel,American Israel Public Affairs Committee and its federal committees.,C00797670;C00799031,AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE,true,https://www.fec.gov/data/committee/C00797670/
+dmfi,Democratic Majority for Israel,Pro-Israel,Federal political committees of Democratic Majority for Israel.,C00710848,DEMOCRATIC MAJORITY FOR ISRAEL,false,https://www.fec.gov/data/committee/C00710848/
+j-street,J Street,Pro-Israel,J Street’s federal political action committee.,C00441949,,true,https://www.fec.gov/data/committee/C00441949/
+rjc,Republican Jewish Coalition,Pro-Israel,Republican Jewish Coalition federal political committee.,C00345132,,true,https://www.fec.gov/data/committee/C00345132/
+fairshake,Fairshake,Crypto,Fairshake and its registered federal network.,C00835959;C00836221;C00848440,,true,https://www.fec.gov/data/committee/C00835959/
+leading-the-future,Leading the Future,AI (lighter regulation),Leading the Future and its registered federal network.,C00916114;C00916692;C00923417,,true,https://www.fec.gov/data/committee/C00916114/
+public-first,Public First,AI (more regulation),Public First Action and its registered federal committees.,C00930503;C00928374;C00928390,PUBLIC FIRST ACTION;PUBLIC FIRST ACTION INC,false,https://www.fec.gov/data/committee/C00930503/
+senate-majority-pac,Senate Majority PAC,Party (D),"SMP, previously known as Senate Majority PAC.",C00484642,,true,https://www.fec.gov/data/committee/C00484642/
+house-majority-pac,House Majority PAC,Party (D),"HMP, previously known as House Majority PAC.",C00495028,,true,https://www.fec.gov/data/committee/C00495028/
+dscc,DSCC,Party (D),Democratic Senatorial Campaign Committee.,C00042366,,true,https://www.fec.gov/data/committee/C00042366/
+dccc,DCCC,Party (D),Democratic Congressional Campaign Committee.,C00000935,,true,https://www.fec.gov/data/committee/C00000935/
+majority-forward,Majority Forward,Party (D),Nonprofit organization filing federal election activity reports.,C30002802;C90016098,MAJORITY FORWARD,false,https://www.fec.gov/data/committee/C30002802/
+senate-leadership-fund,Senate Leadership Fund,Party (R),"SLF PAC, previously known as Senate Leadership Fund.",C00571703,,true,https://www.fec.gov/data/committee/C00571703/
+congressional-leadership-fund,Congressional Leadership Fund,Party (R),"CLF, previously known as Congressional Leadership Fund.",C00504530,,true,https://www.fec.gov/data/committee/C00504530/
+nrsc,NRSC,Party (R),National Republican Senatorial Committee.,C00027466,,true,https://www.fec.gov/data/committee/C00027466/
+nrcc,NRCC,Party (R),National Republican Congressional Committee.,C00075820,,true,https://www.fec.gov/data/committee/C00075820/
+one-nation,One Nation,Party (R),Nonprofit organization filing federal election activity reports.,C90016262,ONE NATION,false,https://www.fec.gov/data/committee/C90016262/
+american-action-network,American Action Network,Party (R),Nonprofit organization filing federal election activity reports.,C90011230,AMERICAN ACTION NETWORK,false,https://www.fec.gov/data/committee/C90011230/
+club-for-growth,Club for Growth Action,Conservative,Club for Growth’s independent expenditure committee.,C00487470,,true,https://www.fec.gov/data/committee/C00487470/
+afp-action,Americans for Prosperity Action,Conservative,Federal hybrid political action committee.,C00687103,,true,https://www.fec.gov/data/committee/C00687103/
+justice-democrats,Justice Democrats,Progressive,Justice Democrats’ federal political action committee.,C00630665,,true,https://www.fec.gov/data/committee/C00630665/
+working-families,Working Families Party,Progressive,Working Families Party’s federal political action committee.,C00606962,,true,https://www.fec.gov/data/committee/C00606962/
+seiu,SEIU,Labor,Service Employees International Union political committee.,C00004036,SERVICE EMPLOYEES INTERNATIONAL UNION,true,https://www.fec.gov/data/committee/C00004036/
+afl-cio,AFL-CIO,Labor,AFL-CIO federal political activity.,C00003806;C70000112,AFL CIO,true,https://www.fec.gov/data/committee/C00003806/
+us-chamber,U.S. Chamber of Commerce,Business,U.S. Chamber federal political activity.,C00082040;C30001101;C90013145,US CHAMBER OF COMMERCE;CHAMBER OF COMMERCE OF THE UNITED STATES OF AMERICA,false,https://www.fec.gov/data/committee/C00082040/
+realtors,National Association of Realtors,Business,National Association of Realtors federal committees.,C00030718;C00488742;C70002563,NATIONAL ASSOCIATION OF REALTORS,true,https://www.fec.gov/data/committee/C00030718/

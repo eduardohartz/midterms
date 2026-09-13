@@ -114,6 +114,8 @@ model Committee {
   filingFrequency String?                    // watched set only
   totalReceipts   Decimal?  @db.Decimal(14, 2)
   receiptsThrough DateTime?
+  crawlCompletedAt DateTime?
+  crawlDepth      Int       @default(0)
   watched         Boolean   @default(false)
   support         Support[]
   receipts        Receipt[] @relation("recipient")
@@ -147,6 +149,7 @@ model Receipt {                              // money into a watched committee
   sourceType     SourceType
   sourceCmteId   String?                    // when sourceType = COMMITTEE
   sourceName     String                     // FEC name as filed; "Individual donors" for the aggregate
+  sourceUrl      String?
   sourceKey      String                     // "cmte:C00…", "org:<NORMALIZED NAME>", "ind:<NORMALIZED NAME>", "agg"
   amount         Decimal    @db.Decimal(14, 2)
   date           DateTime?
@@ -168,6 +171,7 @@ model CommitteeFlags {
   passThroughText    String?
   donorsPending      Boolean  @default(false)
   nextReportDue      DateTime?
+  attributionWarning String?
   undisclosedSources Boolean  @default(false)
 }
 
@@ -184,6 +188,7 @@ model Group {                                // loaded from data/groups.csv
 }
 
 model GroupRoot {
+  donorsDisclosed Boolean @default(true)
   rootKey   String  @id                     // "cmte:C00…" or "org:<NORMALIZED NAME>"
   groupSlug String
   group     Group   @relation(fields: [groupSlug], references: [slug])

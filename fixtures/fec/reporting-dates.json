@@ -1,0 +1,809 @@
+{
+  "api_version": "1.0",
+  "pagination": {
+    "count": 207,
+    "is_count_exact": true,
+    "page": 1,
+    "pages": 3,
+    "per_page": 100
+  },
+  "results": [
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-09-17",
+      "report_type": "30SR",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-01-01",
+      "due_date": "2026-09-20",
+      "report_type": "M9",
+      "report_type_full": "SEPTEMBER MONTHLY",
+      "report_year": 2026,
+      "update_date": "2026-01-01"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-09-24",
+      "report_type": "30R",
+      "report_type_full": "POST-RUN-OFF",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-09-24",
+      "report_type": "30SR",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-09-24",
+      "report_type": "30SR",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-09-24",
+      "report_type": "30R",
+      "report_type_full": "POST-RUN-OFF",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-01-01",
+      "due_date": "2026-10-15",
+      "report_type": "Q3",
+      "report_type_full": "OCTOBER QUARTERLY",
+      "report_year": 2026,
+      "update_date": "2026-01-01"
+    },
+    {
+      "create_date": "2026-01-01",
+      "due_date": "2026-10-20",
+      "report_type": "M10",
+      "report_type_full": "OCTOBER MONTHLY",
+      "report_year": 2026,
+      "update_date": "2026-01-01"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    },
+    {
+      "create_date": "2026-09-12",
+      "due_date": "2026-10-22",
+      "report_type": "12G",
+      "report_type_full": "PRE-GENERAL",
+      "report_year": 2026,
+      "update_date": "2026-09-12"
+    }
+  ]
+}

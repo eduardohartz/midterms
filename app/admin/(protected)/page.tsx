@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin-auth";
 
@@ -26,7 +27,7 @@ export default async function AdminDashboardPage() {
           </button>
         </form>
       </div>
-      <p className="mt-4 text-muted">Nothing here yet.</p>
+      <p className="mt-4"><Link href="/admin/money">Funding review, grouping and pending donors</Link></p>
     </div>
   );
 }

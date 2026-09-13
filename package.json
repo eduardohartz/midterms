@@ -25,7 +25,11 @@
     "import:money": "tsx --env-file-if-exists=.env scripts/import-money.ts",
     "import:efile": "tsx --env-file-if-exists=.env scripts/import-efile.ts",
     "verify:money": "tsx --env-file-if-exists=.env scripts/verify-money.ts",
-    "enrich": "tsx --env-file-if-exists=.env scripts/enrich.ts"
+    "enrich": "tsx --env-file-if-exists=.env scripts/enrich.ts",
+    "import:groups": "tsx --env-file-if-exists=.env scripts/import-groups.ts",
+    "crawl:upstream": "tsx --env-file-if-exists=.env scripts/crawl-upstream.ts",
+    "attribution": "tsx --env-file-if-exists=.env scripts/attribution.ts",
+    "verify:attribution": "tsx --env-file-if-exists=.env scripts/verify-attribution.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "~7.10.0",

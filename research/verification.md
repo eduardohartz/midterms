@@ -24,3 +24,12 @@
 - Bundles come from indiv26, with ActBlue, WinRed and Democracy Engine excluded by verified FEC IDs. Anedot has no matching registered federal committee in cm26 and no invented ID is used.
 - Preliminary cleanup uses matching committee, filing and transaction IDs, then retires amended notices only after a complete successful window. A global date cutoff was rejected because it loses valid unprocessed activity.
 - Tests cover all six activity codes, both earmark codes, memo rows, negative corrections, conduit exclusions and filing-identity reconciliation.
+
+## Phase 4
+
+- Seeded 26 groups and 50 distinct roots against the current FEC committee master. Kept Meta's unregistered federal committees out. FEC names include SMP, HMP, CLF and SLF PAC.
+- Upstream crawler persists its page cursor and privacy-preserving source aggregates between hourly windows, honors the observed 60/hour budget and reserves capacity for preliminary activity. Four large committees completed before this hour's budget was exhausted; two further committees use real recorded Illinois responses.
+- Complete snapshots replace each committee's receipts atomically and are bounded by its totals coverage date. Full snapshots intentionally replace the proposed 14-day incremental merge: this handles removed/amended receipts and avoids duplicate anonymous aggregates. Incomplete crawls do not produce “donors pending” claims.
+- 4,707 root shares across 4,598 committees. All shares conserve 100%; the candidate_money view conserves every candidate's full Support total within $1. Full watched-set coverage remains dependent on API allowance and is visible in admin.
+- Recorded CPP receipts: $1,000,000 from ECW / $2,041,694.05 total = 48.98%; no pass-through flag. ECW/CPP fixtures, cycle handling, depth cap, root stops, privacy aggregation, unresolved totals and neutrality are covered by tests.
+- Candidate, race, PAC, group, leaderboard, search and protected funding-review pages read computed database evidence. 198 tests, typecheck and lint pass.

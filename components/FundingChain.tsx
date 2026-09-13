@@ -1,0 +1,4 @@
+import type { AttributionRoot } from "@/lib/attribution";
+export function FundingChain({ paths, committeeId, name }: {paths:AttributionRoot["path"];committeeId:string;name:string}) {
+ return <ul className="space-y-2 text-sm">{paths.map((path,i)=><li key={i}>{[...path.steps].reverse().map((step,j)=><span key={`${step.committeeId}:${j}`}><a href={step.sourceUrls[0]??`https://www.fec.gov/data/committee/${step.committeeId}/?cycle=2026`} title={`${step.sourceName} supplied ${(step.share*100).toFixed(1)}% of ${step.name}'s reported receipts`}>{step.sourceName} ({(step.share*100).toFixed(1)}%)</a><span aria-label="funds"> → </span></span>)}<a href={`https://www.fec.gov/data/committee/${committeeId}/?cycle=2026`}>{name}</a>{path.steps.length>1&&<span className="text-muted"> · {(path.share*100).toFixed(1)}% combined share</span>}</li>)}</ul>;
+}
