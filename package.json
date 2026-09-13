@@ -21,7 +21,11 @@
     "postinstall": "prisma generate",
     "import:candidates": "tsx --env-file-if-exists=.env scripts/import-candidates.ts",
     "seed:nominees": "tsx --env-file-if-exists=.env scripts/seed-nominees.ts",
-    "import:nominees": "tsx --env-file-if-exists=.env scripts/import-nominees.ts"
+    "import:nominees": "tsx --env-file-if-exists=.env scripts/import-nominees.ts",
+    "import:money": "tsx --env-file-if-exists=.env scripts/import-money.ts",
+    "import:efile": "tsx --env-file-if-exists=.env scripts/import-efile.ts",
+    "verify:money": "tsx --env-file-if-exists=.env scripts/verify-money.ts",
+    "enrich": "tsx --env-file-if-exists=.env scripts/enrich.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "~7.10.0",

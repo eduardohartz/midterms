@@ -132,6 +132,9 @@ model Support {                              // money to or against a candidate
   date        DateTime?
   origin      DataOrigin
   memo        Boolean     @default(false)
+  sourceUrl   String?
+  filingId    String?
+  transactionId String?
   payee       String?                        // IE vendor, from Schedule E — shown as a fact, never used for attribution
   @@index([candFecId, kind])
   @@index([committeeId])
