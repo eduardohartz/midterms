@@ -47,7 +47,7 @@ export function ElectionMap({
   live?: LiveRace[];
 }) {
   const [layer, setLayer] = useState<Layer>("H"),
-    [mode, setMode] = useState<Mode>("odds"),
+    [selectedMode, setMode] = useState<Mode | null>(null),
     [group, setGroup] = useState(""),
     [focusState, setFocusState] = useState(""),
     [hover, setHover] = useState<{
@@ -55,6 +55,10 @@ export function ElectionMap({
       title: string;
       race?: MapRace;
     } | null>(null);
+  // Live data arrives after mount; keep following the default until a view is chosen.
+  const mode =
+    selectedMode ??
+    (live.some((race) => race.totalVotes > 0) ? "results" : "odds");
   const svg = useRef<SVGSVGElement>(null),
     drawing = useRef<SVGGElement>(null);
   const mapContainer = useRef<HTMLDivElement>(null);
