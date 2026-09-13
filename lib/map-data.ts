@@ -1,0 +1,11 @@
+import { prisma } from "./db";
+import { Prisma } from "./generated/prisma/client";
+export interface MoneyDirection {raceId:string;groupKey:string;groupName:string;forDem:number;forRep:number;againstDem:number;againstRep:number;other:number;committees:string[]}
+export interface MapRace {id:string;title:string;office:"H"|"S"|"G";state:string;district:number|null;stage:string}
+export async function mapMoney():Promise<MoneyDirection[]> {
+ const rows=await prisma.$queryRaw<MoneyDirection[]>(Prisma.sql`SELECT c."raceId",m."groupKey",m."groupName",SUM(CASE WHEN c.party='DEM' THEN m."outsideFor" ELSE 0 END) AS "forDem",SUM(CASE WHEN c.party='REP' THEN m."outsideFor" ELSE 0 END) AS "forRep",SUM(CASE WHEN c.party='DEM' THEN m."outsideAgainst" ELSE 0 END) AS "againstDem",SUM(CASE WHEN c.party='REP' THEN m."outsideAgainst" ELSE 0 END) AS "againstRep",SUM(CASE WHEN c.party NOT IN ('DEM','REP') THEN m."outsideFor"+m."outsideAgainst" ELSE 0 END) AS other,ARRAY[]::text[] AS committees FROM candidate_money m JOIN "Candidate" c ON c."fecId"=m."candFecId" JOIN "Race" r ON r.id=c."raceId" WHERE r.stage='general' AND (m."outsideFor"<>0 OR m."outsideAgainst"<>0) GROUP BY c."raceId",m."groupKey",m."groupName"`);
+ const paths=await prisma.$queryRaw<{raceId:string;groupKey:string;name:string;path:unknown}[]>`SELECT DISTINCT cc."raceId",COALESCE(gr."groupSlug",cr."rootKey",'cmte:' || s."committeeId") AS "groupKey",c.name,cr.path FROM "Support" s JOIN "Candidate" cc ON cc."fecId"=s."candFecId" JOIN "Race" race ON race.id=cc."raceId" JOIN "Committee" c ON c.id=s."committeeId" LEFT JOIN "CommitteeRoot" cr ON cr."committeeId"=s."committeeId" LEFT JOIN "GroupRoot" gr ON gr."rootKey"=cr."rootKey" WHERE race.stage='general' AND s.kind IN ('IE_SUPPORT','IE_OPPOSE','COMM_SUPPORT','COMM_OPPOSE')`;
+ const byKey=Map.groupBy(paths,(p)=>`${p.raceId}:${p.groupKey}`);
+ return rows.map((r)=>({...r,committees:(byKey.get(`${r.raceId}:${r.groupKey}`)??[]).map((p)=>{const paths=p.path as import("./attribution").AttributionRoot["path"]|null;const steps=paths?.[0]?.steps;return steps?.length?[...steps].reverse().map((s)=>`${s.sourceName} (${(s.share*100).toFixed(0)}%)`).concat(p.name).join(" → "):p.name;})}));
+
+}

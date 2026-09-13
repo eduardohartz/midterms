@@ -1,101 +1,13 @@
 import Link from "next/link";
-import { prisma } from "@/lib/db";
-import { daysUntil, formatCount, formatDate, formatInteger, formatRaceSummary } from "@/lib/format";
-import { ELECTION_DAY, HOUSE_SEATS, LA_HOUSE_RUNOFF_DATE, STATE_CODES, STATE_NAMES } from "@/lib/races";
-
-// plan.md Phase 8: /, /state/*, /race/* regenerate at most once a minute.
-export const revalidate = 60;
-
-function countdown(): string {
-  const date = formatDate(ELECTION_DAY, "long");
-  const days = daysUntil(ELECTION_DAY);
-  if (days > 1) return `Election Day is ${date}, ${days} days from now.`;
-  if (days === 1) return `Election Day is tomorrow, ${date}.`;
-  if (days === 0) return `Election Day is today, ${date}.`;
-  return `Election Day was ${date}.`;
-}
-
-export default async function Home() {
-  const races = await prisma.race.findMany({
-    select: { state: true, office: true, stage: true, special: true },
-  });
-
-  const generals = races.filter((r) => r.stage === "general");
-  const senate = generals.filter((r) => r.office === "S");
-  const specials = senate.filter((r) => r.special).length;
-  const totals = [
-    { label: "House seats", value: generals.filter((r) => r.office === "H").length },
-    {
-      label: "Senate races",
-      value: senate.length,
-      note: specials > 0 ? formatCount(specials, "special election") : undefined,
-    },
-    { label: "Governor races", value: generals.filter((r) => r.office === "G").length },
-  ];
-
-  const byState = Map.groupBy(races, (r) => r.state);
-
-  return (
-    <>
-      <h1 className="text-xl font-bold sm:text-2xl">2026 midterm elections</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">
-        {countdown()} Find every House, Senate, and governor race by state.
-      </p>
-
-      {races.length === 0 ? (
-        <p className="mt-10">No races loaded yet.</p>
-      ) : (
-        <>
-          <section aria-labelledby="totals" className="mt-10">
-            <h2 id="totals" className="sr-only">
-              Races by office
-            </h2>
-            <dl className="grid max-w-3xl grid-cols-3 gap-x-6 border-t border-ink pt-4">
-              {totals.map((t) => (
-                <div key={t.label} className="flex flex-col-reverse justify-end">
-                  <dt className="text-sm text-muted sm:text-base">
-                    {t.label}
-                    {t.note && <span className="block text-sm">{t.note}</span>}
-                  </dt>
-                  <dd className="text-xl font-bold sm:text-2xl">{formatInteger(t.value)}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 max-w-3xl text-sm text-muted">
-              Louisiana votes for its {HOUSE_SEATS.LA} House seats on Election Day, with all parties on one ballot. Any necessary runoff is on {formatDate(LA_HOUSE_RUNOFF_DATE, "long")}.
-            </p>
-          </section>
-
-          <section aria-labelledby="states" className="mt-14">
-            <h2 id="states" className="text-lg font-semibold">
-              Races by state
-            </h2>
-            {/* Columns, not a grid, so the alphabet runs down each column like an index. */}
-            <ul className="mt-4 gap-x-10 sm:columns-2 lg:columns-3">
-              {STATE_CODES.filter((code) => byState.has(code)).map((code) => {
-                const stateRaces = byState.get(code) ?? [];
-                return (
-                  <li key={code} className="relative break-inside-avoid border-t border-rule py-3">
-                    <div className="flex items-baseline justify-between gap-4">
-                      {/* The link's hit area stretches over the whole row. */}
-                      <Link
-                        href={`/state/${code.toLowerCase()}`}
-                        className="font-semibold after:absolute after:inset-0"
-                      >
-                        {STATE_NAMES[code]}
-                      </Link>
-                      <span className="text-sm whitespace-nowrap text-muted">
-                        {formatCount(stateRaces.length, "race")}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-sm text-muted">{formatRaceSummary(stateRaces)}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </>
-      )}
-    </>
-  );
+import {prisma} from "@/lib/db";
+import {mapMoney} from "@/lib/map-data";
+import {ElectionMap} from "@/components/Map";
+import {DistrictLookup} from "@/components/DistrictLookup";
+import {daysUntil,formatDate} from "@/lib/format";
+import {BALANCE,ELECTION_DAY,STATE_CODES,STATE_NAMES} from "@/lib/races";
+export const revalidate=60;
+export default async function Home(){
+ const [races,moneyRows,groups]=await Promise.all([prisma.race.findMany({where:{stage:'general'},orderBy:[{state:'asc'},{district:'asc'}]}),mapMoney(),prisma.group.findMany({select:{slug:true,name:true},orderBy:{name:'asc'}})]);
+ const days=daysUntil(ELECTION_DAY);
+ return <><div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5"><div><p className="text-sm text-muted">November 3, 2026{days>0?` · ${days} days to Election Day`:days===0?' · Election Day':' · Counting and certification'}</p><h1 className="mt-2 text-2xl font-bold sm:text-[40px] sm:leading-tight">The midterms, in view.</h1><p className="mt-3 max-w-2xl text-muted">Every race. The odds. And the money behind the candidates.</p></div><Link href="/money" className="text-sm font-semibold">Follow the money →</Link></div><div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]"><div className="order-2 lg:order-1"><ElectionMap races={races} moneyRows={moneyRows} groups={groups}/></div><aside className="contents lg:order-2 lg:block lg:space-y-8"><section className="order-1 border-t border-ink pt-4"><h2 className="text-lg font-semibold">Balance of power</h2><div className="mt-4"><div className="flex justify-between"><h3 className="font-semibold">House</h3><span className="text-sm text-muted">218 to control</span></div><div className="mt-2 h-3 bg-rule"/><p className="mt-2 text-sm text-muted">All 435 seats are on the ballot.</p></div><div className="mt-5"><div className="flex justify-between"><h3 className="font-semibold">Senate</h3><span className="text-sm text-muted">35 races</span></div><div className="mt-2 flex h-3 bg-rule" role="img" aria-label="Senate holdovers: 34 Democratic-caucusing and 31 Republican seats"><span style={{width:`${BALANCE.senate.holdoverDemInd}%`,background:'#2459C7'}}/><span className="flex-1"/><span style={{width:`${BALANCE.senate.holdoverRep}%`,background:'#C2352B'}}/></div><p className="mt-2 text-sm">34 D + I holdovers · 31 R holdovers</p><p className="mt-1 text-sm text-muted">Democrats need 51 seats. Republicans need 50 with the vice president’s tiebreak.</p></div></section><section className="order-3 border-t border-ink pt-4"><h2 className="text-lg font-semibold">Races to explore</h2><ul className="mt-2 divide-y divide-rule">{['S-GA','S-NC','S-ME','G-AZ','H-PA-07','H-TX-28'].map((id)=>{const race=races.find((r)=>r.id===id);return race&&<li key={id} className="py-2.5"><Link href={`/race/${id}`}>{race.title}</Link></li>;})}</ul><p className="mt-2 text-xs text-muted">A selection across offices; these are not race ratings.</p></section><DistrictLookup/></aside></div><section className="mt-12"><h2 className="text-lg font-semibold">Browse by state</h2><ul className="mt-4 gap-x-8 sm:columns-3 lg:columns-4">{STATE_CODES.map((st)=><li key={st} className="break-inside-avoid border-t border-rule py-2.5"><Link href={`/state/${st.toLowerCase()}`}>{STATE_NAMES[st]}</Link></li>)}</ul></section><p className="mt-6 text-sm text-muted">Election Day: {formatDate(ELECTION_DAY,'long')}. Louisiana House races use one all-party ballot, with a December 12 runoff if needed. Missouri uses its 2022 district lines.</p></>;
 }

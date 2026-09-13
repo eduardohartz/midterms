@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "30 W Pershing Rd, Kansas City, MO 64108"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "91445937"
+        },
+        "coordinates": {
+          "x": -94.584681514937,
+          "y": 39.08395981054
+        },
+        "addressComponents": {
+          "zip": "64108",
+          "streetName": "PERSHING",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "W",
+          "suffixDirection": "",
+          "fromAddress": "2",
+          "state": "MO",
+          "suffixType": "RD",
+          "toAddress": "98",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "30 W PERSHING RD, KANSAS CITY, MO, 64108"
+      }
+    ]
+  }
+}

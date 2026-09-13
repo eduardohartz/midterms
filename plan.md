@@ -16,7 +16,7 @@ One website for the 2026 U.S. midterms (Election Day: Tuesday, November 3, 2026)
 - Build the phases in order. A phase is done only when every **Done when** check passes.
 - Items marked **(verify)** are URLs, parameters, codes, or formats not yet confirmed with a live request. Make one real request before writing code against them. If reality differs, fix the code **and update this file**.
 - Keep the architecture exactly as written: **one Next.js app, one worker process, one Postgres database.** No Redis, no queues, no separate API server, no microservices, no GraphQL.
-- External APIs are called **only from `worker/` and `scripts/`**. Pages and API routes read Postgres only.
+- Scheduled external data ingestion runs **only from `worker/` and `scripts/`**. Pages and public data APIs read Postgres. The explicit interactive exception is `/api/lookup`: it calls the Census geocoder on demand through `worker/sources/geocoder.ts`, then uses local geometry. This resolves the original conflict between the worker-only rule and Phase 5’s synchronous lookup without adding a queue or service. Addresses are not stored.
 - Prefer boring code. No abstraction layers for a single implementation. No new dependencies beyond the list in "Stack" without a one-line reason in the commit message.
 - End every phase with `pnpm typecheck && pnpm lint && pnpm test` green, then commit.
 
@@ -638,7 +638,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 
 1. `geo/build.sh` (dev-time; outputs committed to `public/geo/`):
    - **States:** use `us-atlas` `states-albers-10m.json`, which is already projected to a 975×610 Albers USA canvas **(verify)**.
-   - **Districts:** download the Census 120th Congress district boundaries (2026 GeoPackage available; shapefile not yet published at handoff).
+   - **Districts:** download the Census 120th Congress district boundaries from the official TIGERweb Legislative layer 0 (GeoJSON export of the current 120th-Congress layer; 2026 GeoPackage also available, shapefile not yet published at handoff).
    - **Missouri:** replace its features with its **2022 lines** (119th Congress boundaries). Courts blocked the 2025 map for November 2026.
    - **Pipeline:** `mapshaper` (simplify, keep shapes) → `geoproject 'd3.geoAlbersUsa().scale(1300).translate([487.5, 305])'` → `geo2topo` → `public/geo/cd-2026-albers.json`.
    - Also write an unprojected `geo/cd-2026-wgs84.json`, used server-side for address lookup.
@@ -657,7 +657,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
    - layer tabs, map, and balance-of-power bars;
    - a key races list;
    - "Find my district" box.
-5. `/api/lookup?address=`: worker-serviced geocoding request → Census Geocoder coordinates → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
+5. `/api/lookup?address=`: on-demand Census Geocoder coordinates → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
 
 **Done when:**
 - All 435 district features render and each resolves to an existing race.

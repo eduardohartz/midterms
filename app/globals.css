@@ -112,3 +112,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+.map-fill { transition: fill 300ms ease; }
+svg a:focus-visible path { stroke: #16202e; stroke-width: 2; outline: none; }
+@media (prefers-reduced-motion: reduce) { .map-fill { transition: none; } }

@@ -1,0 +1,257 @@
+{
+  "retrieved": "2026-09-12",
+  "precision": "6 decimal places; maximum generalization 0.00001 degree (about 1 meter)",
+  "missouriReason": "2022 district lines reinstated for November 2026; https://www.sos.mo.gov/CMSImages/Elections/Petitions/2026-R004WebCert.pdf",
+  "districts": [
+    {
+      "state": "AL",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2701%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "AK",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2702%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "AZ",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2704%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "AR",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2705%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "CA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2706%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "CO",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2708%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "CT",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2709%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "DE",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2710%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "FL",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2712%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "GA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2713%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "HI",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2715%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "ID",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2716%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "IL",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2717%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "IN",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2718%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "IA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2719%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "KS",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2720%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "KY",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2721%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "LA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2722%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "ME",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2723%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MD",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2724%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2725%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MI",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2726%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MN",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2727%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MS",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2728%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MO",
+      "congress": "119",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2025/MapServer/54/query?where=STATE%3D%2729%27&outFields=STATE%2CCD119%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "MT",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2730%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NE",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2731%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NV",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2732%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NH",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2733%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NJ",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2734%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NM",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2735%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NY",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2736%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "NC",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2737%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "ND",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2738%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "OH",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2739%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "OK",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2740%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "OR",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2741%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "PA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2742%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "RI",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2744%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "SC",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2745%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "SD",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2746%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "TN",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2747%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "TX",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2748%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "UT",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2749%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "VT",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2750%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "VA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2751%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "WA",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2753%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "WV",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2754%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "WI",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2755%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    },
+    {
+      "state": "WY",
+      "congress": "120",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/0/query?where=STATE%3D%2756%27&outFields=STATE%2CCD120%2CGEOID&outSR=4326&f=geojson&geometryPrecision=6&maxAllowableOffset=0.00001"
+    }
+  ]
+}

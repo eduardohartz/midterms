@@ -33,3 +33,9 @@
 - 4,707 root shares across 4,598 committees. All shares conserve 100%; the candidate_money view conserves every candidate's full Support total within $1. Full watched-set coverage remains dependent on API allowance and is visible in admin.
 - Recorded CPP receipts: $1,000,000 from ECW / $2,041,694.05 total = 48.98%; no pass-through flag. ECW/CPP fixtures, cycle handling, depth cap, root stops, privacy aggregation, unresolved totals and neutrality are covered by tests.
 - Candidate, race, PAC, group, leaderboard, search and protected funding-review pages read computed database evidence. 198 tests, typecheck and lint pass.
+
+## Phase 5 — completed
+- Built 435 district polygons and 50 states from official Census TIGERweb, substituting Missouri's 119th Congress (2022) lines. Separate unsimplified WGS84 geometry supports lookup; display topology is 371 KB.
+- Real Census lookup for Union Station, Kansas City resolves H-MO-05. Invalid/ambiguous coordinates fail safely.
+- Browser verified 435 district links and 39 Fairshake House highlights, exactly matching group funding. Mobile balance/map order verified; accessible race table accompanies SVG.
+- Lighthouse mobile accessibility: 96. Fixed the only reported issue (missing role on labeled balance graphic). Typecheck, lint and all 201 tests passed.
