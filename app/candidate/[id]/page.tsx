@@ -12,9 +12,9 @@ export const revalidate = 3600;
 export function generateStaticParams() { return []; }
 export default async function CandidatePage(props: PageProps<"/candidate/[id]">) {
   const { id } = await props.params;
-  if (id.length > 150) notFound();
+  if (id.length > 150) {notFound();}
   const candidate = await prisma.candidate.findUnique({ where: { id }, include: { race: true } });
-  if (!candidate) notFound();
+  if (!candidate) {notFound();}
   const totals = candidate.fecId ? await prisma.candidateTotals.findUnique({ where: { fecId: candidate.fecId } }) : null;
   const direct = candidate.fecId ? await directMoney(candidate.fecId) : [];
   return <>

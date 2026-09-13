@@ -1,3 +1,4 @@
+import {limitedBody} from "@/lib/request-body";
 import {requireAdmin} from '@/lib/admin-auth';
 import {adminUpdate} from '@/lib/admin-update';
 import {prisma} from '@/lib/db';
@@ -7,7 +8,7 @@ export async function POST(request:Request){
  const denied=await requireAdmin('api');if(denied)return denied;
  const origin=request.headers.get('origin');if(!origin||origin!==new URL(process.env.SITE_URL??request.url).origin)return Response.json({error:'Invalid origin'},{status:403,headers:{'Cache-Control':'no-store'}});
  if(Number(request.headers.get('content-length')??0)>32_768)return new Response(null,{status:413});
- try {const form=await request.formData();const raw:Record<string,unknown>=Object.fromEntries(form);if(raw.operation==='manual')raw.rows=form.getAll('candidateId').map(id=>({candidateId:id,votes:form.get(`votes:${id}`)}));const data=adminUpdate.parse(raw);let raceId='raceId' in data?data.raceId:null;
+ try {if(!request.headers.get("content-type")?.startsWith("application/x-www-form-urlencoded"))return Response.json({error:"Expected a form submission"},{status:415});const form=new URLSearchParams(await limitedBody(request,32_768));const raw:Record<string,unknown>=Object.fromEntries(form);if(raw.operation==='manual')raw.rows=form.getAll('candidateId').map(id=>({candidateId:id,votes:form.get(`votes:${id}`)}));const data=adminUpdate.parse(raw);let raceId='raceId' in data?data.raceId:null;
  if(data.operation==='mode')await prisma.setting.upsert({where:{key:'mode'},create:{key:'mode',value:data.mode},update:{value:data.mode}});
  else if(data.operation==='nominee'){const c=await prisma.candidate.update({where:{id:data.candidateId},data:{nominee:data.nominee==='true'}});raceId=c.raceId;revalidatePath(`/candidate/${c.id}`);revalidatePath(`/state/${c.raceId.split('-')[1].toLowerCase()}`);}
  else if(data.operation==='manual')await applyResults({rows:data.rows.map(r=>({...r,raceId:data.raceId})),statuses:[{raceId:data.raceId,reportingPct:data.reportingPct,sourceUpdatedAt:new Date().toISOString()}],warnings:[],sourceUrl:data.sourceUrl},true);

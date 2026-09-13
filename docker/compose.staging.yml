@@ -1,0 +1,44 @@
+# Local production-image rehearsal. Separate database and volumes; never targets the development database.
+name: midterms-staging
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: midterms_replay
+      POSTGRES_USER: midterms
+      POSTGRES_PASSWORD: staging-local-only
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["staging-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U midterms -d midterms_replay"]
+      interval: 2s
+      retries: 30
+  web:
+    image: midterms:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports: ["127.0.0.1:3001:3000"]
+    environment: &staging-env
+      DATABASE_URL: postgres://midterms:staging-local-only@db:5432/midterms_replay
+      SITE_URL: http://127.0.0.1:3001
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Use the existing local admin password}
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    image: midterms:local
+    profiles: [worker]
+    command: [node, dist/worker/index.js]
+    environment:
+      <<: *staging-env
+      BACKUP_DIR: /backups
+      REPLAY_MODE: "true"
+    volumes: ["staging-backups:/backups", "staging-downloads:/app/.cache"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  staging-data:
+  staging-backups:
+  staging-downloads:

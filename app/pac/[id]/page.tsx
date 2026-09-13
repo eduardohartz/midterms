@@ -10,9 +10,9 @@ export const revalidate = 3600;
 export function generateStaticParams() { return []; }
 export default async function PacPage(props: PageProps<"/pac/[id]">) {
   const { id } = await props.params;
-  if (!/^C\d{8}$/.test(id)) notFound();
+  if (!/^C\d{8}$/.test(id)) {notFound();}
   const committee = await prisma.committee.findUnique({ where: { id } });
-  if (!committee) notFound();
+  if (!committee) {notFound();}
   const rows = await pacCandidates(id);
   const vendors = await prisma.support.findMany({ where: { committeeId: id, payee: { not: null } }, select: { payee: true }, distinct: ["payee"] });
   return <><p className="text-sm text-muted">FEC committee {id}</p><h1 className="mt-2 text-2xl font-bold">{committee.name}</h1><p className="mt-3 text-muted">{committeeBadges(committee).join(" · ")}</p><p className="mt-3"><a href={`https://www.fec.gov/data/committee/${id}/?cycle=2026`}>Committee registration and filings at the FEC</a></p>{committee.connectedOrg && <p className="mt-3">Connected organization: {committee.connectedOrg}</p>}

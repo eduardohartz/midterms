@@ -9,3 +9,8 @@ describe('live source schemas',()=>{
  it('does not turn missing quotes into a zero probability',()=>expect(polyQuote({id:'1',question:'Example',slug:'example',outcomes:'["Yes","No"]'}).probability).toBeNull());
  it('validates recorded VoteHub response',()=>expect(pollsSchema.parse(JSON.parse(readFileSync('fixtures/markets/polls.json','utf8'))).length).toBeGreaterThan(500));
 });
+
+import {mapOdds} from './map-odds';
+import type {OddsEntry} from './live-types';
+it('does not relabel an independent win probability as Democratic',()=>{const m={platform:'POLYMARKET',party:'IND',probability:.7,updatedAt:new Date().toISOString()} as OddsEntry;expect(mapOdds([m]).detail).toContain('independent');expect(mapOdds([m]).fill).toBe('#8C6A1C');});
+it('sums mutually exclusive candidates within a party before averaging platforms',()=>{const base={party:'DEM',updatedAt:new Date().toISOString()} as OddsEntry;expect(mapOdds([{...base,platform:'POLYMARKET',probability:.6},{...base,platform:'POLYMARKET',probability:.4}]).detail).toContain('100% Democratic');});

@@ -24,7 +24,22 @@ One website for the 2026 U.S. midterms (Election Day: Tuesday, November 3, 2026)
 
 ## Implementation status (September 12, 2026)
 
-Phase 1 foundation exists; completion work is underway. The supplied handoff is retained in `research/handoff.md`. Verification details and phase completion evidence are recorded in `research/verification.md`. TypeScript 6.0.3 and ESLint 9 match the supported lint tooling; Prisma 7.10 is the stable release used here. No production deployment or Cloudflare load test has been performed.
+Phases 1–7 are implemented and committed. Phase 8's worker, Docker deployment, backups, health checks, request hardening and staging rehearsal are implemented and verified locally. The site runs at http://127.0.0.1:3000 with 506 races, 4,205 federal candidate records, 75 governor candidates, 26 funding groups and 966 reviewed market contracts. The supplied handoff is retained in `research/handoff.md`; detailed evidence is in `research/verification.md`; operation and deployment instructions are in `RUNBOOK.md`.
+
+| Phase | Implementation and verification |
+|---|---|
+| 1 · Foundation | Complete; preserved existing database, corrected Louisiana's calendar, verified admin guards. |
+| 2 · Candidates | Complete; nominee review exceptions are explicit in `data/nominee-review.txt`. |
+| 3 · Direct money | Complete; independently compared three candidates against FEC records. |
+| 4 · Funding chains | Complete; neutral attribution and conservation checks pass. Full upstream coverage is still progressing under the key's actual 60/hour quota. |
+| 5 · Map | Complete; 435 districts, Missouri lookup, group highlights and accessibility verified. |
+| 6 · Predictions | Complete; both providers, history, chamber control and polls verified. |
+| 7 · Results | Complete; recorded Georgia/Colorado adapters, isolated replay, manual corrections and sourced calls verified. November source mappings require editorial review when published. |
+| 8 · Deployment and hardening | Local implementation and rehearsal complete. **Public deployment and the Cloudflare load-test acceptance check remain open** because no production host/tunnel is configured. |
+
+All 220 tests, typecheck and lint pass; the production image builds without a database or credentials. Lighthouse accessibility scores 100. Local testing used 2,000 simulated visitors polling every 15 seconds. Full-ballot runs returned zero errors, but p95 origin latency of 2.29–3.69 seconds exceeded the one-second target. Production sizing and actual Cloudflare acceptance remain open; detailed results are in the verification log. TypeScript 6.0.3 and ESLint 9 match the supported lint tooling; Prisma 7.10 is the stable release used here.
+
+Before public launch: configure the production host, tunnel, DNS and corrections contact; complete the Cloudflare cache/load checks; confirm Delaware nominations, the six Louisiana House ballots and unresolved House names; review November source IDs or assign manual coverage. No November results or race calls are fabricated.
 
 ## Scope
 
@@ -51,11 +66,11 @@ Phase 1 foundation exists; completion work is underway. The supplied handoff is 
 | Client polling | SWR (`refreshInterval`) |
 | Map | `d3-geo`, `d3-zoom`, `topojson-client`, rendered as SVG |
 | Worker scheduling | `croner` inside one long-running Node process |
-| Parsing | `csv-parse`, `yauzl` (zip streaming), `zod` only at external-API boundaries |
+| Parsing | `csv-parse`, `yauzl` (zip streaming), `cheerio` for Wikipedia Parsoid HTML, `zod` at external/input boundaries |
 | Admin auth | Password login screen; password from env `ADMIN_PASSWORD`; HMAC-signed HttpOnly cookie via `node:crypto` (no auth library, no username) |
 | Tests | `vitest` |
 | Geo build (dev only) | `mapshaper`, `d3-geo-projection` (`geoproject`), `topojson-server` |
-| Runtime | Node 24, pnpm |
+| Runtime | Node 24, pnpm; `esbuild` bundles the worker and operational scripts |
 | Deploy | Docker Compose on one VPS (`db`, `web`, `worker`, `cloudflared`), Cloudflare in front |
 
 ### Repo layout
@@ -105,15 +120,15 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 
 | Feature | Source | Auth | Refresh |
 |---|---|---|---|
-| House/Senate candidates, fundraising totals | FEC bulk files `cn26.zip` (candidates), `ccl26.zip` (candidate↔committee), `weball26.zip` (totals) | none | daily |
-| Committee → candidate money (contributions, outside spending, earmarked bundling) | FEC bulk `oth26.zip` (all committee-to-committee itemized transactions; the `pas2` file is a subset of it) and `cm26.zip` (committee master) | none | daily |
+| House/Senate candidates, fundraising totals | FEC bulk files `cn26.zip` (candidates), `ccl26.zip` (candidate↔committee), `weball26.zip` (totals) | none | weekly |
+| Committee → candidate money (contributions, outside spending, earmarked bundling) | FEC bulk `pas226.zip` (candidate transactions), `indiv26.zip` (earmarks), and `cm26.zip` (committee master) | none | weekly |
 | Latest outside spending (24/48-hour reports) | OpenFEC `GET /v1/schedules/schedule_e/efile/` | `FEC_API_KEY` | hourly |
-| **Who funds the spending committees** (upstream) | OpenFEC `schedule_a` receipts, `committee/{id}`, `committee/{id}/totals` for the watched set only | `FEC_API_KEY` | daily |
-| Report due dates ("donors disclosed on …") | OpenFEC reporting-dates endpoint **(verify)** | `FEC_API_KEY` | weekly |
+| **Who funds the spending committees** (upstream) | OpenFEC `schedule_a` receipts, `committee/{id}`, `committee/{id}/totals` for the watched set only | `FEC_API_KEY` | hourly, resuming persisted progress |
+| Report due dates ("donors disclosed on …") | OpenFEC `/v1/reporting-dates/?report_year=2026` | `FEC_API_KEY` | weekly |
 | Group names and categories | `data/groups.csv` (hand-curated display layer; attribution itself is computed) | — | on demand |
 | Nominee flags | Wikipedia per-state 2026 election pages → `data/nominees.csv` (script-generated, hand-reviewed) | none | on demand |
 | Governor candidates | `data/governors.csv` (hand-curated; not in FEC because governors are state offices) | — | on demand |
-| Photos, websites, short bios | `unitedstates/congress-legislators` + `unitedstates/images` (incumbents); Wikidata SPARQL joined on FEC ID; Wikipedia REST summary | none | weekly |
+| Photos, websites, short bios | `unitedstates/congress-legislators` + `unitedstates/images` (incumbents); Wikidata entity records matched by FEC ID or reviewed Wikipedia title; Wikipedia REST summary | none | weekly |
 | Prediction markets | Kalshi public market data; Polymarket Gamma API | none | 60 s (15 s in live mode) |
 | Generic-ballot polls (small widget) | VoteHub Polling API | none | daily |
 | Live results | Official state/county results sites via adapters (`clarity`, `enhanced-voting`, `manual`) | none | 60 s in live mode |
@@ -124,11 +139,11 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 
 **FEC bulk files**
 
-- URLs **(verify)**: `https://www.fec.gov/files/bulk-downloads/2026/{cn26,ccl26,cm26,oth26,weball26}.zip`.
-- Files are pipe-delimited with **no header row**. Header CSVs **(verify)**: `https://www.fec.gov/files/bulk-downloads/data_dictionaries/{cn,ccl,cm,oth}_header_file.csv`.
+- Verified downloads: `https://www.fec.gov/files/bulk-downloads/2026/{cn26,ccl26,cm26,pas226,indiv26,weball26}.zip`. `pas2` is the candidate-specific subset of the wider `oth` layout.
+- Files are pipe-delimited with **no header row**. Verified header CSVs use `https://www.fec.gov/files/bulk-downloads/data_dictionaries/{cn,ccl,cm,pas2,indiv}_header_file.csv`. The weball header URL is 404; its documented 30-column layout is validated by the parser.
 - `oth` and `pas2` share one column layout: `CMTE_ID` (filer), `TRANSACTION_TP`, `ENTITY_TP`, `NAME`, `TRANSACTION_DT`, `TRANSACTION_AMT`, `OTHER_ID`, `CAND_ID`, `MEMO_CD`, `SUB_ID`, …
 
-**Transaction types to keep from `oth26`** **(verify every code against FEC's transaction-type list)**:
+**Verified candidate-transaction types** (`pas226` and earmarks from `indiv26`):
 
 | Code | Meaning | Stored as |
 |---|---|---|
@@ -141,11 +156,11 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 | `24I`, `24T` | earmarked contributions forwarded by a conduit PAC | `EARMARKED` |
 
 - For `24I`/`24T`, `CAND_ID` may be empty. Map `OTHER_ID` (the candidate's committee) to the candidate via `ccl26`.
-- Drop `24I`/`24T` rows whose conduit is in `data/conduit-platforms.csv` (ActBlue, WinRed, Democracy Engine, Anedot, …). These platforms process everyone's donations and are not a "group".
+- Drop `24I`/`24T` rows whose conduit is in `data/conduit-platforms.csv` (ActBlue, WinRed and Democracy Engine; Anedot has no verified federal committee ID and none is invented). These platforms process everyone's donations and are not a "group".
 - Ignore every other type.
 - Keep memo rows (`MEMO_CD = 'X'`) for candidate money, as FEC's bulk-file notes instruct, and store the flag.
 
-**Committee codes from `cm26`** **(verify)**:
+**Verified committee codes from `cm26`**:
 
 - `CMTE_TP`: `O` = super PAC; `V`/`W` = hybrid PAC; `Q`/`N` = PAC; `X`/`Y` = party; `H`/`S`/`P` = candidate committee.
 - `CMTE_DSGN`: `D` = leadership PAC.
@@ -155,13 +170,13 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 
 - Limits: honor the actual response headers and configured budget; this key reported only 60 requests/hour. Persist crawl progress and reserve requests for recent spending. 100 results per page.
 - The `efile` endpoints return raw filings from roughly the last four months and are not yet coded by FEC. Label them **Preliminary**.
-- Upstream endpoints **(verify param and field names)**:
+- Verified upstream endpoints:
   - `GET /v1/committee/{id}/` → `first_file_date`, `filing_frequency`, `committee_type`, `organization_type`, `treasurer_name`
   - `GET /v1/committee/{id}/totals/?cycle=2026` → `receipts`, `coverage_end_date`
   - `GET /v1/schedules/schedule_a/?committee_id={id}&two_year_transaction_period=2026&min_amount=5000&per_page=100` (keyset pagination via `last_index` + `last_contribution_receipt_amount`/date) → `sub_id`, `contributor_name`, `contributor_id` (the source committee's ID, if any), `entity_type`, `contribution_receipt_amount`, `contribution_receipt_date`, `memo_code`
   - `GET /v1/committees/?q=` or `/v1/names/committees/?q=` → look up committee IDs by name when seeding `groups.csv`
 
-**Kalshi** **(verify field names)**
+**Kalshi** (verified current fields)
 
 - Base URL: `https://api.elections.kalshi.com/trade-api/v2`. Despite the subdomain, it serves all markets. Market-data endpoints need no authentication.
 - Probability = midpoint of `yes_bid_dollars` and `yes_ask_dollars`, falling back to `last_price_dollars`. Prices are dollar-valued strings (`yes_bid_dollars`, `yes_ask_dollars`, `last_price_dollars`); cent fields were removed March 12, 2026.
@@ -173,10 +188,10 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 
 **Other sources**
 
-- Wikidata **(verify property)**: SPARQL at `https://query.wikidata.org/sparql`, joining on `P1839` (US Federal Election Commission ID). Pull `P18` (image) and `P856` (official website). Send a descriptive `User-Agent` with a contact email.
-- Congress legislators **(verify)**: `https://unitedstates.github.io/congress-legislators/legislators-current.json`. It includes `id.fec[]` and `id.bioguide`. Photos **(verify)**: `https://unitedstates.github.io/images/congress/450x550/{bioguide}.jpg`.
+- Wikidata: `P1839` is the FEC ID, but coverage of non-incumbents is sparse. Verified Wikipedia titles supply entity IDs; `Special:EntityData/{QID}.json` supplies `P18` (image) and `P856` (official website). Commons metadata must supply attribution and license before a photo is shown. Configure a descriptive `SOURCE_USER_AGENT` with a working contact.
+- Congress legislators (verified): `https://unitedstates.github.io/congress-legislators/legislators-current.json`. It includes `id.fec[]` and `id.bioguide`. Photos (verified): `https://unitedstates.github.io/images/congress/450x550/{bioguide}.jpg`.
 - VoteHub: `https://api.votehub.com/polls?poll_type=generic-ballot`. Licensed CC BY 4.0, so show attribution next to the widget.
-- Census Geocoder **(verify)**: `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=...&benchmark=Public_AR_Current&format=json`.
+- Census Geocoder (verified): `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=...&benchmark=Public_AR_Current&format=json`.
 
 ---
 
@@ -218,9 +233,9 @@ Money is fungible, so this is an **estimate by share of funding**. Say so wherev
 
 | Flag | Rule | Badge text |
 |---|---|---|
-| Pass-through | `first_file_date` ≥ 2025-01-01 **and** ≥ `PASS_THROUGH_SHARE` (75%) of `R(C)` came from ≤ 2 non-individual sources | "Pass-through PAC — 100% of its money came from Elect Chicago Women" |
+| Pass-through | `first_file_date` ≥ 2025-01-01 **and** ≥ `PASS_THROUGH_SHARE` (75%) of `R(C)` came from ≤ 2 non-individual sources | "Pass-through PAC — at least 75% from at most two non-individual sources" |
 | Donors pending | C has candidate spending but no periodic report showing receipts yet | "Donors not disclosed yet — next report due Dec 3" (date from FEC reporting dates) |
-| Undisclosed source | a root is an organization flagged `donors_disclosed=false` in `groups.csv`, or its name ends in LLC / L.L.C. | "Nonprofit — donors not public" / "LLC — owners not public" |
+| Undisclosed source | a root is an organization flagged `donors_disclosed=false` in `groups.csv`, or it is an LLC source without disclosed upstream funding | "Nonprofit — donors not public" / "LLC source — upstream donors not disclosed in these records" |
 | Preliminary | amount comes from `efile` data | "Preliminary" |
 
 **8. Wording.** The UI says "pass-through PAC", never "shell PAC". `/about` explains that reporting often calls these "shell" or "pop-up" PACs. Every figure links to the FEC filing it comes from.
@@ -470,7 +485,7 @@ At-large states (district `0`, id suffix `-00`): AK, DE, ND, SD, VT, WY.
 **Special structures:**
 
 - **Louisiana House:** Act 7 of 2026 places all candidates on one ballot **Nov 3**, with a **Dec 12** runoff if no candidate wins a majority. Seed only `H-LA-0N` on Nov 3; an editor adds `-RO` if required. [Louisiana Secretary of State](https://www.sos.la.gov/elections-voting/types-of-elections).
-- **Georgia:** a general-election runoff is required if nobody gets a majority. The admin can create a `-RO` race row if needed.
+- **Georgia:** a general-election runoff is required if nobody gets a majority. An operator can create a `-RO` race row using the existing race helper when the official ballot is published; see the runbook.
 - **Maine and Alaska:** ranked-choice voting. Show first-choice totals and a note that RCV tabulation happens later.
 - **Balance of power** (seats not up in 2026): Senate holdovers R 31, D+I 34. Control thresholds are **R 50** (VP tiebreak) and **D 51**. House control is **218**.
 
@@ -579,9 +594,9 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
    - drop conduit-platform earmarks;
    - do a weekly full reload of `origin = BULK` rows inside one transaction (delete, then insert in 5k-row batches).
 2. `worker/jobs/fec-efile-ie.ts`, hourly:
-   - pull Schedule E efile rows (24/48-hour reports) newer than the latest bulk IE date, including the payee (vendor);
+   - pull the recent Schedule E efile window (24/48-hour reports), including payees; exclude future bulk dates when computing the window;
    - insert them as `origin = EFILE`;
-   - after each run, delete `EFILE` rows dated on or before the latest `BULK` IE date;
+   - reconcile matching committee/filing/transaction identities against bulk; retire amended preliminary records only after the entire window succeeds. A global date cutoff is unsafe because processing dates differ;
    - create a stub `Committee` row when a committee is not yet in `cm26`.
 3. Candidate page "Money" section (direct view; Phase 4 adds the group view on top):
    - Totals: raised, spent, cash on hand, from committees.
@@ -603,7 +618,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 
 1. **Registry.** Seed `data/groups.csv` per the rules above. `scripts/import-groups.ts` loads `Group` and `GroupRoot`, and fails on any row without `source_url` or with an unresolvable committee ID.
 2. **Money rules.** `lib/money-rules.ts` holds every threshold and badge template from "Money-tracing rules". Nothing else hardcodes a money threshold.
-3. **Upstream crawl.** `worker/jobs/fec-upstream.ts`, nightly, rate-limited to the key's hourly budget:
+3. **Upstream crawl.** `worker/jobs/fec-upstream.ts`, hourly, rate-limited to the key's hourly budget:
    1. Mark the watched set: `Committee.watched = true` for every committee over `WATCH_MIN_SUPPORT`.
    2. For each watched committee:
       - fetch detail (`firstFileDate`, `filingFrequency`);
@@ -614,11 +629,11 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
       - one `INDIVIDUALS_AGG` row per committee for smaller individuals.
       - Store only individuals' name and amount, never address or employer.
    4. Any committee source ≥ `UPSTREAM_MIN_EDGE` joins the watched set. Repeat until no new committees or depth 3.
-   5. After the first full run, go incremental: `min_date` = last success minus 14 days, which catches amendments.
+   5. Resume complete coverage-bounded snapshots with persistent page cursors. Publish each committee atomically only when all pages succeed. This replaces the proposed 14-day incremental merge, which misses removed amendments and duplicates anonymous aggregates.
    6. Pull upcoming report due dates weekly into `Setting`.
 4. **Attribution.** `lib/attribution.ts` is a pure function: `(receipts, totals, groupRoots, rules) → { CommitteeRoot[], CommitteeFlags[] }`. `worker/jobs/attribution.ts` runs it after the upstream crawl and replaces both tables in one transaction.
 5. **UI:**
-   - **Candidate page — "Who's paying to support or oppose this candidate":** two columns, For and Against. Rows are groups (or ungrouped roots) with category chip and amount. Each row expands into its `FundingChain`, e.g. `United Democracy Project → Elect Chicago Women (80%) → Chicago Progressive Partnership (100%) → $1.2M against`. Show every flag badge. A small "direct view" link drops back to the Phase 3 committee table.
+   - **Candidate page — "Who's paying to support or oppose this candidate":** two columns, For and Against. Rows are groups (or ungrouped roots) with category chip and amount. Each row expands into its `FundingChain`, e.g. `Source A → Committee B (80%) → Committee C (50%) → 40% attributed to A` (illustrative arithmetic, not a claim about a named group). Show every flag badge. A small "direct view" link drops back to the Phase 3 committee table.
    - **Race page — "Outside money in this race":** every candidate side by side, with a stacked bar by category for For and Against, so both sides show on one screen.
    - **`/pac/[id]` — "Where its money comes from":** direct sources with % and FEC links; "Ultimately funded by" (roots); group membership; flags and disclosure status.
    - **`/money` — leaderboard:** groups and ungrouped roots ranked by total attributed spending in 2026 House/Senate races. Columns: supported D, supported R, opposed D, opposed R, share routed through pass-through PACs. Filter by category.
@@ -637,7 +652,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 ### Phase 5 — Map
 
 1. `geo/build.sh` (dev-time; outputs committed to `public/geo/`):
-   - **States:** use `us-atlas` `states-albers-10m.json`, which is already projected to a 975×610 Albers USA canvas **(verify)**.
+   - **States:** use `us-atlas` `states-albers-10m.json`, verified as projected to the 975×610 Albers USA canvas.
    - **Districts:** download the Census 120th Congress district boundaries from the official TIGERweb Legislative layer 0 (GeoJSON export of the current 120th-Congress layer; 2026 GeoPackage also available, shapefile not yet published at handoff).
    - **Missouri:** replace its features with its **2022 lines** (119th Congress boundaries). Courts blocked the 2025 map for November 2026.
    - **Pipeline:** `mapshaper` (simplify, keep shapes) → `geoproject 'd3.geoAlbersUsa().scale(1300).translate([487.5, 305])'` → `geo2topo` → `public/geo/cd-2026-albers.json`.
@@ -657,7 +672,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
    - layer tabs, map, and balance-of-power bars;
    - a key races list;
    - "Find my district" box.
-5. `/api/lookup?address=`: on-demand Census Geocoder coordinates → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
+5. `POST /api/lookup` with `{address}`: on-demand Census Geocoder coordinates → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
 
 **Done when:**
 - All 435 district features render and each resolves to an existing race.
@@ -669,8 +684,8 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 ### Phase 6 — Predictions
 
 1. `scripts/discover-markets.ts`:
-   - query Kalshi open events by election titles (no midterm series exists in the verified response) and Polymarket `GET /public-search?q=` plus politics-tagged events;
-   - write candidate rows to `data/markets.csv` (`platform,external_id,title,race_id,label,party`) with a best-guess `race_id`, for human review;
+   - query the verified Kalshi catalog and exact House/Senate/governor winner series (`KXHOUSERACE`, state Senate/governor series, `CONTROLH-2026`, `CONTROLS-2026`); query Polymarket `GET /public-search?q=` for exact general-election winner events;
+   - write proposals to `data/markets-discovered.csv` with known race IDs and explicit party outcomes, review exclusions in `data/market-review.txt`, then copy approved rows to `data/markets.csv`;
    - include chamber-control markets with an empty `race_id`.
 2. `scripts/import-markets.ts` loads the reviewed CSV into `Market`.
 3. `worker/jobs/markets.ts`:
@@ -705,11 +720,11 @@ There is **no free aggregated live-results API**. Results come from each state's
    ```
    Vendor IDs usually appear only once the state posts its "zero report" page before election night. Mapping happens then.
 2. Adapters in `worker/results/`. Each exports `fetch(config) → { raceId, candidateId, votes }[]` plus `reportingPct` when the source publishes one.
-   - `clarity.ts`: read the version pointer, then fetch the summary JSON **(verify the exact file names in devtools)**.
-   - `enhanced-voting.ts` (Georgia and others): find the JSON calls in devtools on the state results page **(verify)**.
+   - `clarity.ts`: read verified `current_ver.txt`, then `{version}/json/sum.json`; scope choice IDs by contest.
+   - `enhanced-voting.ts`: verified Georgia `/results/public/api/elections/Georgia/{publicElectionId}/data`; reject a mismatched election date.
    - `manual.ts`: reads what the admin typed in.
    - Every other state: write a small state-specific adapter, or use `manual`.
-   - All adapters use conditional GETs (`ETag` / `If-Modified-Since`), a `User-Agent` with a contact email, and a 60 s interval.
+   - All adapters use conditional GETs (`ETag` / `If-Modified-Since`), a descriptive configurable `SOURCE_USER_AGENT`, and a 60 s interval.
 3. `worker/jobs/results.ts` runs only when `Setting mode = live`. Rules:
    - A vendor contest or choice with no mapping is logged and skipped.
    - Negative numbers are rejected.
@@ -745,12 +760,13 @@ There is **no free aggregated live-results API**. Results come from each state's
 2. `docker/compose.yml`: `db` (postgres:17, volume, nightly `pg_dump`), `web`, `worker`, `cloudflared`. There are no public ports.
 3. Cloudflare:
    - Proxied DNS.
-   - Cache Rule: cache HTML and `/api/*` according to origin `Cache-Control`.
-   - Bypass cache for `/admin*` and `/api/admin*`.
+   - Cache Rule: cache public HTML, `/api/live` and `/api/odds` according to origin `Cache-Control`; never override `no-store` or cache errors.
+   - Bypass admin, health, lookup, search, authenticated sessions and all non-GET/HEAD requests.
    - Optional: a Cloudflare rate-limiting rule on `POST /admin/login` as a second brake.
 4. Page revalidation (ISR):
    - `/`, `/state/*`, `/race/*`: 60 s. Live numbers come from `/api/live`, not from the HTML.
-   - `/candidate/*`, `/pac/*`, `/group/*`, `/money`: 3600 s.
+   - `/candidate/*`, `/pac/*`, `/group/*`: 3600 s. `/money` reads its query-string category filter per request and caches the database leaderboard/categories for 3600 s. Unknown filters do not create cache entries.
+   - Public route validation returns uncached 404/503 responses before ISR; admin authorization remains at each protected entry point. Empty static parameter lists let builds run without production data.
 5. `/api/health` returns 503 if any job's last success is older than 3× its interval. Point your existing Prometheus/Alertmanager at it.
 6. k6:
    - 2,000 virtual users polling `/api/live` every 15 s through Cloudflare. Confirm origin traffic stays low.
@@ -801,7 +817,7 @@ There is **no free aggregated live-results API**. Results come from each state's
 - **Motion:** one deliberate animation, a 300 ms fill transition when a race's color changes. Respect `prefers-reduced-motion`.
 - **Avoid:** gradient cards, identical shadowed card grids, all-caps labels, monospace data labels.
 - **Accessibility:** never color alone; visible focus; AA contrast.
-- **Copy:** plain, sentence case, factual. For example: "Called by AP at 10:42 PM ET"; "Pass-through PAC — 100% of its money came from Elect Chicago Women"; "Donors not disclosed yet — next report due Dec 3".
+- **Copy:** plain, sentence case, factual. For example: "Called by AP at 10:42 PM ET"; "Pass-through PAC — at least 75% from at most two non-individual sources"; "Donors not disclosed yet — next report due Dec 3".
 
 ---
 
@@ -813,14 +829,14 @@ There is **no free aggregated live-results API**. Results come from each state's
 - **Race calls** are editorial, entered by hand with source and time.
 - **Attribution is an estimate.** Money is fungible, so a group's share of a PAC's spending is estimated from its share of that PAC's funding. The math is shown on every figure.
 - **The disclosure gap:** a PAC formed late can spend (reported within 24/48 hours) without revealing its donors until its next periodic report, which may come after Election Day. Those committees show "Donors not disclosed yet" until the filing arrives.
-- **Hidden donors:** 501(c)(4) nonprofits and LLCs don't disclose their own donors or owners. The chain stops there and says so.
+- **Hidden donors:** Some nonprofit and LLC sources do not disclose upstream funding in the records used here. The chain stops where the available evidence stops; an LLC label alone does not establish that its owners are secret.
 - **No guessed links:** shared vendors, treasurers, or addresses are never used to attribute money, because many unrelated groups use the same firms. Vendors appear only as facts on PAC pages.
 - **FEC data:**
   - Processed FEC data lags filings. Efile outside spending is preliminary until FEC processes it.
   - FEC rules prohibit using contributor information for commercial purposes or soliciting donations. The site shows committees, organizations, and individuals giving ≥ $100,000 to a spending committee, by name and amount only. There is no export and no contact details. **Get a legal check before launch** on naming individual megadonors, especially if the site runs ads.
 - **Governor campaign finance:** not covered. OpenSecrets discontinued its API in April 2025, and FollowTheMoney's state data only runs through 2024.
 - **District lines:** Missouri's 2026 lines were decided by courts in September 2026, and Louisiana's map faces challenges. Rebuild `geo/` for any state a court changes.
-- **Corrections:** `/about` gives an email for corrections. Money figures are recomputed from FEC data, never edited by hand.
+- **Corrections:** `/about` displays `CORRECTIONS_EMAIL` when configured; it explicitly says when no contact has been configured. Money figures are recomputed from FEC data, never edited by hand.
 - **Attribution (footer and `/about`):**
   - FEC and U.S. Census Bureau (public domain);
   - Kalshi, Polymarket;

@@ -1,0 +1,42 @@
+{
+  "environment": "Local Docker Desktop on developer machine. Each run identifies its dataset and network path. No Cloudflare.",
+  "durationSeconds": 90,
+  "virtualUsers": 2000,
+  "pollIntervalSeconds": 15,
+  "runs": [
+    {
+      "mode": "steady",
+      "description": "First poll staggered across 15 seconds",
+      "requests": 11977,
+      "failureRate": 0,
+      "p95Milliseconds": 33.62559999999992,
+      "thresholdsPassed": true,
+      "dataset": "506 races, two recorded replay candidates"
+    },
+    {
+      "mode": "burst",
+      "description": "All first polls simultaneous",
+      "requests": 12000,
+      "failureRate": 0,
+      "p95Milliseconds": 4430.40475,
+      "thresholdsPassed": false,
+      "dataset": "506 races, two recorded replay candidates"
+    },
+    {
+      "mode": "full-ballot-host-port",
+      "description": "Final image, 506 races, 969 real ballot candidates, active worker; staggered polling through Docker Desktop forwarded port",
+      "requests": 11365,
+      "failureRate": 0,
+      "p95Milliseconds": 3696.0022,
+      "thresholdsPassed": false
+    },
+    {
+      "mode": "full-ballot-container-network",
+      "description": "Final image, 506 races, 969 real ballot candidates, active worker; staggered polling directly on Compose network",
+      "requests": 11466,
+      "failureRate": 0,
+      "p95Milliseconds": 2290.3425424999996,
+      "thresholdsPassed": false
+    }
+  ]
+}

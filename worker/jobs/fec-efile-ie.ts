@@ -3,7 +3,7 @@ import { prisma } from "../../lib/db";
 import { candidateRaceId, normalizeName } from "../../lib/candidates";
 import { fecGet } from "../sources/fec";
 export async function importEfile() {
-  const bulk = await prisma.support.aggregate({ where: { origin: "BULK", kind: { in: ["IE_SUPPORT", "IE_OPPOSE"] } }, _max: { date: true } });
+  const bulk = await prisma.support.aggregate({ where: { origin: "BULK", date: { lte: new Date() }, kind: { in: ["IE_SUPPORT", "IE_OPPOSE"] } }, _max: { date: true } });
   const after = bulk._max.date ?? new Date(Date.now() - 14 * 86_400_000);
   // Keep a 14-day overlap; deduplicate by filing identity, never by a global date alone.
   const start = new Date(after.valueOf() - 14 * 86_400_000).toISOString().slice(0, 10);

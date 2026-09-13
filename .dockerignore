@@ -1,0 +1,16 @@
+.git
+.next
+node_modules
+.cache
+.env
+.env.*
+!.env.example
+fixtures
+research
+.codex
+coverage
+dist
+*.tsbuildinfo
+**/*.test.ts
+**/*.test.tsx
+tests

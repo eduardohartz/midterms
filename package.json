@@ -9,7 +9,7 @@
   "packageManager": "pnpm@10.30.3",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-build.mjs",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
@@ -29,7 +29,14 @@
     "import:groups": "tsx --env-file-if-exists=.env scripts/import-groups.ts",
     "crawl:upstream": "tsx --env-file-if-exists=.env scripts/crawl-upstream.ts",
     "attribution": "tsx --env-file-if-exists=.env scripts/attribution.ts",
-    "verify:attribution": "tsx --env-file-if-exists=.env scripts/verify-attribution.ts"
+    "verify:attribution": "tsx --env-file-if-exists=.env scripts/verify-attribution.ts",
+    "worker:build": "node scripts/build-worker.mjs",
+    "results:coverage": "tsx --env-file-if-exists=.env scripts/results-coverage.ts",
+    "replay": "tsx --env-file-if-exists=.env scripts/replay.ts",
+    "discover:markets": "tsx --env-file-if-exists=.env scripts/discover-markets.ts",
+    "import:markets": "tsx --env-file-if-exists=.env scripts/import-markets.ts",
+    "update:markets": "tsx --env-file-if-exists=.env scripts/update-markets.ts",
+    "geo:build": "bash geo/build.sh"
   },
   "dependencies": {
     "@prisma/adapter-pg": "~7.10.0",
@@ -63,6 +70,7 @@
     "@types/topojson-specification": "^1.0.5",
     "@types/yauzl": "^3.4.0",
     "d3-geo-projection": "^4.0.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.3.4",
     "mapshaper": "^0.7.61",

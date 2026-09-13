@@ -4,11 +4,12 @@ import { bulkFile, dollars, fecDate, zipRows } from "../sources/bulk";
 
 export async function importCandidates() {
   const [cn, ccl, totals] = await Promise.all([bulkFile("cn26"), bulkFile("ccl26"), bulkFile("weball26")]);
+  const reviewed = new Set((await prisma.candidate.findMany({where:{nominee:true},select:{raceId:true,fecId:true}})).map(c=>`${c.raceId}:${c.fecId}`));
   let count = 0;
   for await (const row of zipRows(cn)) {
     const c = parseCandidate(row);
     if (!c) continue;
-    const update = { fecId: c.fecId, raceId: c.raceId, party: c.party, incumbent: c.incumbent };
+    const update = { fecId: c.fecId, raceId: c.raceId, ...(reviewed.has(`${c.raceId}:${c.fecId}`)?{}:{party:c.party}), incumbent: c.incumbent };
     await prisma.candidate.upsert({ where: { raceId_fecId: { raceId: c.raceId, fecId: c.fecId } }, create: c, update });
     count++;
   }

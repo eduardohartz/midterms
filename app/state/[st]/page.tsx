@@ -32,7 +32,7 @@ export async function generateMetadata(props: PageProps<"/state/[st]">): Promise
 
 export default async function StatePage(props: PageProps<"/state/[st]">) {
   const code = stateFromParam((await props.params).st);
-  if (!code) notFound();
+  if (!code) {notFound();}
   const name = STATE_NAMES[code];
 
   const races = (await prisma.race.findMany({ where: { state: code }, include: { candidates: { orderBy: [{ nominee: "desc" }, { name: "asc" }] } } })).sort(compareRaces);

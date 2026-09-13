@@ -1,0 +1,64 @@
+name: midterms
+x-app: &app
+  image: midterms:local
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  restart: unless-stopped
+  init: true
+  environment: &environment
+    DATABASE_URL: postgres://midterms:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/midterms
+    SITE_URL: ${SITE_URL:?Set SITE_URL}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+    CORRECTIONS_EMAIL: ${CORRECTIONS_EMAIL:-}
+    FEC_API_KEY: ${FEC_API_KEY:-}
+    FEC_HOURLY_BUDGET: ${FEC_HOURLY_BUDGET:-60}
+    SOURCE_USER_AGENT: ${SOURCE_USER_AGENT:-midterms.online/1.0 (https://midterms.online/about)}
+    BACKUP_DIR: /backups
+    BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: midterms
+      POSTGRES_USER: midterms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U midterms -d midterms"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    <<: *app
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/admin/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+  worker:
+    <<: *app
+    command: [node, dist/worker/index.js]
+    stop_grace_period: 30s
+    volumes:
+      - downloads:/app/.cache
+      - backups:/backups
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: [tunnel, --no-autoupdate, run]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN}
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  pgdata:
+  downloads:
+  backups:

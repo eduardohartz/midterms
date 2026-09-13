@@ -90,7 +90,7 @@ export async function generateMetadata(props: PageProps<"/race/[id]">): Promise<
 
 export default async function RacePage(props: PageProps<"/race/[id]">) {
   const race = await getRace((await props.params).id);
-  if (!race) notFound();
+  if (!race) {notFound();}
 
   // Other contests for the same seat: Louisiana's House primaries, or a runoff an editor added.
   const related = (

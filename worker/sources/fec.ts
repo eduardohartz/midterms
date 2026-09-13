@@ -19,7 +19,7 @@ export async function fecGet(path: string, params: Record<string, string | numbe
   });
   const url = new URL(`https://api.open.fec.gov/v1${path}`);
   url.search = new URLSearchParams({ api_key: process.env.FEC_API_KEY, per_page: "100", ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) }).toString();
-  const response = await sourceFetch(url);
+  const response = await sourceFetch(url, {}, 1); // Each actual request spends one persisted budget unit; the scheduler retries.
   const limit = Number(response.headers.get("x-ratelimit-limit"));
   const remaining = response.headers.get("x-ratelimit-remaining");
   if (limit > 0 && remaining !== null) await prisma.$transaction(async (tx) => {

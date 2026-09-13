@@ -64,7 +64,8 @@ export async function crawlUpstream() {
         if(data.length)await tx.receipt.createMany({data});
         await tx.committee.update({where:{id:c.id},data:{name:c.detail!.name,firstFileDate:c.detail!.first_file_date?new Date(c.detail!.first_file_date):null,filingFrequency:c.detail!.filing_frequency,totalReceipts:c.totals!.receipts,receiptsThrough:c.totals!.coverage_end_date?new Date(c.totals!.coverage_end_date):null,crawlCompletedAt:new Date()}});
         if(recipient.crawlDepth<MONEY_RULES.maxDepth)for(const s of sources.filter((s)=>s.cmteId && s.amount>=MONEY_RULES.upstreamMinEdge)) {
-          await tx.committee.upsert({where:{id:s.cmteId!},create:{id:s.cmteId!,name:s.name,watched:true,crawlDepth:recipient.crawlDepth+1},update:{watched:true}});
+          const prior=await tx.committee.findUnique({where:{id:s.cmteId!},select:{watched:true,crawlDepth:true}});
+          await tx.committee.upsert({where:{id:s.cmteId!},create:{id:s.cmteId!,name:s.name,watched:true,crawlDepth:recipient.crawlDepth+1},update:{watched:true,crawlDepth:prior?.watched?Math.min(prior.crawlDepth,recipient.crawlDepth+1):recipient.crawlDepth+1}});
         }
         await tx.setting.delete({where:{key:CHECKPOINT}});
       },{timeout:120_000});

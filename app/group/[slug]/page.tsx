@@ -8,8 +8,8 @@ import { PARTIES } from "@/lib/party";
 export const revalidate=3600;
 export function generateStaticParams(){return [];}
 export default async function GroupPage(props:PageProps<"/group/[slug]">){
- const {slug}=await props.params;if(!/^[a-z0-9-]{1,100}$/.test(slug))notFound();
- const group=await prisma.group.findUnique({where:{slug},include:{roots:true}});if(!group)notFound();
+ const {slug}=await props.params;if(!/^[a-z0-9-]{1,100}$/.test(slug)){notFound();}
+ const group=await prisma.group.findUnique({where:{slug},include:{roots:true}});if(!group){notFound();}
  const [rows,network]=await Promise.all([groupCandidates(slug),prisma.$queryRaw<{id:string;name:string;share:number}[]>`SELECT c.id,c.name,SUM(r.share) AS share FROM "CommitteeRoot" r JOIN "GroupRoot" gr ON gr."rootKey"=r."rootKey" JOIN "Committee" c ON c.id=r."committeeId" WHERE gr."groupSlug"=${slug} GROUP BY c.id,c.name ORDER BY share DESC,c.name`]);
  const total=rows.reduce((s,r)=>s+r.forAmount+r.againstAmount,0),pass=rows.reduce((s,r)=>s+r.passThroughAmount,0);
  return <><Link href="/money">All funding sources</Link><p className="mt-5 text-sm text-muted">{group.category}</p><h1 className="mt-1 text-2xl font-bold">{group.name}</h1><p className="mt-3">{group.description} <a href={group.sourceUrl}>Source</a></p>{!group.donorsDisclosed&&<p className="mt-3 text-sm">This network includes an organization whose underlying donors are not public.</p>}<p className="mt-3 text-sm text-muted">{MONEY_LABELS.estimate}</p><dl className="mt-6 flex flex-wrap gap-10 border-y border-rule py-4"><div><dt className="text-sm text-muted">Attributed activity</dt><dd className="text-xl font-semibold">{money(total)}</dd></div><div><dt className="text-sm text-muted">Routed through pass-through PACs</dt><dd className="text-xl font-semibold">{total>0?(pass/total*100).toFixed(1):"0"}%</dd></div></dl>

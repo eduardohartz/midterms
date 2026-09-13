@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "What midterms.online covers, its known limits, where its data comes from, and how to send a correction.",
 };
 
-const CORRECTIONS_EMAIL = "corrections@midterms.online";
+const CORRECTIONS_EMAIL = process.env.CORRECTIONS_EMAIL;
 
 // plan.md "Known limits", in plain language.
 const LIMITS: { title: string; body: ReactNode }[] = [
@@ -19,7 +19,7 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     body: (
       <>
         No free service collects live results from every state, so we read each state&rsquo;s official results
-        site. Several states will need an editor to enter results by hand. A paid feed, such as Decision Desk
+        site. All November feed mappings are currently pending; every race has manual fallback. Automated adapters have been verified using historical Georgia and Colorado elections. A paid feed, such as Decision Desk
         HQ&rsquo;s, would cover every state; this site doesn&rsquo;t use one. In Alaska, and in Maine&rsquo;s
         House and Senate races, election-night totals are first-choice votes. The ranked-choice count comes
         later.
@@ -51,9 +51,7 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Pass-through PACs",
     body: (
       <>
-        Some committees are set up shortly before an election, get almost all of their money from one or two
-        other organizations, and spend it on ads. We call these pass-through PACs and show where their money
-        came from. News reports often call them &ldquo;shell&rdquo; or &ldquo;pop-up&rdquo; PACs.
+        A committee is labeled pass-through only if its first filing is in 2025 or later and its top two non-individual sources provide at least 75% of reported receipts. The same numerical rule applies to every committee. An incomplete crawl is labeled unreviewed; a donors-pending label requires a completed review confirming that no periodic donor report is available.
       </>
     ),
   },
@@ -71,8 +69,7 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Hidden donors",
     body: (
       <>
-        Nonprofits organized under section 501(c)(4) of the tax code don&rsquo;t have to disclose their donors,
-        and LLCs don&rsquo;t disclose their owners. When money traces back to one of them, the chain stops
+        Some nonprofit funding sources do not publicly disclose their donors, and an LLC name in a filing may not identify its beneficial owners. When money traces back to one of them, the chain stops
         there, and the page says so.
       </>
     ),
@@ -110,9 +107,7 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Governor campaign finance",
     body: (
       <>
-        Not covered. Governors are state officials, so their campaigns report to their states, not to the FEC,
-        and there is no free source of 2026 state campaign finance data. OpenSecrets discontinued its API in
-        April 2025, and FollowTheMoney&rsquo;s state data only runs through 2024.
+        Not covered. Governors are state officials, so their campaigns report to their states, not to the FEC. This site currently imports federal campaign finance only.
       </>
     ),
   },
@@ -230,10 +225,10 @@ export default function AboutPage() {
         ))}
       </dl>
 
+      <h2 className="mt-12 text-lg font-semibold">How the numbers are assembled</h2><p className="mt-2">Committee contributions, earmarked bundles, coordinated activity, and independent spending are shown as different categories. ActBlue, WinRed and other reviewed payment conduits are excluded as funding sources. Supporting a candidate and opposing an opponent remain distinct activities.</p><p className="mt-3">The funding review starts with committees showing at least $10,000 in candidate activity, follows upstream committee receipts of at least $25,000, and stops recursion after three committee levels or at a known group root. Anonymous and small individual donors stay aggregated. If receipts exceed the available reported total, attribution is withheld for review. Registry membership is supported by a linked source; it never changes the numerical rules.</p><p className="mt-3">The current FEC key allows 60 requests per hour. Upstream reviews resume from checkpoints and may take days to complete; unreviewed committees retain direct attribution. Prices use Kalshi bid/ask midpoints when available and Polymarket Yes prices. Map odds average mapped party prices across providers, and discard quotes older than 15 minutes. Missing markets and missing votes are not zero probabilities or projected winners.</p><p className="mt-3">Candidate ballots are reviewed separately from FEC registrations. Unconfirmed names and missing ballots are marked pending. Address lookup sends the entered address to the Census geocoder and does not store it. The map uses Census 2026 boundaries, with Missouri substituted from its 2022 lines; display geometry is simplified, while lookup uses a separate detailed copy.</p>
       <h2 className="mt-12 text-lg font-semibold">Corrections</h2>
       <p className="mt-2">
-        Email <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with the page and what&rsquo;s
-        wrong. Money figures are computed from FEC data and never edited by hand, so we fix a wrong figure by
+        {CORRECTIONS_EMAIL?<>Email <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with the page and correction.</>:<>A public corrections contact has not been configured yet.</>} Money figures are computed from FEC data and never edited by hand, so we fix a wrong figure by
         correcting the data or the rule that produced it.
       </p>
     </article>

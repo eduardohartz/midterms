@@ -1,0 +1,28 @@
+# Runs the built site against the existing development PostgreSQL instance.
+name: midterms-local
+x-app: &app
+  image: midterms:local
+  restart: unless-stopped
+  init: true
+  env_file: ../.env
+  environment:
+    DATABASE_URL: postgres://midterms:midterms@host.docker.internal:5432/midterms
+    SITE_URL: http://127.0.0.1:3000
+    BACKUP_DIR: /backups
+services:
+  web:
+    <<: *app
+    container_name: midterms-local-web
+    ports: ["127.0.0.1:3000:3000"]
+  worker:
+    <<: *app
+    container_name: midterms-local-worker
+    command: [node, dist/worker/index.js]
+    stop_grace_period: 30s
+    volumes:
+      - ../.cache:/app/.cache
+      - local-backups:/backups
+volumes:
+  local-backups:
+    external: true
+    name: midterms-local-backups
