@@ -8,7 +8,12 @@ import { notFound } from "next/navigation";
 import { cache, type ReactNode } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { prisma } from "@/lib/db";
-import { formatDate, formatDistrict, formatOffice, formatStage } from "@/lib/format";
+import {
+  formatDate,
+  formatDistrict,
+  formatOffice,
+  formatStage,
+} from "@/lib/format";
 import type { Race } from "@/lib/generated/prisma/client";
 import {
   compareRaces,
@@ -40,7 +45,9 @@ function stateName(code: string): string {
 
 /** "General election", "Democratic primary"; a special general election is "Special election". */
 function electionLabel(race: Race): string {
-  return race.special && race.stage === "general" ? "Special election" : formatStage(race.stage);
+  return race.special && race.stage === "general"
+    ? "Special election"
+    : formatStage(race.stage);
 }
 
 /**
@@ -55,7 +62,10 @@ function usesRankedChoice(race: Race): boolean {
 function raceNotes(race: Race): { lead: string; text: string }[] {
   const notes: { lead: string; text: string }[] = [];
   if (race.special) {
-    notes.push({ lead: "Special election.", text: "The winner serves the rest of the current term." });
+    notes.push({
+      lead: "Special election.",
+      text: "The winner serves the rest of the current term.",
+    });
   }
   if (usesRankedChoice(race)) {
     notes.push({
@@ -78,7 +88,9 @@ function raceNotes(race: Race): { lead: string; text: string }[] {
   return notes;
 }
 
-export async function generateMetadata(props: PageProps<"/race/[id]">): Promise<Metadata> {
+export async function generateMetadata(
+  props: PageProps<"/race/[id]">,
+): Promise<Metadata> {
   const race = await getRace((await props.params).id);
   if (!race) return {};
   return {
@@ -90,7 +102,9 @@ export async function generateMetadata(props: PageProps<"/race/[id]">): Promise<
 
 export default async function RacePage(props: PageProps<"/race/[id]">) {
   const race = await getRace((await props.params).id);
-  if (!race) {notFound();}
+  if (!race) {
+    notFound();
+  }
 
   // Other contests for the same seat: Louisiana's House primaries, or a runoff an editor added.
   const related = (
@@ -104,7 +118,10 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
       },
     })
   ).sort(compareRaces);
-  const candidates = await prisma.candidate.findMany({ where: { raceId: race.id }, orderBy: [{ nominee: "desc" }, { name: "asc" }] });
+  const candidates = await prisma.candidate.findMany({
+    where: { raceId: race.id },
+    orderBy: [{ nominee: "desc" }, { name: "asc" }],
+  });
   const notes = raceNotes(race);
   const state = stateName(race.state);
 
@@ -114,7 +131,9 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
       label: "State",
       value: <Link href={`/state/${race.state.toLowerCase()}`}>{state}</Link>,
     },
-    ...(race.district === null ? [] : [{ label: "District", value: formatDistrict(race.district) }]),
+    ...(race.district === null
+      ? []
+      : [{ label: "District", value: formatDistrict(race.district) }]),
     { label: "Election", value: electionLabel(race) },
     { label: "Date", value: formatDate(race.electionDate, "long") },
   ];
@@ -160,14 +179,17 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
                 className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-rule py-2.5"
               >
                 <Link href={`/race/${other.id}`}>{electionLabel(other)}</Link>
-                <span className="text-sm whitespace-nowrap text-muted">{formatDate(other.electionDate)}</span>
+                <span className="text-sm whitespace-nowrap text-muted">
+                  {formatDate(other.electionDate)}
+                </span>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <LiveResults raceId={race.id}/><OddsBar raceId={race.id}/>
+      <LiveResults raceId={race.id} />
+      <OddsBar raceId={race.id} />
       {race.office !== "G" && <RaceMoney raceId={race.id} />}
       <section aria-labelledby="candidates" className="mt-10">
         <h2 id="candidates" className="text-lg font-semibold">

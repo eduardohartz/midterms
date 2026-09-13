@@ -42,11 +42,12 @@ export default async function Home(props: PageProps<"/[[...path]]">) {
                 ? " · Election Day"
                 : " · Counting and certification"}
           </p>
-          <h1 className="mt-2 text-2xl font-bold sm:text-[40px] sm:leading-tight">
-            The midterms, in view.
+          <h1 className="mt-2 text-xl font-bold sm:text-2xl">
+            The 2026 midterms
           </h1>
-          <p className="mt-3 max-w-2xl text-muted">
-            Every race. The odds. And the money behind the candidates.
+          <p className="mt-3 max-w-xl text-muted">
+            Explore House, Senate and governor races, with market odds, results
+            and campaign funding.
           </p>
         </div>
         <Link href="/money" className="text-sm font-semibold">
@@ -54,12 +55,12 @@ export default async function Home(props: PageProps<"/[[...path]]">) {
         </Link>
       </div>
       <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]">
-        <div className="order-2 lg:order-1">
+        <div className="min-w-0">
           <LiveMap races={races} moneyRows={moneyRows} groups={groups} />
         </div>
-        <aside className="contents lg:order-2 lg:block lg:space-y-8">
+        <aside className="min-w-0 space-y-8">
           <Balance />
-          <section className="order-3 border-t border-ink pt-4">
+          <section className="border-t border-rule pt-4">
             <h2 className="text-lg font-semibold">Races to explore</h2>
             <ul className="mt-2 divide-y divide-rule">
               {["S-GA", "S-NC", "S-ME", "G-AZ", "H-PA-07", "H-TX-28"].map(
@@ -67,16 +68,18 @@ export default async function Home(props: PageProps<"/[[...path]]">) {
                   const race = races.find((r) => r.id === id);
                   return (
                     race && (
-                      <li key={id} className="py-2.5">
-                        <Link href={`/race/${id}`}>{race.title}</Link>
+                      <li key={id} className="">
+                        <Link className="block py-3" href={`/race/${id}`}>
+                          {race.title}
+                        </Link>
                       </li>
                     )
                   );
                 },
               )}
             </ul>
-            <p className="mt-2 text-xs text-muted">
-              A selection across offices; these are not race ratings.
+            <p className="mt-2 text-sm text-muted">
+              A selection of House, Senate and governor races.
             </p>
           </section>
           <DistrictLookup />
@@ -87,15 +90,14 @@ export default async function Home(props: PageProps<"/[[...path]]">) {
         <OddsBar scope="Senate" />
       </div>
       <GenericPolls />
-      <section className="mt-12">
+      <section id="states" className="mt-12 scroll-mt-6">
         <h2 className="text-lg font-semibold">Browse by state</h2>
-        <ul className="mt-4 gap-x-8 sm:columns-3 lg:columns-4">
+        <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4">
           {STATE_CODES.map((st) => (
-            <li
-              key={st}
-              className="break-inside-avoid border-t border-rule py-2.5"
-            >
-              <Link href={`/state/${st.toLowerCase()}`}>{STATE_NAMES[st]}</Link>
+            <li key={st} className="break-inside-avoid border-t border-rule">
+              <Link className="block py-3" href={`/state/${st.toLowerCase()}`}>
+                {STATE_NAMES[st]}
+              </Link>
             </li>
           ))}
         </ul>

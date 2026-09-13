@@ -33,7 +33,7 @@ export function mapOdds(markets: OddsEntry[], now = Date.now()) {
               : dem > 0.2
                 ? "#EDB0AB"
                 : "#C2352B",
-      detail: `${Math.round(dem * 100)}% Democratic win probability; mean across mapped platforms`,
+      detail: `${Math.round(dem * 100)}% Democratic win probability; average across platforms`,
     };
   const ranked = [...totals.keys()]
     .map((party) => ({ party, probability: p(party)! }))
@@ -44,7 +44,7 @@ export function mapOdds(markets: OddsEntry[], now = Date.now()) {
       fill: "#E4E7EC",
       detail: markets.length
         ? "No quote refreshed in the last 15 minutes"
-        : "No mapped market",
+        : "No linked market",
     };
   return {
     fill:
@@ -55,6 +55,6 @@ export function mapOdds(markets: OddsEntry[], now = Date.now()) {
             ? "#EDB0AB"
             : "#B9B8B4"
         : "#8C6A1C",
-    detail: `${Math.round(leader.probability * 100)}% ${leader.party === "REP" ? "Republican" : leader.party === "IND" ? "independent" : leader.party} win probability; no Democratic contract mapped`,
+    detail: `${Math.round(leader.probability * 100)}% ${leader.party === "REP" ? "Republican" : leader.party === "IND" ? "independent" : leader.party} win probability; no linked Democratic contract`,
   };
 }

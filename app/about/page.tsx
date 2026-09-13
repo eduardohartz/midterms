@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { formatDate } from "@/lib/format";
-import { BALANCE, ELECTION_DAY, GOVERNOR_STATES, SENATE_REGULAR, SENATE_SPECIAL, STATE_NAMES } from "@/lib/races";
+import {
+  BALANCE,
+  ELECTION_DAY,
+  GOVERNOR_STATES,
+  SENATE_REGULAR,
+  SENATE_SPECIAL,
+  STATE_NAMES,
+} from "@/lib/races";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "About",
-  description: "What midterms.online covers, its known limits, where its data comes from, and how to send a correction.",
+  description:
+    "What midterms.online covers, its known limits, where its data comes from, and how to send a correction.",
 };
 
 const CORRECTIONS_EMAIL = process.env.CORRECTIONS_EMAIL;
@@ -18,11 +26,13 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Live results come from each state",
     body: (
       <>
-        No free service collects live results from every state, so we read each state&rsquo;s official results
-        site. All November feed mappings are currently pending; every race has manual fallback. Automated adapters have been verified using historical Georgia and Colorado elections. A paid feed, such as Decision Desk
-        HQ&rsquo;s, would cover every state; this site doesn&rsquo;t use one. In Alaska, and in Maine&rsquo;s
-        House and Senate races, election-night totals are first-choice votes. The ranked-choice count comes
-        later.
+        Results come from each state&rsquo;s official election site. The
+        November feeds still need to be connected; an editor can enter results
+        for every race. Automatic imports have been checked against historical
+        elections in Georgia and Colorado. The site does not use a paid
+        nationwide feed such as Decision Desk HQ. In Alaska, and in
+        Maine&rsquo;s House and Senate races, election-night totals show
+        first-choice votes. Ranked-choice counts follow later.
       </>
     ),
   },
@@ -30,20 +40,23 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Race calls are made by people",
     body: (
       <>
-        We never call a race automatically. An editor enters each call by hand, with the source and the time,
-        for example &ldquo;Called by AP at 10:42 PM ET&rdquo;.
+        We never call a race automatically. An editor enters each call by hand,
+        with the source and the time, for example &ldquo;Called by AP at 10:42
+        PM ET&rdquo;.
       </>
     ),
   },
   {
-    title: "Following the money is an estimate",
+    title: "How funding estimates work",
     body: (
       <>
-        Money is fungible. Once a PAC pools its donors&rsquo; money, no filing says which donor paid for which
-        ad. So we estimate a group&rsquo;s share of a PAC&rsquo;s spending from its share of that PAC&rsquo;s
-        funding: if a group gave 80% of a PAC&rsquo;s money, 80% of that PAC&rsquo;s spending is attributed to
-        it. Money that moved through several PACs is traced the same way at each step. Every figure shows its
-        math and links to the FEC filing it comes from.
+        PACs pool their donors&rsquo; money, so filings cannot show which donor
+        paid for a particular ad. We estimate each source&rsquo;s share of
+        spending from its share of funding. If a group supplies 80% of a
+        PAC&rsquo;s money, we attribute 80% of its spending to that group. We
+        apply the same calculation at each step when money passes through
+        several PACs. Figures include the calculation and links to the FEC
+        filings.
       </>
     ),
   },
@@ -51,7 +64,12 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Pass-through PACs",
     body: (
       <>
-        A committee is labeled pass-through only if its first filing is in 2025 or later and its top two non-individual sources provide at least 75% of reported receipts. The same numerical rule applies to every committee. An incomplete crawl is labeled unreviewed; a donors-pending label requires a completed review confirming that no periodic donor report is available.
+        We label a committee “pass-through” when its first filing is in 2025 or
+        later and its two largest non-individual sources supply at least 75% of
+        reported receipts. Every committee faces the same test. Incomplete
+        reviews are marked “Funding not reviewed yet.” The “Donors not disclosed
+        yet” label appears only after a completed review finds no regular donor
+        report.
       </>
     ),
   },
@@ -59,9 +77,10 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "The disclosure gap",
     body: (
       <>
-        A PAC formed late in the race can spend money, reported within 24 or 48 hours, without revealing its
-        donors until its next regular report, which may come after Election Day. Until that report arrives,
-        the committee is marked &ldquo;Donors not disclosed yet&rdquo;.
+        A PAC formed late in the race can spend money, reported within 24 or 48
+        hours, without revealing its donors until its next regular report, which
+        may come after Election Day. Until that report arrives, the committee is
+        marked &ldquo;Donors not disclosed yet&rdquo;.
       </>
     ),
   },
@@ -69,27 +88,31 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Hidden donors",
     body: (
       <>
-        Some nonprofit funding sources do not publicly disclose their donors, and an LLC name in a filing may not identify its beneficial owners. When money traces back to one of them, the chain stops
-        there, and the page says so.
+        Some nonprofit funding sources do not publicly disclose their donors,
+        and an LLC name in a filing may not identify its beneficial owners. When
+        money traces back to one of them, the chain stops there, and the page
+        says so.
       </>
     ),
   },
   {
-    title: "No guessed links",
+    title: "Funding links require filings",
     body: (
       <>
-        We connect money only where FEC filings show it moving from one committee or organization to another.
-        Shared vendors, treasurers, or addresses are never used to link groups, because many unrelated groups
+        We connect money only where FEC filings show it moving from one
+        committee or organization to another. Shared vendors, treasurers, or
+        addresses are never used to link groups, because many unrelated groups
         hire the same firms. Ad vendors appear only as facts on PAC pages.
       </>
     ),
   },
   {
-    title: "FEC data runs behind",
+    title: "Recent filings may be preliminary",
     body: (
       <>
-        Processed FEC data lags behind the filings. Recent outside spending comes from 24- and 48-hour reports
-        the FEC hasn&rsquo;t processed yet, and is marked &ldquo;Preliminary&rdquo; until it has.
+        Processed FEC data lags behind the filings. Recent outside spending
+        comes from 24- and 48-hour reports the FEC hasn&rsquo;t processed yet,
+        and is marked &ldquo;Preliminary&rdquo; until it has.
       </>
     ),
   },
@@ -97,9 +120,11 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Donor names",
     body: (
       <>
-        Federal law bars using contributor information from FEC filings to ask for donations or for commercial
-        purposes. This site names committees, organizations, and individuals who gave $100,000 or more to a
-        spending committee, by name and amount only. There is no export and no contact information.
+        Federal law bars using contributor information from FEC filings to ask
+        for donations or for commercial purposes. This site names committees,
+        organizations, and individuals who gave $100,000 or more to a spending
+        committee, by name and amount only. There is no export and no contact
+        information.
       </>
     ),
   },
@@ -107,7 +132,9 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "Governor campaign finance",
     body: (
       <>
-        Not covered. Governors are state officials, so their campaigns report to their states, not to the FEC. This site currently imports federal campaign finance only.
+        Not covered. Governors are state officials, so their campaigns report to
+        their states, not to the FEC. This site currently imports federal
+        campaign finance only.
       </>
     ),
   },
@@ -115,9 +142,10 @@ const LIMITS: { title: string; body: ReactNode }[] = [
     title: "District lines",
     body: (
       <>
-        Courts blocked Missouri&rsquo;s 2025 congressional map for this election, so the map uses
-        Missouri&rsquo;s 2022 lines. Louisiana&rsquo;s map faces legal challenges. If a court changes a
-        state&rsquo;s districts, we redraw that state.
+        Courts blocked Missouri&rsquo;s 2025 congressional map for this
+        election, so the map uses Missouri&rsquo;s 2022 lines. Louisiana&rsquo;s
+        map faces legal challenges. If a court changes a state&rsquo;s
+        districts, we redraw that state.
       </>
     ),
   },
@@ -135,10 +163,11 @@ const SOURCES: { name: ReactNode; use: ReactNode }[] = [
   {
     name: (
       <>
-        <a href="https://kalshi.com/">Kalshi</a> and <a href="https://polymarket.com/">Polymarket</a>
+        <a href="https://kalshi.com/">Kalshi</a> and{" "}
+        <a href="https://polymarket.com/">Polymarket</a>
       </>
     ),
-    use: "Prediction market prices. These are market prices, not our forecast; we don’t publish one.",
+    use: "Prediction market prices. The site does not publish its own forecast.",
   },
   {
     name: <a href="https://votehub.com/">VoteHub</a>,
@@ -153,8 +182,10 @@ const SOURCES: { name: ReactNode; use: ReactNode }[] = [
     name: <a href="https://www.wikidata.org/">Wikidata</a>,
     use: (
       <>
-        Candidate photos and websites (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).
-        Photos from Wikimedia Commons carry their own credit and license, shown with each photo.
+        Candidate photos and websites (
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).
+        Photos from Wikimedia Commons carry their own credit and license, shown
+        with each photo.
       </>
     ),
   },
@@ -162,7 +193,8 @@ const SOURCES: { name: ReactNode; use: ReactNode }[] = [
     name: <a href="https://www.wikipedia.org/">Wikipedia</a>,
     use: (
       <>
-        Short candidate bios, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>,
+        Short candidate bios, under{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>,
         with a link to the article wherever one is used.
       </>
     ),
@@ -170,7 +202,10 @@ const SOURCES: { name: ReactNode; use: ReactNode }[] = [
   {
     name: (
       <>
-        <a href="https://github.com/unitedstates/congress-legislators">unitedstates/congress-legislators</a> and{" "}
+        <a href="https://github.com/unitedstates/congress-legislators">
+          unitedstates/congress-legislators
+        </a>{" "}
+        and{" "}
         <a href="https://github.com/unitedstates/images">unitedstates/images</a>
       </>
     ),
@@ -184,27 +219,32 @@ const SOURCES: { name: ReactNode; use: ReactNode }[] = [
 
 export default function AboutPage() {
   const senateRaces = SENATE_REGULAR.length + SENATE_SPECIAL.length;
-  const specials = SENATE_SPECIAL.map((code) => STATE_NAMES[code]).join(" and ");
+  const specials = SENATE_SPECIAL.map((code) => STATE_NAMES[code]).join(
+    " and ",
+  );
 
   return (
     <article className="max-w-prose">
       <h1 className="text-xl font-bold sm:text-2xl">About this site</h1>
       <p className="mt-4 text-lg">
-        midterms.online covers the 2026 U.S. midterm elections on {formatDate(ELECTION_DAY, "long")}: all{" "}
-        {BALANCE.house.seats} House seats, {senateRaces} Senate races (including special elections in{" "}
+        midterms.online covers the 2026 U.S. midterm elections on{" "}
+        {formatDate(ELECTION_DAY, "long")}: all {BALANCE.house.seats} House
+        seats, {senateRaces} Senate races (including special elections in{" "}
         {specials}), and {GOVERNOR_STATES.length} governor races.
       </p>
       <p className="mt-3">
-        It brings together a national map, prediction-market odds, live results on election night, candidate
-        profiles, and who is paying to support or oppose each candidate, traced back through pass-through PACs
-        to the groups that fund them. The same rules apply to every group, on every side.
+        Use the map to open a race, compare market odds or find a candidate.
+        Funding pages trace disclosed money through PACs to the groups behind
+        it. Results appear as they become available. The same funding rules
+        apply to every group and party.
       </p>
 
       <h2 className="mt-12 text-lg font-semibold">Not covered</h2>
       <p className="mt-2">
-        State legislatures and local races, ballot measures, county and precinct result maps, small individual
-        donors, and campaign finance for governor races. We don&rsquo;t run a forecast model, and races are
-        never called automatically.
+        State legislatures and local races, ballot measures, county and precinct
+        result maps, small individual donors, and campaign finance for governor
+        races. We don&rsquo;t run a forecast model, and races are never called
+        automatically.
       </p>
 
       <h2 className="mt-12 text-lg font-semibold">Known limits</h2>
@@ -225,11 +265,62 @@ export default function AboutPage() {
         ))}
       </dl>
 
-      <h2 className="mt-12 text-lg font-semibold">How the numbers are assembled</h2><p className="mt-2">Committee contributions, earmarked bundles, coordinated activity, and independent spending are shown as different categories. ActBlue, WinRed and other reviewed payment conduits are excluded as funding sources. Supporting a candidate and opposing an opponent remain distinct activities.</p><p className="mt-3">The funding review starts with committees showing at least $10,000 in candidate activity, follows upstream committee receipts of at least $25,000, and stops recursion after three committee levels or at a known group root. Anonymous and small individual donors stay aggregated. If receipts exceed the available reported total, attribution is withheld for review. Registry membership is supported by a linked source; it never changes the numerical rules.</p><p className="mt-3">The current FEC key allows 60 requests per hour. Upstream reviews resume from checkpoints and may take days to complete; unreviewed committees retain direct attribution. Prices use Kalshi bid/ask midpoints when available and Polymarket Yes prices. Map odds average mapped party prices across providers, and discard quotes older than 15 minutes. Missing markets and missing votes are not zero probabilities or projected winners.</p><p className="mt-3">Candidate ballots are reviewed separately from FEC registrations. Unconfirmed names and missing ballots are marked pending. Address lookup sends the entered address to the Census geocoder and does not store it. The map uses Census 2026 boundaries, with Missouri substituted from its 2022 lines; display geometry is simplified, while lookup uses a separate detailed copy.</p>
+      <h2 className="mt-12 text-lg font-semibold">How the data is prepared</h2>
+      <h3 className="mt-6 font-semibold">Contributions and spending</h3>
+      <p className="mt-2">
+        We keep direct contributions, earmarked bundles, coordinated activity
+        and independent spending separate. ActBlue, WinRed and other reviewed
+        payment services are not treated as original funding sources. Spending
+        to support a candidate remains separate from spending to oppose an
+        opponent.
+      </p>
+      <p className="mt-3">
+        Funding reviews start with committees reporting at least $10,000 in
+        candidate activity. They follow transfers of at least $25,000, up to
+        three committee levels or a known group source. Small and anonymous
+        individual donations stay grouped together. If receipts exceed the
+        available reported total, estimates are held for review. Each source
+        linked to a group needs supporting documentation; group membership does
+        not change the calculations.
+      </p>
+      <p className="mt-3">
+        The FEC allows this site 60 requests per hour, so reviews may take days.
+        They resume where they left off. Until a review is complete, the
+        spending committee stays listed as the direct source.
+      </p>
+      <h3 className="mt-6 font-semibold">Market odds</h3>
+      <p className="mt-2">
+        Kalshi prices use the midpoint between bids and offers when both are
+        available. Polymarket prices use the Yes contract. The map averages
+        linked party prices across providers and excludes quotes older than 15
+        minutes. A missing quote stays blank; it is not treated as a zero chance
+        of winning.
+      </p>
+      <h3 className="mt-6 font-semibold">Ballots and district lookup</h3>
+      <p className="mt-2">
+        Ballot lists are reviewed separately from FEC registrations. Names
+        awaiting confirmation and missing ballots are marked pending. Missing
+        vote totals stay blank until results arrive.
+      </p>
+      <p className="mt-3">
+        Address lookup sends the address to the U.S. Census Bureau and does not
+        save it. The map uses Census 2026 boundaries, with Missouri&rsquo;s 2022
+        lines substituted. The displayed map uses simplified shapes; address
+        lookup uses a more detailed copy.
+      </p>
       <h2 className="mt-12 text-lg font-semibold">Corrections</h2>
       <p className="mt-2">
-        {CORRECTIONS_EMAIL?<>Email <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with the page and correction.</>:<>A public corrections contact has not been configured yet.</>} Money figures are computed from FEC data and never edited by hand, so we fix a wrong figure by
-        correcting the data or the rule that produced it.
+        {CORRECTIONS_EMAIL ? (
+          <>
+            Email{" "}
+            <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a> with
+            the page and correction.
+          </>
+        ) : (
+          <>A corrections email address is not available yet.</>
+        )}{" "}
+        Money figures are computed from FEC data and never edited by hand, so we
+        fix a wrong figure by correcting the data or the rule that produced it.
       </p>
     </article>
   );

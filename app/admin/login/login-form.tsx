@@ -7,7 +7,10 @@ import { signIn } from "./actions";
 // multipart POST form. Before (or without) client JavaScript, the browser posts
 // it, Next runs signIn, and the page comes back with the message.
 export function LoginForm() {
-  const [message, formAction, pending] = useActionState<string | null, FormData>(signIn, null);
+  const [message, formAction, pending] = useActionState<
+    string | null,
+    FormData
+  >(signIn, null);
 
   return (
     <form action={formAction} className="mt-6 flex flex-col gap-2">
@@ -21,8 +24,9 @@ export function LoginForm() {
         required
         autoComplete="current-password"
         autoFocus
+        aria-invalid={!!message}
         aria-describedby={message ? "login-message" : undefined}
-        className="h-10 w-full rounded-md border border-muted bg-white px-3 text-base text-ink"
+        className="h-11 w-full rounded-md border border-control bg-surface px-3 text-base text-ink"
       />
       {message && (
         <p id="login-message" role="alert" className="text-sm font-semibold">
@@ -32,9 +36,9 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 h-10 cursor-pointer self-start rounded-md bg-ink px-4 text-sm font-semibold text-paper hover:bg-black disabled:cursor-wait disabled:opacity-70"
+        className="mt-2 h-11 cursor-pointer self-start rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover disabled:cursor-wait disabled:opacity-70"
       >
-        Sign in
+        {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>
   );

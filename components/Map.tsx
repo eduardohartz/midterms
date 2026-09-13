@@ -30,7 +30,7 @@ const fetcher = async (url: string) => {
 type Layer = "H" | "S" | "G";
 type Mode = "races" | "money" | "odds" | "results";
 const path = geoPath();
-const noData = "#E4E7EC",
+const noData = "var(--color-not-up)",
   dem = "#2459C7",
   rep = "#C2352B";
 export function ElectionMap({
@@ -300,7 +300,16 @@ export function ElectionMap({
       };
     }
     if (mode === "odds") {
-      return mapOdds(oddsByRace.get(race.id) ?? []);
+      const oddsInfo = mapOdds(oddsByRace.get(race.id) ?? []);
+      return {
+        ...oddsInfo,
+        fill:
+          oddsInfo.fill === "#E4E7EC"
+            ? noData
+            : oddsInfo.fill === "#B9B8B4"
+              ? "var(--color-map-even)"
+              : oddsInfo.fill,
+      };
     }
     if (mode === "results") {
       const r = liveByRace.get(race.id);
@@ -324,7 +333,7 @@ export function ElectionMap({
           : "No results reported",
       };
     }
-    return { fill: "#B7BFCB", detail: race.title };
+    return { fill: "var(--color-map-race)", detail: race.title };
   };
   const visible = races.filter(
     (r) =>
@@ -340,7 +349,11 @@ export function ElectionMap({
   return (
     <section aria-label="Election map">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex gap-1" role="group" aria-label="Office">
+        <div
+          className="flex rounded-lg border border-rule bg-surface p-1"
+          role="group"
+          aria-label="Office"
+        >
           {(
             [
               ["H", "House"],
@@ -355,16 +368,16 @@ export function ElectionMap({
                 hideTooltip();
                 setLayer(value);
               }}
-              className={`rounded px-4 py-2 text-sm ${layer === value ? "bg-ink text-white" : "border border-rule bg-white"}`}
+              className={`min-h-11 rounded-md px-4 py-2 text-sm font-semibold ${layer === value ? "bg-action text-on-action" : "text-muted"}`}
             >
               {label}
             </button>
           ))}
         </div>
         <label className="text-sm">
-          Show{" "}
+          View{" "}
           <select
-            className="rounded border border-muted bg-white p-2"
+            className="rounded border border-control bg-surface p-2"
             value={mode}
             onChange={(e) => {
               hideTooltip();
@@ -378,7 +391,7 @@ export function ElectionMap({
           </select>
         </label>
       </div>
-      <div className="mt-3 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="text-sm">
           Zoom to{" "}
           <select
@@ -387,7 +400,7 @@ export function ElectionMap({
               hideTooltip();
               setFocusState(e.target.value);
             }}
-            className="rounded border border-muted bg-white p-2"
+            className="rounded border border-control bg-surface p-2"
           >
             <option value="">United States</option>
             {STATE_CODES.map((st) => (
@@ -406,7 +419,7 @@ export function ElectionMap({
                 hideTooltip();
                 setGroup(e.target.value);
               }}
-              className="max-w-60 rounded border border-muted bg-white p-2"
+              className="max-w-60 rounded border border-control bg-surface p-2"
             >
               <option value="">All outside money</option>
               {groups.map((g) => (
@@ -432,14 +445,14 @@ export function ElectionMap({
                 zoomIdentity,
               );
           }}
-          className="text-sm underline"
+          className="rounded-md px-3 text-sm underline"
         >
           Reset map
         </button>
       </div>
       <div
         ref={mapContainer}
-        className="relative mt-3 overflow-hidden rounded border border-rule bg-white"
+        className="relative mt-4 overflow-hidden rounded-lg border border-rule bg-surface"
       >
         <svg
           ref={svg}
@@ -458,7 +471,11 @@ export function ElectionMap({
               patternUnits="userSpaceOnUse"
             >
               <rect width="6" height="6" fill={noData} />
-              <path d="M0 6L6 0" stroke="#BCC4CF" strokeWidth=".7" />
+              <path
+                d="M0 6L6 0"
+                stroke="var(--color-map-hatch)"
+                strokeWidth=".7"
+              />
             </pattern>
           </defs>
           <g ref={drawing}>
@@ -471,7 +488,7 @@ export function ElectionMap({
                     <path
                       d={s.d}
                       fill={noData}
-                      stroke="#fff"
+                      stroke="var(--color-map-boundary)"
                       strokeWidth=".5"
                     />
                   ) : (
@@ -487,7 +504,7 @@ export function ElectionMap({
                       <path
                         d={s.d}
                         fill={style.fill}
-                        stroke="#fff"
+                        stroke="var(--color-map-boundary)"
                         strokeWidth=".6"
                         vectorEffect="non-scaling-stroke"
                         className="map-fill"
@@ -511,7 +528,7 @@ export function ElectionMap({
                     <path
                       d={s.d}
                       fill={style.fill}
-                      stroke="#fff"
+                      stroke="var(--color-map-boundary)"
                       strokeWidth=".3"
                       vectorEffect="non-scaling-stroke"
                       className="map-fill"
@@ -528,7 +545,7 @@ export function ElectionMap({
             role="tooltip"
             onPointerEnter={keepTooltip}
             onPointerLeave={scheduleHide}
-            className="absolute z-10 w-80 max-w-[calc(100%_-_1rem)] overflow-y-auto rounded-lg border border-rule bg-white p-4 text-sm shadow-lg"
+            className="absolute z-10 w-80 max-w-[calc(100%_-_1rem)] overflow-y-auto rounded-lg border border-rule bg-surface-raised p-4 text-sm shadow-map-tooltip"
           >
             <p className="mb-1 text-muted">
               {layer === "H" ? "House" : layer === "S" ? "Senate" : "Governor"}
@@ -547,7 +564,7 @@ export function ElectionMap({
                 aria-hidden="true"
                 className="h-3 w-3 shrink-0 rounded-sm border border-rule"
                 style={{
-                  backgroundColor: hoverInfo.fill.startsWith("#")
+                  backgroundColor: !hoverInfo.fill.startsWith("url(")
                     ? hoverInfo.fill
                     : noData,
                 }}
@@ -565,24 +582,73 @@ export function ElectionMap({
           </p>
         )}
       </div>
-      <div className="mt-2 min-h-12 text-sm">
+      <div className="mt-4 text-sm">
+        {mode === "odds" && (
+          <div
+            aria-label="Democratic win probability scale"
+            className="mb-3 max-w-md"
+          >
+            <p className="mb-2 font-medium">Democratic win probability</p>
+            <div className="grid grid-cols-5 gap-1">
+              {[
+                ["#C2352B", "Under 20%"],
+                ["#EDB0AB", "20 to 40%"],
+                ["var(--color-map-even)", "40 to 60%"],
+                ["#A9BFEA", "60 to 80%"],
+                ["#2459C7", "80%+"],
+              ].map(([color, label]) => (
+                <div key={label}>
+                  <div
+                    aria-hidden="true"
+                    className="mb-1 h-2 rounded-sm"
+                    style={{ background: color }}
+                  />
+                  <span className="text-muted">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {mode === "odds" && (
+          <div className="mb-2 flex flex-wrap gap-x-4 gap-y-2 text-muted">
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-sm bg-not-up"
+              />
+              No current quote
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-sm bg-other"
+              />
+              Independent or other party ahead
+            </span>
+          </div>
+        )}
         <p className="text-muted">
           {mode === "money"
-            ? "Blue favors Democrats; red favors Republicans. Intensity indicates amount; hatched districts have no reported spending. Hover or use the table for the direction and source."
+            ? "Blue favors Democrats; red favors Republicans. Darker shades mean more spending. Hatching means no reported spending. Open the race table for amounts and sources."
             : mode === "odds"
-              ? "Five bands: Democratic 80%+, 60–80%, 40–60%, 20–40%, below 20%. Grey means no current quote. Gold indicates an independent or other-party lead."
+              ? "Select a race for prices and sources."
               : mode === "results"
-                ? "Solid party color means called; a pale color means leading. Grey means no result."
-                : "Select a race to see candidates and funding. Scroll or pinch to zoom."}
+                ? "Solid colors mark called races; pale colors mark leads. Gray means no results yet."
+                : "Select a race for candidates and funding. Scroll or pinch to zoom."}
         </p>
       </div>
-      <details className="mt-3" open={!!focusState}>
+      <details className="mt-4 border-y border-rule" open={!!focusState}>
         <summary className="font-semibold">
           All {visible.length}{" "}
           {layer === "H" ? "House" : layer === "S" ? "Senate" : "governor"}{" "}
-          races — accessible table
+          races in a table
         </summary>
-        <div className="mt-3 max-h-[32rem] overflow-auto">
+        <div
+          className="mt-3 max-h-[32rem] overflow-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Race table"
+        >
           <table className="w-full text-sm">
             <thead>
               <tr className="border-y border-rule text-left">

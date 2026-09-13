@@ -58,22 +58,22 @@ vi.mock("@/lib/db", () => ({ prisma: {
 } }));
 
 describe("/admin/login server action", () => {
-  it('says "Wrong password." and sets no cookie for a wrong or missing password', async () => {
+  it('says "That password did not match. Try again." and sets no cookie for a wrong or missing password', async () => {
     const set = fakeRequest({ ip: "203.0.113.1" });
-    expect(await signIn(null, passwordForm("hunter2"))).toBe("Wrong password.");
-    expect(await signIn(null, passwordForm())).toBe("Wrong password.");
+    expect(await signIn(null, passwordForm("hunter2"))).toBe("That password did not match. Try again.");
+    expect(await signIn(null, passwordForm())).toBe("That password did not match. Try again.");
     expect(set).not.toHaveBeenCalled();
   });
 
   it("refuses the 6th attempt within 15 minutes, even with the right password", async () => {
     const set = fakeRequest({ ip: "203.0.113.2" });
-    for (let i = 0; i < 5; i++) expect(await signIn(null, passwordForm("wrong"))).toBe("Wrong password.");
+    for (let i = 0; i < 5; i++) expect(await signIn(null, passwordForm("wrong"))).toBe("That password did not match. Try again.");
     expect(await signIn(null, passwordForm(PASSWORD))).toBe("Too many attempts. Try again in 15 minutes.");
     expect(set).not.toHaveBeenCalled();
 
     // Another client is not affected.
     fakeRequest({ ip: "203.0.113.3" });
-    expect(await signIn(null, passwordForm("wrong"))).toBe("Wrong password.");
+    expect(await signIn(null, passwordForm("wrong"))).toBe("That password did not match. Try again.");
   });
 
   it("sets a 12-hour session cookie and redirects to /admin for the right password", async () => {

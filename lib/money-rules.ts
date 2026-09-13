@@ -14,11 +14,20 @@ export const MONEY_LABELS = {
   other: "Other / unitemized",
   pending: "Donors not disclosed yet",
   unreviewed: "Funding not reviewed yet",
-  nonprofit: "Nonprofit — donors not public",
-  llc: "LLC — owners not public",
-  estimate: "Estimated by share of funding. Money is fungible; a funding share does not earmark a specific expenditure.",
-  inconsistent: "Reported receipts do not reconcile; attribution withheld",
+  nonprofit: "Nonprofit: donors not public",
+  llc: "LLC: owners not public",
+  estimate:
+    "Estimated from each source’s share of funding. Filings do not show which donor paid for a particular ad or expense.",
+  inconsistent:
+    "Reported receipts do not add up; funding estimates are on hold",
 };
 export function normalizeOrg(name: string): string {
-  return name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\b(L L C|LLC|INCORPORATED|INC|CORPORATION|CORP)\b/g, " ").replace(/\s+/g, " ").trim();
+  return name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]/g, " ")
+    .replace(/\b(L L C|LLC|INCORPORATED|INC|CORPORATION|CORP)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }

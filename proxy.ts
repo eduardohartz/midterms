@@ -1,9 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "./lib/db";
 import { isStateCode, parseRaceId } from "./lib/races";
+import { THEME_SCRIPT } from "./lib/theme";
 const missing = () =>
   new NextResponse(
-    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found — midterms.online</title><body style="font:18px system-ui;margin:12vh auto;padding:24px;max-width:650px"><h1>Page not found</h1><p>This race, candidate or funding source is not in the current data.</p><a href="/">Browse the midterms</a></body></html>',
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found | midterms.online</title><script>${THEME_SCRIPT}</script><style>
+      :root{color-scheme:light;--paper:#f6f7f9;--ink:#16202e}
+      :root[data-theme=dark]{color-scheme:dark;--paper:#141b25;--ink:#e6ebf2}
+      @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#141b25;--ink:#e6ebf2}}
+      html{background:var(--paper);color:var(--ink)}
+      body{font:18px/1.6 system-ui;margin:12vh auto;padding:24px;max-width:650px}
+      h1{font-size:32px;line-height:1.2}a{display:inline-block;padding:12px 0;color:inherit;cursor:pointer;text-underline-offset:.2em}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    </style></head><body><main><h1>Page not found</h1><p>This address does not match a race, candidate or funding source in the current data.</p><a href="/">Browse the race map</a></main></body></html>`,
     {
       status: 404,
       headers: {

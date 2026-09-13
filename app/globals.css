@@ -3,6 +3,7 @@
 /* plan.md and AGENTS.md are prose, not markup. Tailwind scans every file, so words in them
    (plan.md's "fill transition") would otherwise become unused utility classes. */
 @source not "../*.md";
+@source not "../.ui-craft/**";
 
 /*
  * Design tokens (plan.md "Design").
@@ -17,6 +18,32 @@
   --color-ink: #16202e; /* text */
   --color-muted: #5b6575; /* secondary text; 5.5:1 on paper */
   --color-rule: #d9dee5; /* borders and dividers */
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-control: #788393;
+  --color-focus: #16202e;
+  --color-action: #16202e;
+  --color-on-action: #f6f7f9;
+  --color-action-hover: #354357;
+  --color-hover: #edf0f4;
+  --color-dem-text: #2459c7;
+  --color-rep-text: #b82f26;
+  --color-other-text: #806018;
+  --color-notice: #fff3d6;
+  --color-notice-ink: #775005;
+  --color-success: #e5f1e8;
+  --color-success-ink: #245a35;
+  --color-map-race: #b7bfcb;
+  --color-map-even: #b9b8b4;
+  --color-map-boundary: #ffffff;
+  --color-map-hatch: #8b95a4;
+  --color-chart-1: #3d4654;
+  --color-chart-2: #667080;
+  --color-chart-3: #8791a0;
+  --color-chart-4: #a4adb8;
+  --color-chart-5: #bbc2cb;
+  --color-chart-6: #d2d7de;
+  --shadow-map-tooltip: 0 2px 5px #16202e12, 0 12px 32px #16202e24;
 
   --color-dem: #2459c7;
   --color-dem-2: #6b8fdb;
@@ -56,6 +83,78 @@
 }
 
 @layer base {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #141b25;
+    --color-ink: #e6ebf2;
+    --color-muted: #a6b1c0;
+    --color-rule: #344050;
+    --color-surface: color-mix(in srgb, #141b25, white 4%);
+    --color-surface-raised: color-mix(in srgb, #141b25, white 9%);
+    --color-control: #76859a;
+    --color-focus: #f0f3f8;
+    --color-action: #e6ebf2;
+    --color-on-action: #141b25;
+    --color-action-hover: #c5cfdd;
+    --color-hover: #273242;
+    --color-dem-text: #96b8ff;
+    --color-rep-text: #f3a49d;
+    --color-other-text: #d4bd81;
+    --color-notice: #362d1c;
+    --color-notice-ink: #efd18e;
+    --color-success: #1f342b;
+    --color-success-ink: #a6d4b5;
+    --color-not-up: #303b4b;
+    --color-map-race: #708097;
+    --color-map-even: #858783;
+    --color-map-boundary: #19212d;
+    --color-map-hatch: #748399;
+    --color-chart-1: #dce4ef;
+    --color-chart-2: #c6d0e0;
+    --color-chart-3: #b4c0d3;
+    --color-chart-4: #a4b3cb;
+    --color-chart-5: #9bacc6;
+    --color-chart-6: #95a6c0;
+    --shadow-map-tooltip: 0 2px 5px #00000030, 0 12px 32px #00000050;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --color-paper: #141b25;
+      --color-ink: #e6ebf2;
+      --color-muted: #a6b1c0;
+      --color-rule: #344050;
+      --color-surface: color-mix(in srgb, #141b25, white 4%);
+      --color-surface-raised: color-mix(in srgb, #141b25, white 9%);
+      --color-control: #76859a;
+      --color-focus: #f0f3f8;
+      --color-action: #e6ebf2;
+      --color-on-action: #141b25;
+      --color-action-hover: #c5cfdd;
+      --color-hover: #273242;
+      --color-dem-text: #96b8ff;
+      --color-rep-text: #f3a49d;
+      --color-other-text: #d4bd81;
+      --color-notice: #362d1c;
+      --color-notice-ink: #efd18e;
+      --color-success: #1f342b;
+      --color-success-ink: #a6d4b5;
+      --color-not-up: #303b4b;
+      --color-map-race: #708097;
+      --color-map-even: #858783;
+      --color-map-boundary: #19212d;
+      --color-map-hatch: #748399;
+      --color-chart-1: #dce4ef;
+      --color-chart-2: #c6d0e0;
+      --color-chart-3: #b4c0d3;
+      --color-chart-4: #a4b3cb;
+      --color-chart-5: #9bacc6;
+      --color-chart-6: #95a6c0;
+      --shadow-map-tooltip: 0 2px 5px #00000030, 0 12px 32px #00000050;
+    }
+  }
+
   html {
     color-scheme: light;
     background-color: var(--color-paper);
@@ -63,6 +162,79 @@
     /* Every number lines up in columns (plan: tabular-nums on every number). */
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  button,
+  select,
+  input:not([type="hidden"]),
+  summary {
+    min-height: 2.75rem;
+  }
+  select {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  input:not([type="hidden"]) {
+    font-size: 1rem;
+  }
+  button,
+  select,
+  input {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  button:enabled:hover {
+    background-color: var(--color-hover);
+  }
+  button:enabled:is(.bg-action):hover {
+    background-color: var(--color-action-hover);
+  }
+  summary {
+    padding-block: 0.625rem;
+  }
+  summary:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  input,
+  select {
+    accent-color: var(--color-ink);
+  }
+  input::placeholder {
+    color: var(--color-muted);
+  }
+  input[aria-invalid="true"] {
+    border-color: var(--color-rep-text);
+  }
+  table {
+    border-collapse: collapse;
+  }
+  thead th {
+    padding-block: 0.75rem;
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+  th:not(:last-child),
+  td:not(:last-child) {
+    padding-inline-end: 1rem;
+  }
+  tbody tr:hover {
+    background-color: var(--color-hover);
+  }
+  td,
+  th {
+    vertical-align: top;
+  }
+  img {
+    border-radius: 0.25rem;
+    outline: 1px solid var(--color-rule);
+    outline-offset: -1px;
   }
 
   h1,
@@ -121,7 +293,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -131,7 +303,7 @@
   }
 }
 
-/* The site's only animation is the map's 300 ms fill change; this switches every transition off. */
+/* Respect reduced motion for map fills and control feedback. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -147,12 +319,19 @@
   transition: fill 300ms ease;
 }
 svg a:focus-visible path {
-  stroke: #16202e;
+  stroke: var(--color-focus);
   stroke-width: 2;
   outline: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .map-fill {
     transition: none;
+  }
+}
+
+@media (hover: hover) {
+  svg a:hover path {
+    stroke: var(--color-focus);
+    stroke-width: 1.5;
   }
 }

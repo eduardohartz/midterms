@@ -27,7 +27,12 @@ export const PARTIES: Readonly<Record<Party, PartyInfo>> = {
   IND: { label: "Independent", member: "Independent", short: "I", ...OTHER },
   LIB: { label: "Libertarian", member: "Libertarian", short: "L", ...OTHER },
   GRN: { label: "Green", member: "Green", short: "G", ...OTHER },
-  OTH: { label: "Other party", member: "Other party", short: "Other", ...OTHER },
+  OTH: {
+    label: "Other party",
+    member: "Other party",
+    short: "Other",
+    ...OTHER,
+  },
 };
 
 /** Text color for labels drawn on top of `partyColor`. */
@@ -51,4 +56,9 @@ export function partyColor(party: Party): string {
 /** The two lighter steps of the party color, strongest first. */
 export function partyTints(party: Party): readonly [string, string] {
   return PARTIES[party].tints;
+}
+
+/** Theme-aware label color; chart fills retain their fixed party scale. */
+export function partyTextColor(party: Party): string {
+  return `var(--color-${party === "DEM" ? "dem" : party === "REP" ? "rep" : "other"}-text)`;
 }

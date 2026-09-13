@@ -31,7 +31,7 @@ describe("proportional funding attribution",()=>{
  });
  it("withholds contradictory estimates and aggregates small individual donors",()=>{
   const bad=calculateAttribution([committee("a")],[receipt("a","org",200,"ORG")],[]);
-  expect(bad.flags[0].attributionWarning).toMatch(/do not reconcile/);
+  expect(bad.flags[0].attributionWarning).toMatch(/do not add up/);
   expect(bad.flags[0].passThrough).toBe(false);
   const r=calculateAttribution([committee("a",{totalReceipts:200000})],[receipt("a","small",6000,"INDIVIDUAL"),receipt("a","large",120000,"INDIVIDUAL")],[]);
   expect(r.roots.find((r)=>r.rootKey==="agg")?.share).toBe(.03);

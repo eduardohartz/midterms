@@ -17,7 +17,12 @@ export function SearchForm({
   className?: string;
 }) {
   return (
-    <Form action="/search" role="search" aria-label={label} className={`flex gap-2 ${className}`}>
+    <Form
+      action="/search"
+      role="search"
+      aria-label={label}
+      className={`flex gap-2 ${className}`}
+    >
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
@@ -30,11 +35,11 @@ export function SearchForm({
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="h-10 w-full min-w-0 rounded-md border border-muted bg-white px-3 text-base text-ink placeholder:text-muted"
+        className="h-11 w-full min-w-0 rounded-md border border-control bg-surface px-3 text-base text-ink placeholder:text-muted"
       />
       <button
         type="submit"
-        className="h-10 shrink-0 cursor-pointer rounded-md bg-ink px-4 text-sm font-semibold text-paper hover:bg-black"
+        className="h-11 shrink-0 cursor-pointer rounded-md bg-action px-4 text-sm font-semibold text-on-action hover:bg-action-hover"
       >
         Search
       </button>

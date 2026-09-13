@@ -12,11 +12,19 @@ import { attemptLogin, clientIp, startAdminSession } from "@/lib/admin-auth";
  * Returns the message to show under the form. On success it sets the session
  * cookie and redirects to /admin instead of returning.
  */
-export async function signIn(_previousMessage: string | null, formData: FormData): Promise<string> {
+export async function signIn(
+  _previousMessage: string | null,
+  formData: FormData,
+): Promise<string> {
   const password = formData.get("password");
-  const result = attemptLogin(clientIp(await headers()), typeof password === "string" ? password : "");
-  if (result === "too-many-attempts") return "Too many attempts. Try again in 15 minutes.";
-  if (result === "wrong-password") return "Wrong password.";
+  const result = attemptLogin(
+    clientIp(await headers()),
+    typeof password === "string" ? password : "",
+  );
+  if (result === "too-many-attempts")
+    return "Too many attempts. Try again in 15 minutes.";
+  if (result === "wrong-password")
+    return "That password did not match. Try again.";
   await startAdminSession();
   redirect("/admin");
 }
