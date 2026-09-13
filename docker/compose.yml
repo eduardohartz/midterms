@@ -1,9 +1,6 @@
 name: midterms
 x-app: &app
-  image: midterms:local
-  build:
-    context: ..
-    dockerfile: docker/Dockerfile
+  image: ${MIDTERMS_IMAGE:-ghcr.io/eduardohartz/midterms:latest}
   restart: unless-stopped
   init: true
   environment: &environment

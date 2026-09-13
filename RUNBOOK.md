@@ -24,14 +24,29 @@ After changing code, rebuild with `docker build -f docker/Dockerfile -t midterms
 
 The root, race and state HTML revalidate every minute; candidate, committee and group HTML every hour. The category-filtered money page renders per request with its database results cached for an hour. Live APIs have their own short response caches and client polling.
 
+## Publish the production image
+
+The **Build and publish image** workflow in `.github/workflows/docker.yml` builds `docker/Dockerfile` for Linux AMD64 and ARM64 and publishes `ghcr.io/eduardohartz/midterms` from `eduardohartz/midterms`:
+
+- Pushes to `main` publish `latest` and `sha-<full commit SHA>`.
+- Pushing a `v*` tag publishes that exact tag (for example, `v1.0.0`) and the commit tag. Release tags do not replace `latest`.
+- Pull requests to `main` build the image without publishing it.
+- **Run workflow** in GitHub Actions rebuilds the selected ref; only `main` updates `latest`.
+
+Publishing uses the repository's built-in `GITHUB_TOKEN` with `packages: write`; no custom registry secret is required. See [GitHub's image publishing documentation](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images).
+
+Wait for the first successful publishing run before pulling on the production host. For anonymous pulls, set the package visibility to public after its first publication. For a private package, sign in on the host with `docker login ghcr.io -u eduardohartz`, using a classic personal access token with `read:packages` as the password. See [GHCR authentication and visibility](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
+
 ## Prepare a production host
 
 Install Docker with Compose. Check out the verified commit. Generate a private environment file from `.env.example`; set `POSTGRES_PASSWORD` to a URL-safe random value, `ADMIN_PASSWORD` to a random value of at least 24 characters, `DATABASE_URL` through Compose, `SITE_URL=https://your-domain`, `FEC_API_KEY`, `FEC_HOURLY_BUDGET`, `CORRECTIONS_EMAIL`, `SOURCE_USER_AGENT` with a working contact, and `CLOUDFLARE_TUNNEL_TOKEN`. Keep the file outside Git and restrict it to its owner.
 
+Production Compose pulls the same published image for web and worker. It defaults to `ghcr.io/eduardohartz/midterms:latest`; set `MIDTERMS_IMAGE` in the private environment file to a full reference such as `ghcr.io/eduardohartz/midterms:v1.0.0`, `ghcr.io/eduardohartz/midterms:sha-<full commit SHA>`, or an image digest to deploy a fixed version. The local and staging Compose files continue to use locally built images.
+
 From the repository root (replace `.env.production` if your private file has another name):
 
 ```sh
-docker compose --env-file .env.production -f docker/compose.yml build
+docker compose --env-file .env.production -f docker/compose.yml pull web worker
 docker compose --env-file .env.production -f docker/compose.yml up -d db
 docker compose --env-file .env.production -f docker/compose.yml run --rm web node node_modules/prisma/build/index.js migrate deploy
 docker compose --env-file .env.production -f docker/compose.yml run --rm worker node dist/scripts/seed-races.js
@@ -46,6 +61,14 @@ docker compose --env-file .env.production -f docker/compose.yml up -d
 The first FEC bulk import downloads the large individual-contributions file and scans it as a stream. Keep at least 15 GB free for downloads, image layers, PostgreSQL and backups. The downloads volume is reused. Do not restart an import repeatedly; watch its logs.
 
 Both web and worker use the same image and schema. The image includes the migration CLI and worker dependencies in addition to Next's standalone trace. Builds need neither credentials nor database access. Native sharp assets are copied with preserved symlinks.
+
+For later updates, choose the desired `MIDTERMS_IMAGE`, then pull, migrate and replace both application services:
+
+```sh
+docker compose --env-file .env.production -f docker/compose.yml pull web worker
+docker compose --env-file .env.production -f docker/compose.yml run --rm web node node_modules/prisma/build/index.js migrate deploy
+docker compose --env-file .env.production -f docker/compose.yml up -d web worker
+```
 
 ## Cloudflare configuration
 
