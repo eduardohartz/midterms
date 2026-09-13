@@ -1,0 +1,20 @@
+import {describe,it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {parseEnhanced} from '../worker/results/enhanced-voting';
+import {parseClarity} from '../worker/results/clarity';
+import {reporting,type ResultsConfig} from '../worker/results/types';
+import {adminUpdate} from './admin-update';
+const june=JSON.parse(readFileSync('fixtures/results/georgia-june/data.json','utf8'));
+const august=JSON.parse(readFileSync('fixtures/results/georgia-august/data.json','utf8'));
+const co=JSON.parse(readFileSync('fixtures/results/clarity/sum.json','utf8'));
+const config:ResultsConfig={state:'GA',adapter:'enhanced-voting',url:null,sourceUrl:null,electionDate:'2026-06-16',enabled:false,contests:{[june.ballotItems[0].id]:'S-GA-RP'},choices:Object.fromEntries(june.ballotItems[0].summaryResults.ballotOptions.map((c:{id:string},i:number)=>[c.id,`candidate-${i}`]))};
+describe('recorded official results',()=>{
+ it('parses Georgia June runoff with correct total and published county reporting',()=>{const b=parseEnhanced(june,config);expect(b.rows.map(r=>r.votes)).toEqual([390174,312339]);expect(b.statuses[0].reportingPct).toBe(100);expect(b.warnings.length).toBeGreaterThan(0);});
+ it('rejects a different election date instead of loading an old primary',()=>expect(()=>parseEnhanced(june,{...config,electionDate:'2026-11-03'})).toThrow('date'));
+ it('parses the August special runoff',()=>{const c=august.ballotItems[0];const b=parseEnhanced(august,{...config,electionDate:'2026-08-25',contests:{[c.id]:'H-GA-13-SP-RO'},choices:Object.fromEntries(c.summaryResults.ballotOptions.map((v:{id:string},i:number)=>[v.id,`candidate-${i}`]))});expect(b.rows.map(r=>r.votes)).toEqual([9895,8447]);});
+ it('rejects negative votes',()=>{const bad=structuredClone(june);bad.ballotItems[0].summaryResults.ballotOptions[0].voteCount=-1;expect(()=>parseEnhanced(bad,config)).toThrow();});
+ it('uses compound Clarity contest and choice IDs',()=>{const b=parseClarity(co,{...config,state:'CO',adapter:'clarity',contests:{'1':'S-CO-DP'},choices:{'1:1':'gonzales','1:2':'hickenlooper'}});expect(b.rows.map(r=>r.votes)).toEqual([422488,472870]);expect(b.statuses[0].reportingPct).toBe(100);});
+ it('rejects shifted parallel arrays',()=>{const bad=structuredClone(co);bad.Contests[0].V.pop();expect(()=>parseClarity(bad,config)).toThrow('arrays');});
+ it('does not infer reporting from votes',()=>{expect(reporting(null,null)).toBeNull();expect(reporting(2,0)).toBeNull();expect(reporting(11,10)).toBeNull();});
+ it('requires a real source URL and valid votes for manual entry',()=>{expect(adminUpdate.safeParse({operation:'manual',raceId:'S-GA',sourceUrl:'javascript:alert(1)',reportingPct:'',rows:[{candidateId:'one',votes:-1}]}).success).toBe(false);});
+});

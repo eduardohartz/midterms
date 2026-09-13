@@ -45,3 +45,10 @@
 - All 966 quotes fetched successfully using the current dollar-string Kalshi fields and serialized Gamma outcome arrays. One history point per 15-minute bucket; failed/missing quotes retain their real timestamp instead of becoming zero.
 - Race odds and the home map poll the internal endpoint every 30 seconds. Both chamber odds widgets, real volume units and dated history are present. Five recent VoteHub polls are shown separately with attribution.
 - Lazy database initialization prevents source-schema imports from making database connections. Typecheck, lint and all 206 tests pass.
+
+## Phase 7 — results implementation
+- Verified Georgia's real June 16 and August 25 endpoints, and Colorado's real Clarity version pointer and summary. Fixtures preserve source responses; adapters validate schemas and skip/log unknown IDs. Choice keys for Clarity include the contest ID.
+- Found stale translated Clarity summary metadata (25/64 counties) while its canonical sum.json reports 64/64. The adapter uses sum.json.
+- All 50 states have explicit source configuration and manual fallback. November IDs are not invented. Automatic ingestion only runs in live mode and only for enabled reviewed mappings.
+- Protected admin supports mode, manual totals, calls with source/time, retractions, correction flags, nominee confirmation and refresh requests. Manual entry suspends that race's automatic ingestion until resumed.
+- Live API and components support vote bars, calls, source times, map leading/called colors and balance of power. Replay refuses the normal database and uses real recorded primary totals in a clearly labeled separate test database.

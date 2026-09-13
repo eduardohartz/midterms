@@ -1,0 +1,11 @@
+{
+  "state": "NJ",
+  "adapter": "manual",
+  "url": null,
+  "sourceUrl": null,
+  "electionDate": "2026-11-03",
+  "enabled": false,
+  "contests": {},
+  "choices": {},
+  "note": "Manual fallback. Official November source requires review."
+}

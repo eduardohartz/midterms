@@ -237,6 +237,9 @@ model RaceStatus {
   calledAt          DateTime?
   calledUrl         String?
   sourceUpdatedAt   DateTime?
+  resultSourceUrl   String?
+  lastFetchedAt     DateTime?
+  manualOverride    Boolean @default(false)
   flagged           String?                  // e.g. "votes decreased" — admin only
 }
 

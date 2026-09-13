@@ -50,6 +50,13 @@ function passwordForm(password?: string): FormData {
 
 const redirectTo = (path: string) => ({ digest: expect.stringContaining(`;${path};`) });
 
+vi.mock("@/lib/db", () => ({ prisma: {
+  race: { findMany: vi.fn(async () => []) },
+  setting: { findUnique: vi.fn(async () => null) },
+  jobRun: { findMany: vi.fn(async () => []) },
+  raceStatus: { findMany: vi.fn(async () => []) },
+} }));
+
 describe("/admin/login server action", () => {
   it('says "Wrong password." and sets no cookie for a wrong or missing password', async () => {
     const set = fakeRequest({ ip: "203.0.113.1" });

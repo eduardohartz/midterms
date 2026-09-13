@@ -1,0 +1,3 @@
+import {writeFile} from 'node:fs/promises';
+import {STATE_CODES} from '../lib/races';
+for(const state of STATE_CODES){const preferred=['GA','WA','UT','AZ','RI','VA'].includes(state)?'enhanced-voting':['CO','IA','WV','SC'].includes(state)?'clarity':'manual';await writeFile(`data/results-sources/${state}.json`,JSON.stringify({state,adapter:'manual',url:null,sourceUrl:null,electionDate:'2026-11-03',enabled:false,contests:{},choices:{},note:`Manual fallback. ${preferred==='manual'?'Official November source requires review.':`Planned ${preferred} adapter requires the state's November zero-report URL and reviewed contest/choice IDs before enabling.`}`},null,2)+'\n',{flag:'wx'}).catch(e=>{if(e.code!=='EEXIST')throw e;});}
