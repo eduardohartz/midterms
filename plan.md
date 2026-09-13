@@ -153,7 +153,7 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 
 **OpenFEC**
 
-- Limits: 1,000 requests/hour with a key, 100 results per page.
+- Limits: honor the actual response headers and configured budget; this key reported only 60 requests/hour. Persist crawl progress and reserve requests for recent spending. 100 results per page.
 - The `efile` endpoints return raw filings from roughly the last four months and are not yet coded by FEC. Label them **Preliminary**.
 - Upstream endpoints **(verify param and field names)**:
   - `GET /v1/committee/{id}/` → `first_file_date`, `filing_frequency`, `committee_type`, `organization_type`, `treasurer_name`
@@ -164,7 +164,7 @@ ADMIN_PASSWORD=           # min 24 chars; the app refuses to start if shorter. C
 **Kalshi** **(verify field names)**
 
 - Base URL: `https://api.elections.kalshi.com/trade-api/v2`. Despite the subdomain, it serves all markets. Market-data endpoints need no authentication.
-- Probability = midpoint of `yes_bid` and `yes_ask`, falling back to `last_price`. Prices are in cents.
+- Probability = midpoint of `yes_bid_dollars` and `yes_ask_dollars`, falling back to `last_price_dollars`. Prices are dollar-valued strings (`yes_bid_dollars`, `yes_ask_dollars`, `last_price_dollars`); cent fields were removed March 12, 2026.
 
 **Polymarket**
 
@@ -208,7 +208,7 @@ ultimate(C) = Σ over direct sources s of C, with share w:
                     w → root s
 ```
 
-Money is fungible, so this is an **estimate by share of funding**. Say so wherever it's shown, and show the math on hover: "Elect Chicago Women gave 100% of CPP's money; UDP gave 80% of ECW's → 80% attributed to UDP."
+Money is fungible, so this is an **estimate by share of funding**. Say so wherever it's shown, and show the math on hover: "Source A supplied 50% of B's funding; B supplied 80% of C's → 40% attributed to A." (Illustrative arithmetic, not a claim about a named committee.)
 
 **5. Group roll-up.** A root maps to a group if it appears in `GroupRoot` (a committee ID or a normalized org name). Recursion stops at a group root, so a group's own donors don't dilute its label. Roots without a group are shown under their own FEC name.
 
@@ -501,7 +501,7 @@ Columns: `slug,name,category,description,root_committee_ids,root_org_names,donor
 - **Crypto:** Fairshake network (Fairshake; Protect Progress; Defend American Jobs).
 - **AI (lighter regulation):**
   - Leading the Future network (Leading the Future; Think Big; American Mission).
-  - Meta's network (American Technology Excellence Project; Forge the Future; Making Our Tomorrow).
+  - Meta's network (American Technology Excellence Project; Forge the Future; Making Our Tomorrow): these are not registered federal committees in the verified FEC dataset; keep them out of the federal registry unless a federal registration and money trail appear.
 - **AI (more regulation):** Public First network (Public First PAC; Jobs and Democracy PAC; Defending Our Values PAC; org "Public First Action", `donors_disclosed=false`).
 - **Party (D):** Senate Majority PAC; House Majority PAC; DSCC; DCCC; org "Majority Forward" (`donors_disclosed=false`).
 - **Party (R):** Senate Leadership Fund; Congressional Leadership Fund; NRSC; NRCC; orgs "One Nation" and "American Action Network" (`donors_disclosed=false`).
@@ -559,7 +559,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 4. `worker/jobs/enrich.ts`, weekly:
    - congress-legislators → `bioguideId`, `website`, `incumbent`;
    - photos from `unitedstates/images` for incumbents;
-   - Wikidata (via FEC ID) → photo from Commons with credit, website;
+   - Wikidata (via FEC ID or confirmed Wikipedia title; only 1–7% of non-incumbents have FEC IDs in Wikidata) → photo from Commons with credit, website;
    - Wikipedia REST summary → `summary`, trimmed to 2 sentences, with a source link.
 5. `/search?q=&state=&office=&party=`: trigram search over candidates (committees and groups are added in Phases 3–4). The header search box posts here.
 6. `/candidate/[id]`: name, photo, party, office/race link, incumbent badge, website, summary, and fundraising totals with "as of" date.
@@ -575,9 +575,9 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 
 1. `fec-bulk.ts`, part 2:
    - load `cm26.zip` → `Committee`;
-   - stream `oth26.zip`, keeping only the transaction types in the table above, → `Support`;
+   - stream `pas226.zip` for candidate contributions and outside spending, plus `indiv26.zip` for earmarked conduit disbursements, keeping only the transaction types in the table above, → `Support`;
    - drop conduit-platform earmarks;
-   - do a nightly full reload of `origin = BULK` rows inside one transaction (delete, then insert in 5k-row batches).
+   - do a weekly full reload of `origin = BULK` rows inside one transaction (delete, then insert in 5k-row batches).
 2. `worker/jobs/fec-efile-ie.ts`, hourly:
    - pull Schedule E efile rows (24/48-hour reports) newer than the latest bulk IE date, including the payee (vendor);
    - insert them as `origin = EFILE`;
@@ -602,7 +602,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 ### Phase 4 — Follow the money (pass-through PACs and group networks)
 
 1. **Registry.** Seed `data/groups.csv` per the rules above. `scripts/import-groups.ts` loads `Group` and `GroupRoot`, and fails on any row without `source_url` or with an unresolvable committee ID.
-2. **Money rules.** `lib/money-rules.ts` holds every threshold and badge template from "Money-tracing rules". Nothing else hardcodes a number.
+2. **Money rules.** `lib/money-rules.ts` holds every threshold and badge template from "Money-tracing rules". Nothing else hardcodes a money threshold.
 3. **Upstream crawl.** `worker/jobs/fec-upstream.ts`, nightly, rate-limited to the key's hourly budget:
    1. Mark the watched set: `Committee.watched = true` for every committee over `WATCH_MIN_SUPPORT`.
    2. For each watched committee:
@@ -627,7 +627,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 6. **Admin:** "Needs grouping" (largest ungrouped roots) and "Donors pending" (committees spending before disclosure) lists.
 
 **Done when:**
-- **Illinois fixture** (record the FEC responses): Chicago Progressive Partnership shows "Pass-through PAC — 100% of its money came from Elect Chicago Women", and ≥ 75% of its spending is attributed to the AIPAC group, visible on the targeted candidate's page.
+- **Illinois fixture** (record the FEC responses): Chicago Progressive Partnership receives approximately 49% from Elect Chicago Women in the verified coverage window and must NOT be labeled pass-through on that evidence. Assert the computed proportional shares from recorded receipts and totals; do not impose a desired group percentage.
 - **Other networks:** Protect Progress and Defend American Jobs roll up to Fairshake. Think Big and American Mission roll up to Leading the Future. Jobs and Democracy PAC and Defending Our Values PAC roll up to Public First with "Nonprofit — donors not public".
 - **Donors pending:** a committee with efile spending and no receipts shows "Donors not disclosed yet — next report due <date>".
 - **Conservation test:** for every watched committee, attributed amounts summed over roots equal its `Support` total (±$1).
@@ -638,7 +638,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 
 1. `geo/build.sh` (dev-time; outputs committed to `public/geo/`):
    - **States:** use `us-atlas` `states-albers-10m.json`, which is already projected to a 975×610 Albers USA canvas **(verify)**.
-   - **Districts:** download the Census 120th Congress district boundaries **(verify availability; Census planned the TIGER release for September 2026)**.
+   - **Districts:** download the Census 120th Congress district boundaries (2026 GeoPackage available; shapefile not yet published at handoff).
    - **Missouri:** replace its features with its **2022 lines** (119th Congress boundaries). Courts blocked the 2025 map for November 2026.
    - **Pipeline:** `mapshaper` (simplify, keep shapes) → `geoproject 'd3.geoAlbersUsa().scale(1300).translate([487.5, 305])'` → `geo2topo` → `public/geo/cd-2026-albers.json`.
    - Also write an unprojected `geo/cd-2026-wgs84.json`, used server-side for address lookup.
@@ -657,7 +657,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
    - layer tabs, map, and balance-of-power bars;
    - a key races list;
    - "Find my district" box.
-5. `/api/lookup?address=`: Census Geocoder → lat/lng → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
+5. `/api/lookup?address=`: worker-serviced geocoding request → Census Geocoder coordinates → `d3.geoContains` on the WGS84 districts → `{ house: raceId, senate: [raceIds], governor: raceId }`.
 
 **Done when:**
 - All 435 district features render and each resolves to an existing race.
@@ -669,7 +669,7 @@ After the first attribution run, the admin **"Needs grouping"** list shows the l
 ### Phase 6 — Predictions
 
 1. `scripts/discover-markets.ts`:
-   - query Kalshi open events in politics/midterm series **(verify series names)** and Polymarket `GET /public-search?q=` plus politics-tagged events;
+   - query Kalshi open events by election titles (no midterm series exists in the verified response) and Polymarket `GET /public-search?q=` plus politics-tagged events;
    - write candidate rows to `data/markets.csv` (`platform,external_id,title,race_id,label,party`) with a best-guess `race_id`, for human review;
    - include chamber-control markets with an empty `race_id`.
 2. `scripts/import-markets.ts` loads the reviewed CSV into `Market`.

@@ -5,6 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  { rules: { "@next/next/no-img-element": "off" } },
   // Replaces eslint-config-next's default ignores, so those are repeated here.
   globalIgnores([
     "node_modules/**",

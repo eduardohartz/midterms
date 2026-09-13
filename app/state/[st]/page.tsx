@@ -35,7 +35,7 @@ export default async function StatePage(props: PageProps<"/state/[st]">) {
   if (!code) notFound();
   const name = STATE_NAMES[code];
 
-  const races = (await prisma.race.findMany({ where: { state: code } })).sort(compareRaces);
+  const races = (await prisma.race.findMany({ where: { state: code }, include: { candidates: { orderBy: [{ nominee: "desc" }, { name: "asc" }] } } })).sort(compareRaces);
   const sections = [
     { office: "S", heading: "Senate", empty: `No Senate race in ${name} in 2026.` },
     { office: "G", heading: "Governor", empty: `No race for governor in ${name} in 2026.` },

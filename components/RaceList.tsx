@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CandidateList } from "./CandidateList";
+import type { Candidate } from "@/lib/generated/prisma/client";
 import { formatDate, formatStage } from "@/lib/format";
 
 /** The Race fields the list shows. Prisma Race rows fit. */
@@ -11,6 +13,7 @@ export interface ListedRace {
   special: boolean;
   stage: string;
   electionDate: Date;
+  candidates?: Candidate[];
 }
 
 function sameSeat(a: ListedRace, b: ListedRace): boolean {
@@ -43,6 +46,7 @@ export function RaceList({ races }: { races: ListedRace[] }) {
               {formatDate(race.electionDate)}
             </span>
           </div>
+          {race.candidates && <CandidateList candidates={race.candidates} compact />}
           {stages.length > 0 && (
             <ul className="mt-2 space-y-2 pl-5">
               {stages.map((stage) => (

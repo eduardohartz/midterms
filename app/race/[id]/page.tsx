@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CandidateList } from "@/components/CandidateList";
 import { notFound } from "next/navigation";
 import { cache, type ReactNode } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -100,6 +101,7 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
       },
     })
   ).sort(compareRaces);
+  const candidates = await prisma.candidate.findMany({ where: { raceId: race.id }, orderBy: [{ nominee: "desc" }, { name: "asc" }] });
   const notes = raceNotes(race);
   const state = stateName(race.state);
 
@@ -166,7 +168,7 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
         <h2 id="candidates" className="text-lg font-semibold">
           Candidates
         </h2>
-        <p className="mt-2 text-muted">No candidates loaded yet.</p>
+        <CandidateList candidates={candidates} />
       </section>
     </>
   );

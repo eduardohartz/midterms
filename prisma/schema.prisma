@@ -81,6 +81,8 @@ model Candidate {
   photoCredit String?
   website     String?
   summary     String?                       // 1–2 sentences from Wikipedia (CC BY-SA, link back)
+  wikipediaTitle String?
+  summaryUrl  String?
   wikidataId  String?
   bioguideId  String?
   results     ResultRow[]
@@ -241,4 +243,13 @@ model JobRun {
   ok         Boolean  @default(false)
   message    String?
   @@index([job, startedAt])
+}
+
+// Authorized committees are needed to resolve earmarked receipts to a candidate.
+model CandidateCommittee {
+  committeeId String
+  fecId String
+  designation String
+  @@id([committeeId, fecId])
+  @@index([fecId])
 }
