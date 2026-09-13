@@ -39,3 +39,9 @@
 - Real Census lookup for Union Station, Kansas City resolves H-MO-05. Invalid/ambiguous coordinates fail safely.
 - Browser verified 435 district links and 39 Fairshake House highlights, exactly matching group funding. Mobile balance/map order verified; accessible race table accompanies SVG.
 - Lighthouse mobile accessibility: 96. Fixed the only reported issue (missing role on labeled balance graphic). Typecheck, lint and all 201 tests passed.
+
+## Phase 6 — completed
+- Reviewed and imported 966 binary winner contracts: 830 Kalshi and 136 Polymarket, including both chamber-control markets and Georgia Senate on both platforms. Discovery uses exact general-election titles and known series, with excluded/unmapped titles written for review. It does not infer prices from margin or primary contracts. House coverage currently comes from Kalshi; unmapped races display no market.
+- All 966 quotes fetched successfully using the current dollar-string Kalshi fields and serialized Gamma outcome arrays. One history point per 15-minute bucket; failed/missing quotes retain their real timestamp instead of becoming zero.
+- Race odds and the home map poll the internal endpoint every 30 seconds. Both chamber odds widgets, real volume units and dated history are present. Five recent VoteHub polls are shown separately with attribution.
+- Lazy database initialization prevents source-schema imports from making database connections. Typecheck, lint and all 206 tests pass.

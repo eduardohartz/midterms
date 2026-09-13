@@ -202,9 +202,11 @@ model Market {
   externalId  String
   label       String
   party       Party?
-  probability Float                         // 0..1
+  probability Float?                        // null until first successful quote
   volume      Float?
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime?
+  sourceUrl   String?
+  scope       String?                       // House or Senate control for chamber markets
   points      MarketPoint[]
   @@unique([platform, externalId])
 }

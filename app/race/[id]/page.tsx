@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OddsBar } from "@/components/OddsBar";
 import { RaceMoney } from "@/components/RaceMoney";
 import { CandidateList } from "@/components/CandidateList";
 import { notFound } from "next/navigation";
@@ -165,6 +166,7 @@ export default async function RacePage(props: PageProps<"/race/[id]">) {
         </section>
       )}
 
+      <OddsBar raceId={race.id}/>
       {race.office !== "G" && <RaceMoney raceId={race.id} />}
       <section aria-labelledby="candidates" className="mt-10">
         <h2 id="candidates" className="text-lg font-semibold">

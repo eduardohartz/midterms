@@ -1,0 +1,10 @@
+import {readFile} from 'node:fs/promises';
+import {parse} from 'csv-parse/sync';
+import {z} from 'zod';
+import {prisma} from '../lib/db';
+const schema=z.object({platform:z.enum(['KALSHI','POLYMARKET']),external_id:z.string().min(1),race_id:z.string(),label:z.string().min(1),party:z.enum(['DEM','REP','IND','OTH']),source_url:z.url(),scope:z.enum(['','House','Senate'])});
+const rows=z.array(schema).parse(parse(await readFile('data/markets.csv','utf8'),{columns:true,skip_empty_lines:true}));
+const races=new Set((await prisma.race.findMany({select:{id:true}})).map(r=>r.id));
+for(const r of rows)if(r.race_id?!races.has(r.race_id):!r.scope)throw Error(`Invalid race/scope: ${r.external_id}`);
+await prisma.$transaction(async tx=>{for(const r of rows){const data={platform:r.platform,externalId:r.external_id,raceId:r.race_id||null,label:r.label,party:r.party,sourceUrl:r.source_url,scope:r.scope||null};await tx.market.upsert({where:{platform_externalId:{platform:r.platform,externalId:r.external_id}},create:data,update:data});}},{timeout:60_000});
+console.log(`Imported ${rows.length} reviewed markets`);await prisma.$disconnect();

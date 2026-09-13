@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     "node_modules/**",
     ".next/**",
+    ".cache/**",
+    "dist/**",
     "out/**",
     "build/**",
     "dist/**",

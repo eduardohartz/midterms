@@ -11,6 +11,11 @@ function createClient(): PrismaClient {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
-export const prisma = globalForPrisma.prisma ?? createClient();
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+// Lazily connect so imports and production builds never require a live database.
+export const prisma = new Proxy({} as PrismaClient, {
+  get(_target, property) {
+    const client = globalForPrisma.prisma ??= createClient();
+    const value = Reflect.get(client, property);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

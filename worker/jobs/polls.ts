@@ -1,0 +1,5 @@
+import {z} from 'zod';
+import {prisma} from '../../lib/db';
+import {sourceFetch} from '../sources/http';
+export const pollsSchema=z.array(z.object({id:z.string(),poll_type:z.string(),subject:z.string(),pollster:z.string(),end_date:z.iso.date(),start_date:z.iso.date(),url:z.url(),sample_size:z.number().nullable(),population:z.string().nullable(),answers:z.array(z.object({choice:z.string(),pct:z.number().min(0).max(100)}))}));
+export async function updatePolls(){const all=pollsSchema.parse(await (await sourceFetch('https://api.votehub.com/polls?poll_type=generic-ballot')).json());const polls=all.filter(p=>p.subject==='2026'&&p.poll_type==='generic-ballot').sort((a,b)=>b.end_date.localeCompare(a.end_date)).filter((p,i,rows)=>rows.findIndex(r=>r.pollster===p.pollster&&r.start_date===p.start_date&&r.end_date===p.end_date)===i).slice(0,5);const value=JSON.stringify({updatedAt:new Date().toISOString(),polls});await prisma.setting.upsert({where:{key:'genericPolls'},create:{key:'genericPolls',value},update:{value}});return `${polls.length} recent generic-ballot polls`;} 
